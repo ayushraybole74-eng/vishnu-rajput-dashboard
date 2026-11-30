@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishnu Rajput • Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">VR</div><div><b>VISHNU RAJPUT</b><small>BOT CONTROL PANEL</small></div></div>
+      <div class="side-label">DASHBOARD</div>
+      <button class="nav active" data-page="overview">⌂ <span>Overview</span></button>
+      <div class="side-label">SERVER MODULES</div>
+      <button class="nav" data-page="welcome">✦ <span>Welcome</span></button>
+      <button class="nav locked" title="Coming soon">⇥ <span>Goodbye</span><em>SOON</em></button>
+      <button class="nav locked" title="Coming soon">⌁ <span>Moderation</span><em>SOON</em></button>
+      <button class="nav locked" title="Coming soon">◉ <span>AutoMod</span><em>SOON</em></button>
+      <button class="nav locked" title="Coming soon">▤ <span>Audit Logs</span><em>SOON</em></button>
+      <div class="side-bottom"><span class="status-dot"></span> Dashboard online</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">VISHNU RAJPUT BOT</span><h1 id="page-title">Overview</h1></div>
+        <div class="user-area" id="user-area"><a class="login" href="/auth/discord">Login with Discord</a></div>
+      </header>
+      <section id="login-panel" class="hero hidden">
+        <div class="hero-glow"></div>
+        <div class="hero-content"><span class="pill">DISCORD BOT DASHBOARD</span><h2>Manage your server.<br><span>Your way.</span></h2><p>Sign in with Discord to choose a server and configure Vishnu Rajput Bot from one clean control panel.</p><a class="primary" href="/auth/discord">Continue with Discord <b>→</b></a></div>
+        <div class="hero-mark">VR</div>
+      </section>
+      <section id="app-content" class="hidden">
+        <div id="overview-page">
+          <div class="welcome-banner"><div><span class="pill">CONTROL CENTER</span><h2>Welcome to your dashboard.</h2><p>Choose a server below to manage its bot settings.</p></div><div class="banner-orb">VR</div></div>
+          <div class="section-head"><div><h2>Your servers</h2><p>Servers where you have Manage Server permission</p></div><button class="ghost" id="refresh">↻ Refresh</button></div>
+          <div id="guild-grid" class="guild-grid"><div class="loading">Loading your servers…</div></div>
+        </div>
+        <div id="welcome-page" class="hidden">
+          <div class="section-head"><div><h2>Welcome messages</h2><p>Automatically greet members when they join.</p></div><button class="ghost" id="back">← Servers</button></div>
+          <div class="module-card">
+            <div class="module-title"><div class="module-icon">✦</div><div><h3>Welcome module</h3><p>Configure the welcome message for <b id="selected-name">your server</b>.</p></div><label class="switch"><input type="checkbox" id="welcome-enabled"><span></span></label></div>
+            <div class="field"><label for="welcome-channel">WELCOME CHANNEL</label><select id="welcome-channel"><option value="">Choose a text channel</option></select></div>
+            <div class="field"><label for="welcome-message">WELCOME MESSAGE</label><textarea id="welcome-message" rows="5" maxlength="1800">Welcome {user} to **{server}**! You are member #{count}.</textarea><small>Variables: <code>{user}</code> mention · <code>{server}</code> server name · <code>{count}</code> member count</small></div>
+            <label class="check-row"><input type="checkbox" id="welcome-embed" checked><span>Send as a Discord embed</span></label>
+            <div class="actions"><button class="primary" id="save-welcome">Save changes</button><button class="ghost" id="test-welcome">Send test message</button><span id="save-status" class="status"></span></div>
+          </div>
+          <div class="note"><b>Bot permissions required</b><p>The bot needs View Channel, Send Messages, and Embed Links (when embeds are enabled) in the selected channel. Enable the Server Members Intent in the Discord Developer Portal so join events can be received.</p></div>
+        </div>
+      </section>
+      <footer>VISHNU RAJPUT BOT <span>•</span> DASHBOARD</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
