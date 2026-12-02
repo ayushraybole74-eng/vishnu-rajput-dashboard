@@ -269,7 +269,17 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
       automodInvites: Boolean(body.automodInvites),
       automodLinks: Boolean(body.automodLinks),
       automodSpam: Boolean(body.automodSpam),
-      automodMentions: Boolean(body.automodMentions)
+      automodMentions: Boolean(body.automodMentions),
+      automodCaps: Boolean(body.automodCaps),
+      automodRepeat: Boolean(body.automodRepeat),
+      automodWords: Array.isArray(body.automodWords) ? body.automodWords.map(String).slice(0, 50) : previous.automodWords
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "goodbyeEnabled") ? {
+      goodbyeEnabled: Boolean(body.goodbyeEnabled), goodbyeChannelId: String(body.goodbyeChannelId || ""),
+      goodbyeMessage: String(body.goodbyeMessage || "").slice(0, 1800), goodbyeEmbed: body.goodbyeEmbed !== false
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "autorolesEnabled") ? {
+      autorolesEnabled: Boolean(body.autorolesEnabled), autoroleIds: Array.isArray(body.autoroleIds) ? body.autoroleIds.map(String).slice(0, 20) : []
     } : {})
   };
   if (settings.welcomeEnabled && !settings.welcomeChannelId) {
