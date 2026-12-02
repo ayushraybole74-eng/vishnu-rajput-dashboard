@@ -203,23 +203,36 @@ app.get("/api/me", (req, res) => res.json({ user: req.session.user || null }));
 
 app.get("/api/guilds", requireLogin, async (req, res) => {
   try {
-    const config = botConfig(res);
-    if (!config) return;
-    const [userGuilds, botData] = await Promise.all([
-      getUserGuilds(req.session.user.id, req.session.accessToken),
-      botRequest(config, "/internal/guilds")
-    ]);
-    const botMap = new Map(botData.guilds.map(g => [g.id, g]));
-    res.json(userGuilds.filter(canManageGuild).map(g => ({
+    // Load the user's Discord servers independently from the bot service.
+    // A temporary bot/API outage must not hide the server picker after login.
+    const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
+    let botMap = new Map();
+    let botServiceAvailable = false;
+    try {
+      const config = botConfig(res);
+      if (config) {
+        const botData = await botRequest(config, "/internal/guilds");
+        botMap = new Map((botData.guilds || []).map(g => [g.id, g]));
+        botServiceAvailable = true;
+      }
+    } catch (botError) {
+      console.error("Bot guild lookup unavailable:", botError.message);
+    }
+    const manageableGuilds = userGuilds.filter(canManageGuild);
+    res.json(manageableGuilds.map(g => ({
       id: g.id,
       name: g.name,
       icon: g.icon,
       botPresent: botMap.has(g.id),
+      botServiceAvailable,
       settings: getGuildSettings(g.id)
     })));
   } catch (error) {
     console.error("Guild list error:", error);
-    res.status(502).json({ error: error.message || "Could not load servers. Please login again." });
+    const message = /rate-limit/i.test(error.message)
+      ? error.message
+      : "Could not load your Discord servers. Please log out and login again.";
+    res.status(502).json({ error: message });
   }
 });
 
