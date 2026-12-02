@@ -47,7 +47,9 @@ function getGuildSettings(guildId) {
     automodInvites: false,
     automodLinks: false,
     automodSpam: false,
-    automodMentions: false
+    automodMentions: false, automodCaps: false, automodRepeat: false, automodWords: [],
+    goodbyeEnabled: false, goodbyeChannelId: "", goodbyeMessage: "Goodbye {user}. We hope to see you again!", goodbyeEmbed: true,
+    autorolesEnabled: false, autoroleIds: []
   };
 }
 function saveGuildSettings(guildId, settings) {
