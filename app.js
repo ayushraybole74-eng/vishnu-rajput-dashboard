@@ -105,18 +105,23 @@ async function init(){
 async function loadGuilds(){
  $("guild-grid").innerHTML='<div class="loading">Loading your servers…</div>';
  try{
-  const result=await api("/api/guilds");guilds=Array.isArray(result)?result:(Array.isArray(result.guilds)?result.guilds:[]);$("server-count").textContent=guilds.length;
+  const result=await api("/api/guilds");guilds=Array.isArray(result)?result:(Array.isArray(result.guilds)?result.guilds:[]);$("server-count").textContent=guilds.filter(g=>g.canManage).length;
   if(!guilds.length){$("guild-grid").innerHTML='<div class="empty">Discord returned no servers for this login. Log out, then login again and approve the “guilds” permission.</div>';return;}
   renderGuildCards(guilds);
   const search=$("server-search"); if(search){search.value="";search.oninput=()=>renderGuildCards(guilds.filter(g=>g.name.toLowerCase().includes(search.value.trim().toLowerCase())));}
  }catch(error){$("guild-grid").innerHTML=`<div class="empty">Could not load servers: ${escapeHtml(error.message)}<br><button class="ghost" id="retry-guilds" type="button">Try again</button></div>`;const retry=$("retry-guilds");if(retry)retry.addEventListener("click",loadGuilds);}
 }
 function renderGuildCards(list){
- $("guild-grid").innerHTML=list.map(g=>{
+ const host=$("guild-grid");
+ if(!list.length){host.innerHTML='<div class="empty">No servers match your search.</div>';return;}
+ host.innerHTML=list.map(g=>{
    const icon=g.icon?`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=96`:"";
-   return `<button class="guild-card" data-guild="${g.id}"><div class="guild-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(g.name.slice(0,2).toUpperCase())}</div><div class="guild-info"><b>${escapeHtml(g.name)}</b><small>${g.botPresent?"BOT CONNECTED":"BOT NOT ADDED"}</small></div><span class="arrow">→</span></button>`;
+   const status=!g.canManage?"NO MANAGE PERMISSION":(g.botPresent?"BOT CONNECTED":"BOT NOT ADDED");
+   const action=!g.canManage?'<span class="guild-action muted">No access</span>':(g.botPresent?'<button class="guild-action manage-guild" type="button">Manage <span>→</span></button>':'<button class="guild-action add-guild" type="button">Add Bot <span>↗</span></button>');
+   return `<article class="guild-card ${g.canManage?"":"guild-unavailable"}" data-guild-card="${g.id}"><div class="guild-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(g.name.slice(0,2).toUpperCase())}</div><div class="guild-info"><b>${escapeHtml(g.name)}</b><small>${status}</small></div>${action}</article>`;
   }).join("");
-  document.querySelectorAll("[data-guild]").forEach(card=>card.addEventListener("click",()=>openGuild(card.dataset.guild)));
+ host.querySelectorAll(".manage-guild").forEach(button=>button.addEventListener("click",()=>openGuild(button.closest("[data-guild-card]").dataset.guildCard)));
+ host.querySelectorAll(".add-guild").forEach(button=>button.addEventListener("click",()=>{const id=button.closest("[data-guild-card]").dataset.guildCard;location.href=`/auth/invite?guild_id=${encodeURIComponent(id)}`;}));
 }
 async function openGuild(id){
  selectedGuild=guilds.find(g=>g.id===id);if(!selectedGuild)return;
@@ -126,7 +131,7 @@ async function openGuild(id){
  $("server-switch").querySelector(".server-avatar").textContent=selectedGuild.name.slice(0,2).toUpperCase();
  if(!selectedGuild.botPresent){alert("Vishnu Rajput Bot is not in this server yet. Add the bot first, then refresh.");return;}
  $("selected-name").textContent=selectedGuild.name;
- $("server-count").textContent=guilds.length;
+ $("server-count").textContent=guilds.filter(g=>g.canManage).length;
  try{
   const [settings,channels,roles]=await Promise.all([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
