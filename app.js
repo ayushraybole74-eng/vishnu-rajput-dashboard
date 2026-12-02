@@ -95,7 +95,8 @@ $("refresh").addEventListener("click",loadGuilds);
 async function init(){
  try{
   const data=await api("/api/me");
-  if(!data.user){$("login-panel").classList.remove("hidden");$("user-area").innerHTML='<a class="login" href="/auth/discord">Login with Discord</a>';return;}
+  if(!data.user){$("app-content").classList.add("hidden");$("login-panel").classList.remove("hidden");$("user-area").innerHTML='<a class="login" href="/auth/discord">Login with Discord</a>';return;}
+  $("login-panel").classList.add("hidden");
   $("app-content").classList.remove("hidden");
   $("user-area").innerHTML=`${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:""}<span>${escapeHtml(data.user.username)}</span><button class="ghost" id="logout">Logout</button>`;
   $("logout").addEventListener("click",async()=>{await api("/auth/logout",{method:"POST"});location.reload();});
