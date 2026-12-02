@@ -64,3 +64,38 @@ button.guild-action:hover{border-color:#168cf2;background:#263e55}
 .guild-action.muted{color:#9299a6;font-size:9px}
 .guild-card .guild-info{min-width:0}
 @media(max-width:650px){.guild-card{gap:8px}.guild-action{padding:7px 8px;font-size:9px}}
+
+
+/* Distinct Vishnu Rajbot server selector */
+.section-head:has(+ .server-picker){max-width:760px;margin:28px auto 12px;padding:0 2px}
+.section-head:has(+ .server-picker) h2{font-size:20px;letter-spacing:-.35px}
+.section-head:has(+ .server-picker) p{font-size:11px;color:#aeb8c7;line-height:1.5}
+.server-picker{position:relative;max-width:760px;margin:0 auto 24px;padding:0;background:linear-gradient(145deg,#252e3a,#222a35);border:1px solid #354354;border-radius:13px;overflow:hidden;box-shadow:0 18px 48px #080d1680}
+.server-picker:before{content:"";display:block;height:3px;background:linear-gradient(90deg,#19a7ff,#536dff,#19d2c4)}
+.server-picker-head{padding:17px 18px 14px;margin:0 0 5px;border-bottom:1px solid #394554;gap:16px}
+.server-picker-head b{font-size:15px;letter-spacing:.1px}
+.server-picker-head small{font-size:10px;color:#aab7c7}
+.server-picker-head input{width:44%;background:#1b232e;border:1px solid #435267;border-radius:8px;padding:10px 12px;font-size:11px}
+.server-picker-head input:focus{border-color:#24a4ff;box-shadow:0 0 0 3px #168cf222}
+.server-picker .guild-grid{padding:7px 10px 12px;gap:6px;max-height:490px}
+.server-picker .guild-card{position:relative;min-height:66px;padding:9px 11px;background:#252f3b;border:1px solid #354354;border-radius:9px;gap:12px;transition:background .16s,border-color .16s,transform .16s}
+.server-picker .guild-card:hover{background:#2d3b4b;border-color:#168cf2;transform:translateY(-1px)}
+.server-picker .guild-icon{width:43px;height:43px;border-radius:11px;background:linear-gradient(145deg,#3a5874,#34445c);border:1px solid #4b6078;font-size:12px}
+.server-picker .guild-info b{font-size:12px;color:#f3f6fb}
+.server-picker .guild-info small{font-size:8px;letter-spacing:.7px;color:#9eafc2;margin-top:6px}
+.server-picker .guild-action{min-width:82px;border-radius:7px;padding:8px 10px;font-size:10px;font-weight:750}
+.server-picker .guild-action.manage-guild{background:#117fd4;border-color:#168cf2;color:white}
+.server-picker .guild-action.add-guild{background:#263d35;border-color:#39795f;color:#8ce0b6}
+.server-picker .guild-action.muted{background:#303640;border-color:#424b58;color:#aab1bd}
+.server-picker .guild-card.guild-unavailable{opacity:.78}
+.server-picker .empty,.server-picker .loading{margin:8px 10px 12px}
+@media(max-width:650px){
+ .section-head:has(+ .server-picker){margin:20px 2px 10px}
+ .server-picker{margin:0 0 18px;border-radius:10px}
+ .server-picker-head{padding:14px 12px 12px;gap:11px}
+ .server-picker-head input{width:100%}
+ .server-picker .guild-grid{padding:6px 7px 10px;max-height:58vh}
+ .server-picker .guild-card{min-height:62px;padding:8px}
+ .server-picker .guild-icon{width:39px;height:39px}
+ .server-picker .guild-action{min-width:72px;padding:7px 8px;font-size:9px}
+}
