@@ -189,6 +189,9 @@ app.get("/auth/callback", async (req, res) => {
     };
     req.session.accessToken = tokenData.access_token;
     guildListCache.delete(user.id);
+    // Persist the OAuth session before redirecting; this avoids a race where
+    // mobile browsers return to the dashboard before the session is stored.
+    await new Promise((resolve, reject) => req.session.save(err => err ? reject(err) : resolve()));
     res.redirect("/");
   } catch (error) {
     console.error("OAuth callback error:", error);
@@ -199,9 +202,13 @@ app.get("/auth/callback", async (req, res) => {
 app.post("/auth/logout", (req, res) => {
   req.session.destroy(() => res.json({ ok: true }));
 });
-app.get("/api/me", (req, res) => res.json({ user: req.session.user || null }));
+app.get("/api/me", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({ user: req.session.user || null });
+});
 
 app.get("/api/guilds", requireLogin, async (req, res) => {
+  res.set("Cache-Control", "no-store");
   try {
     // Load the user's Discord servers independently from the bot service.
     // A temporary bot/API outage must not hide the server picker after login.
