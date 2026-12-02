@@ -22,26 +22,33 @@ function renderAutoModRules(saved){
  const host=$("automod-rules");
  host.innerHTML=AUTO_RULES.map(([key,name,desc])=>{
   const cfg=saved[key]||{};
-  const enabled=cfg.enabled!==false && !!cfg.enabled;
+  const enabled=cfg.enabled===true;
   const conditions=Array.isArray(cfg.conditions)?cfg.conditions:[];
-  return `<article class="sapphire-rule-card" data-rule="${key}">
-   <div class="sapphire-rule-top"><div><h3>${name}</h3><p>${desc}</p></div><span class="rule-count">${conditions.length}/10 <b>⊕</b></span></div>
+  return `<article class="sapphire-rule-card ${enabled?"rule-enabled":""}" data-rule="${key}">
+   <div class="sapphire-rule-top"><div><h3>${name}</h3><p>${desc}</p></div><div class="rule-top-right"><span class="rule-count">${conditions.length}/10</span><label class="switch rule-switch" title="Enable ${name}"><input type="checkbox" class="rule-enabled-toggle" data-rule="${key}" ${enabled?"checked":""}><span></span></label></div></div>
    <div class="sapphire-rule-actions"><button type="button" class="manage-rule-roles" data-rule="${key}">Manage roles</button><button type="button" class="add-rule-condition" data-rule="${key}">${key==="words"?"Add group":"Add condition"}</button></div>
    <div class="sapphire-rule-conditions">${conditions.length?conditions.map((c,i)=>`<div class="condition-row"><span>${escapeHtml(c.label||"Condition")}</span><span>${escapeHtml(c.action||"Delete message")}</span><button type="button" class="remove-condition" data-rule="${key}" data-index="${i}">×</button></div>`).join(""):'<b>No actions set</b><small>Start by adding a condition</small>'}</div>
   </article>`;
  }).join("");
+ host.querySelectorAll(".rule-enabled-toggle").forEach(b=>b.addEventListener("change",()=>{const cfg=autoRuleState[b.dataset.rule]||{conditions:[],excludedRoleIds:[]};cfg.enabled=b.checked;autoRuleState[b.dataset.rule]=cfg;b.closest(".sapphire-rule-card").classList.toggle("rule-enabled",b.checked);}));
  host.querySelectorAll(".add-rule-condition").forEach(b=>b.addEventListener("click",()=>addRuleCondition(b.dataset.rule)));
  host.querySelectorAll(".remove-condition").forEach(b=>b.addEventListener("click",()=>{const cfg=autoRuleState[b.dataset.rule]||{enabled:true,conditions:[]};cfg.conditions.splice(Number(b.dataset.index),1);autoRuleState[b.dataset.rule]=cfg;renderAutoModRules(autoRuleState);}));
  host.querySelectorAll(".manage-rule-roles").forEach(b=>b.addEventListener("click",()=>{const cfg=autoRuleState[b.dataset.rule]||{enabled:true,conditions:[]};const current=(cfg.excludedRoleIds||[]).join(",");const value=prompt("Enter role IDs to exclude, separated by commas:",current);if(value===null)return;cfg.excludedRoleIds=value.split(",").map(x=>x.trim()).filter(Boolean);autoRuleState[b.dataset.rule]=cfg;renderAutoModRules(autoRuleState);}));
 }
 let autoRuleState={};
 function addRuleCondition(key){
- const label=prompt("Condition name (example: 5 messages in 8 seconds):","5 messages in 8 seconds");
+ const defaults={spam:["5 messages in 8 seconds",5],channelSpam:["3 different channels in 10 seconds",3],repeated:["3 repeated messages",3],characters:["Message longer than 1500 characters",1500],mentions:["More than 5 mentions",5],attachments:["More than 4 attachments",4],emojis:["More than 10 emojis",10],lines:["More than 8 lines",8],caps:["More than 75% capital letters",75],words:["blocked-word",1]};
+ const [defaultLabel,defaultThreshold]=defaults[key]||["Condition",5];
+ const label=prompt(key==="words"?"Enter a blocked word or phrase:":"Condition label:",defaultLabel);
  if(!label)return;
- const threshold=Number(prompt("Threshold number:","5")); if(!Number.isFinite(threshold)||threshold<1)return;
- const action=prompt("Action: delete, warn, or timeout","delete"); if(!action)return;
- const cfg=autoRuleState[key]||{enabled:true,conditions:[]};
- cfg.enabled=true;cfg.conditions.push({label:label.slice(0,100),threshold:Math.min(10000,threshold),action:["delete","warn","timeout"].includes(action.toLowerCase())?action.toLowerCase():"delete"});
+ const threshold=key==="words"?1:Number(prompt(key==="caps"?"Capital letter percentage (1-100):":"Threshold number:",String(defaultThreshold)));
+ if(!Number.isFinite(threshold)||threshold<1||(key==="caps"&&threshold>100))return;
+ const action=prompt("Action: delete, warn, or timeout","delete");
+ if(!action)return;
+ const cfg=autoRuleState[key]||{conditions:[],excludedRoleIds:[]};
+ cfg.enabled=true;cfg.conditions=Array.isArray(cfg.conditions)?cfg.conditions:[];
+ if(cfg.conditions.length>=10){alert("Maximum 10 conditions per rule.");return;}
+ cfg.conditions.push({label:label.slice(0,100),threshold:Math.min(10000,threshold),action:["delete","warn","timeout"].includes(action.toLowerCase())?action.toLowerCase():"delete"});
  autoRuleState[key]=cfg;renderAutoModRules(autoRuleState);
 }
 document.querySelectorAll("[data-jtab]").forEach(b=>b.addEventListener("click",()=>{
