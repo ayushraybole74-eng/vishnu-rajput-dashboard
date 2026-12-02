@@ -109,6 +109,7 @@ async function loadGuilds(){
 }
 async function openGuild(id){
  selectedGuild=guilds.find(g=>g.id===id);if(!selectedGuild)return;
+ if(!selectedGuild.canManage){alert("You can see this server, but you need Manage Server or Administrator permission to configure it.");return;}
  $("top-server-name").textContent=selectedGuild.name;
  $("server-switch").querySelector(".server-copy b").textContent=selectedGuild.name;
  $("server-switch").querySelector(".server-avatar").textContent=selectedGuild.name.slice(0,2).toUpperCase();
