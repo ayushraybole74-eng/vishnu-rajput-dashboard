@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#171820"><title>Vishnu Rajput • Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/style.css?v=10">
 </head>
 <body>
 <div class="app-shell">
@@ -97,8 +97,17 @@
 <div class="actions"><button class="primary" id="save-joinroles">Save changes</button><span id="joinroles-status" class="status"></span></div>
 </div><div id="coming-page" class="module-card coming-page hidden"><span class="module-icon">✧</span><span class="tag">IN DEVELOPMENT</span><h2 id="coming-title">Module setup</h2><p id="coming-description">This module is not connected to the bot yet. It will become configurable here when its bot-side support is ready.</p><button class="ghost" id="coming-back">← Back to servers</button></div>
 </section>
+<div id="server-select-modal" class="server-select-modal hidden" role="dialog" aria-modal="true" aria-labelledby="server-select-title">
+ <div class="server-select-backdrop" data-close-server-select></div>
+ <section class="server-select-dialog">
+  <header class="server-select-header"><div><span class="server-select-kicker">VISHNU RAJBOT</span><h2 id="server-select-title">Select a server</h2><p>Choose a Discord server to open its dashboard.</p></div><button type="button" class="server-select-close" data-close-server-select aria-label="Close">×</button></header>
+  <div class="server-select-tools"><input id="server-select-search" type="search" placeholder="Search your servers…" autocomplete="off"><button id="server-select-refresh" type="button">Refresh</button></div>
+  <div id="server-select-list" class="server-select-list"><div class="loading">Loading your servers…</div></div>
+  <footer class="server-select-footer"><span id="server-select-count">Your Discord servers</span><span>Only servers with Manage Server access can be configured.</span></footer>
+ </section>
+</div>
 <footer><span class="footer-mark">VR</span> VISHNU RAJBOT <i>•</i> COMMUNITY CONTROL PANEL</footer>
 </main>
 </div>
-<script src="/app.js?v=9"></script>
+<script src="/app.js?v=10"></script>
 </body></html>
