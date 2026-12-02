@@ -85,7 +85,19 @@ document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventList
  if(page!=="overview"&&!selectedGuild){$("overview-page").classList.add("hidden");$("welcome-page").classList.add("hidden");$("coming-page").classList.remove("hidden");$("coming-title").textContent="Select a server first";$("coming-description").textContent="Open Overview and select a server before configuring its modules.";$("page-title").textContent="Select a server";$("heading-title").textContent="Select a server";return;}
  showPage(page);
 }));
-$("server-switch").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
+function openServerSelect(){
+ const modal=$("server-select-modal");
+ modal.classList.remove("hidden");
+ $("server-select-search").value="";
+ renderServerSelectMenu(guilds);
+ $("server-select-search").focus();
+}
+function closeServerSelect(){$("server-select-modal").classList.add("hidden");}
+$("server-switch").addEventListener("click",openServerSelect);
+document.querySelectorAll("[data-close-server-select]").forEach(el=>el.addEventListener("click",closeServerSelect));
+$("server-select-refresh").addEventListener("click",loadGuilds);
+$("server-select-search").addEventListener("input",()=>renderServerSelectMenu(guilds.filter(g=>String(g.name||"").toLowerCase().includes($("server-select-search").value.trim().toLowerCase()))));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeServerSelect();});
 $("back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("coming-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("automod-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
@@ -108,9 +120,27 @@ async function loadGuilds(){
  try{
   const result=await api("/api/guilds");guilds=Array.isArray(result)?result:(Array.isArray(result.guilds)?result.guilds:[]);$("server-count").textContent=guilds.filter(g=>g.canManage).length;
   if(!guilds.length){$("guild-grid").innerHTML='<div class="empty">Discord returned no servers for this login. Log out, then login again and approve the “guilds” permission.</div>';return;}
-  renderGuildCards(guilds);
+  renderGuildCards(guilds);renderServerSelectMenu(guilds);
   const search=$("server-search"); if(search){search.value="";search.oninput=()=>renderGuildCards(guilds.filter(g=>g.name.toLowerCase().includes(search.value.trim().toLowerCase())));}
  }catch(error){$("guild-grid").innerHTML=`<div class="empty">Could not load servers: ${escapeHtml(error.message)}<br><button class="ghost" id="retry-guilds" type="button">Try again</button></div>`;const retry=$("retry-guilds");if(retry)retry.addEventListener("click",loadGuilds);}
+}
+function renderServerSelectMenu(list){
+ const host=$("server-select-list");
+ if(!host)return;
+ const count=$("server-select-count");
+ if(count)count.textContent=`${list.length} server${list.length===1?"":"s"} found`;
+ if(!list.length){
+  host.innerHTML='<div class="server-select-empty"><b>No servers found</b><span>Try another search, refresh the list, or sign in again with Discord’s server-list permission.</span></div>';
+  return;
+ }
+ host.innerHTML=list.map(g=>{
+  const icon=g.icon?`https://cdn.discordapp.com/icons/${encodeURIComponent(g.id)}/${encodeURIComponent(g.icon)}.png?size=96`:"";
+  const status=!g.canManage?"Manage Server permission required":(g.botPresent?"Bot connected":"Bot not added");
+  const action=!g.canManage?'<span class="server-select-tag muted">No access</span>':(g.botPresent?'<button type="button" class="server-select-action">Select server <span>→</span></button>':'<button type="button" class="server-select-action add">Add bot <span>↗</span></button>');
+  return `<article class="server-select-row ${g.canManage?"":"disabled"}" data-select-guild="${escapeHtml(g.id)}"><div class="server-select-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(String(g.name||"??").slice(0,2).toUpperCase())}</div><div class="server-select-info"><b>${escapeHtml(g.name||"Unnamed server")}</b><small><i class="${g.botPresent?"connected":""}"></i>${status}</small></div>${action}</article>`;
+ }).join("");
+ host.querySelectorAll(".server-select-action:not(.add)").forEach(button=>button.addEventListener("click",()=>{const id=button.closest("[data-select-guild]").dataset.selectGuild;closeServerSelect();openGuild(id);}));
+ host.querySelectorAll(".server-select-action.add").forEach(button=>button.addEventListener("click",()=>{const id=button.closest("[data-select-guild]").dataset.selectGuild;location.href=`/auth/invite?guild_id=${encodeURIComponent(id)}`;}));
 }
 function renderGuildCards(list){
  const host=$("guild-grid");
