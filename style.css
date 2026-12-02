@@ -238,3 +238,20 @@ body.logged-in #login-panel{display:none!important}
  body.logged-out #login-panel{width:calc(100% - 20px);min-height:0;margin:10px;padding:24px 18px;border-radius:14px}
  body.logged-out .login-copy{width:100%}
 }
+
+/* Dashboard welcome panel and compact Discord profile control */
+.profile-chip{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 11px 5px 6px;background:#14243a;border:1px solid #2b405b;border-radius:999px;color:#edf5ff;font-size:11px;font-weight:700}
+.profile-chip img,.profile-fallback{width:31px;height:31px;flex:0 0 31px;border-radius:50%;object-fit:cover;border:1px solid #3c6388}
+.profile-fallback{display:grid;place-items:center;background:#176eb1;color:#fff;font-weight:900}
+.profile-name{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-logout{width:34px;height:34px;border:1px solid #344c68;border-radius:50%;background:#14243a;color:#b9d4ef;font-size:17px;cursor:pointer}
+.profile-logout:hover{background:#1b3d5d;border-color:#329cff;color:#fff}
+.dashboard-welcome{max-width:1050px;margin:3px auto 20px;padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;border:1px solid #2d5278;border-radius:15px;background:radial-gradient(circle at 82% 45%,#1b6ca455,transparent 32%),linear-gradient(115deg,#142d49,#102239 65%,#132d49);box-shadow:0 18px 48px #06101e55}
+.dashboard-welcome-copy{max-width:620px}
+.dashboard-welcome-copy h2{margin:9px 0 7px;font-size:29px;letter-spacing:-.8px;color:#f2f8ff}
+.dashboard-welcome-copy h2 span{color:#38a9ff}
+.dashboard-welcome-copy p{margin:0;color:#a9c0d9;font-size:12px;line-height:1.7}
+.dashboard-welcome-mark{width:112px;height:112px;flex:0 0 112px;border:1px solid #4c91c466;border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,#1c69a6,#12375f);box-shadow:0 12px 36px #020a1670;transform:rotate(4deg)}
+.dashboard-welcome-mark span{font-size:35px;font-weight:900;color:#fff}
+.dashboard-welcome-mark small{font-size:7px;letter-spacing:1.2px;color:#c3e3ff}
+@media(max-width:650px){.dashboard-welcome{padding:19px 17px;border-radius:12px}.dashboard-welcome-copy h2{font-size:23px}.dashboard-welcome-copy p{font-size:10px}.dashboard-welcome-mark{width:75px;height:75px;flex-basis:75px;border-radius:17px}.dashboard-welcome-mark span{font-size:25px}.dashboard-welcome-mark small{font-size:6px}.profile-name{max-width:78px}.profile-chip{gap:6px;padding-right:8px}}
