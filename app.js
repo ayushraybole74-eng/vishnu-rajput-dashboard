@@ -111,7 +111,7 @@ async function init(){
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
   $("login-panel").classList.add("hidden");
   $("app-content").classList.remove("hidden");
-  $("user-area").innerHTML=`${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:""}<span>${escapeHtml(data.user.username)}</span><button class="ghost" id="logout">Logout</button>`;
+  $("user-area").innerHTML=`<div class="profile-chip">${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:`<span class="profile-fallback">${escapeHtml(String(data.user.username||"U").slice(0,1).toUpperCase())}</span>`}<span class="profile-name">${escapeHtml(data.user.username)}</span></div><button class="profile-logout" id="logout" type="button" title="Logout">↪</button>`;
   $("logout").addEventListener("click",async()=>{await api("/auth/logout",{method:"POST"});location.reload();});
   await loadGuilds();
  }catch(error){$("login-panel").classList.remove("hidden");$("login-panel").insertAdjacentHTML("beforeend",`<p class="status">${escapeHtml(error.message)}</p>`);}
@@ -176,28 +176,58 @@ async function openGuild(id){
  $("top-server-name").textContent=selectedGuild.name;
  $("server-switch").querySelector(".server-copy b").textContent=selectedGuild.name;
  $("server-switch").querySelector(".server-avatar").textContent=selectedGuild.name.slice(0,2).toUpperCase();
- if(!selectedGuild.botPresent){alert("Vishnu Rajput Bot is not in this server yet. Add the bot first, then refresh.");return;}
  $("selected-name").textContent=selectedGuild.name;
  $("save-status").textContent="Loading server controls…";
  showPage("welcome");
  $("server-count").textContent=guilds.filter(g=>g.canManage).length;
+ const base=selectedGuild.settings||{};
+ $("welcome-enabled").checked=!!base.welcomeEnabled;
+ $("welcome-message").value=base.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
+ $("welcome-embed").checked=base.welcomeEmbed!==false;
+ $("automod-enabled").checked=!!base.automodEnabled;
+ autoRuleState=base.automodRules||{};renderAutoModRules(autoRuleState);
+ $("goodbye-enabled").checked=!!base.goodbyeEnabled;
+ $("goodbye-message").value=base.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
+ $("goodbye-embed").checked=base.goodbyeEmbed!==false;
+ $("autoroles-enabled").checked=!!base.autorolesEnabled;
+ $("join-wait-screening").checked=base.joinWaitScreening!==false;
+ $("join-delay-enabled").checked=!!base.joinDelayEnabled;
+ $("join-delay-seconds").value=base.joinDelaySeconds||10;
+ $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
+ $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
+ $("join-role-select").innerHTML="";
+ $("autoroles-roles").innerHTML="";
+ if(!selectedGuild.botPresent){
+  $("save-status").textContent="Bot is not in this server yet. Add Vishnu Rajbot to load channels and roles; the control panel is still visible.";
+  updateWelcomePreview();return;
+ }
  try{
   const [settings,channels,roles]=await Promise.all([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
-  $("welcome-message").value=settings.welcomeMessage||"";
+  $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
   $("automod-enabled").checked=!!settings.automodEnabled;
- autoRuleState=settings.automodRules||{}; renderAutoModRules(autoRuleState);
- $("join-wait-screening").checked=settings.joinWaitScreening!==false; $("join-delay-enabled").checked=!!settings.joinDelayEnabled; $("join-delay-seconds").value=settings.joinDelaySeconds||10;
+  autoRuleState=settings.automodRules||{};renderAutoModRules(autoRuleState);
+  $("join-wait-screening").checked=settings.joinWaitScreening!==false;
+  $("join-delay-enabled").checked=!!settings.joinDelayEnabled;
+  $("join-delay-seconds").value=settings.joinDelaySeconds||10;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
   $("welcome-channel").value=settings.welcomeChannelId||"";
-  $("goodbye-enabled").checked=!!settings.goodbyeEnabled; $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!"; $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
-  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML; $("goodbye-channel").value=settings.goodbyeChannelId||"";
-  $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join(""); [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
-  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
+  $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
+  $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
+  $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
+  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
+  $("goodbye-channel").value=settings.goodbyeChannelId||"";
+  $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
+  [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
+  $("autoroles-enabled").checked=!!settings.autorolesEnabled;
+  $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
- }catch(error){$("save-status").textContent="Could not load controls: "+error.message;showPage("welcome");console.error("Server controls load failed:",error);}
+ }catch(error){
+  $("save-status").textContent="Controls opened, but server data could not load: "+error.message;
+  updateWelcomePreview();showPage("welcome");console.error("Server controls load failed:",error);
+ }
 }
 function currentSettings(){return{welcomeEnabled:$("welcome-enabled").checked,welcomeChannelId:$("welcome-channel").value,welcomeMessage:$("welcome-message").value,welcomeEmbed:$("welcome-embed").checked};}
 function updateWelcomePreview(){
