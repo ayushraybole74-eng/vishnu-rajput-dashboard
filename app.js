@@ -34,6 +34,7 @@ document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventList
 $("server-switch").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("coming-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
+$("automod-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("refresh").addEventListener("click",loadGuilds);
 async function init(){
  try{
@@ -70,6 +71,11 @@ async function openGuild(id){
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
+  $("automod-enabled").checked=!!settings.automodEnabled;
+  $("automod-invites").checked=!!settings.automodInvites;
+  $("automod-links").checked=!!settings.automodLinks;
+  $("automod-spam").checked=!!settings.automodSpam;
+  $("automod-mentions").checked=!!settings.automodMentions;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
   $("welcome-channel").value=settings.welcomeChannelId||"";
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
@@ -92,5 +98,22 @@ $("test-welcome").addEventListener("click",async()=>{
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});await api(`/api/guilds/${selectedGuild.id}/test-welcome`,{method:"POST"});$("save-status").textContent="Test message sent.";}
  catch(error){$("save-status").textContent=error.message;}
 });
+
+$("save-automod").addEventListener("click",async()=>{
+ if(!selectedGuild)return;
+ $("automod-status").textContent="Saving…";
+ const settings={
+  automodEnabled:$("automod-enabled").checked,
+  automodInvites:$("automod-invites").checked,
+  automodLinks:$("automod-links").checked,
+  automodSpam:$("automod-spam").checked,
+  automodMentions:$("automod-mentions").checked
+ };
+ try{
+  await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(settings)});
+  $("automod-status").textContent="AutoMod settings saved.";
+ }catch(error){$("automod-status").textContent=error.message;}
+});
+
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 init();
