@@ -42,7 +42,12 @@ function getGuildSettings(guildId) {
     welcomeEnabled: false,
     welcomeChannelId: "",
     welcomeMessage: "Welcome {user} to **{server}**! You are member #{count}.",
-    welcomeEmbed: true
+    welcomeEmbed: true,
+    automodEnabled: false,
+    automodInvites: false,
+    automodLinks: false,
+    automodSpam: false,
+    automodMentions: false
   };
 }
 function saveGuildSettings(guildId, settings) {
@@ -248,11 +253,22 @@ app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
 
 app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, res) => {
   const body = req.body || {};
+  const previous = getGuildSettings(req.params.guildId);
   const settings = {
-    welcomeEnabled: Boolean(body.welcomeEnabled),
-    welcomeChannelId: String(body.welcomeChannelId || ""),
-    welcomeMessage: String(body.welcomeMessage || "").slice(0, 1800),
-    welcomeEmbed: body.welcomeEmbed !== false
+    ...previous,
+    ...(Object.prototype.hasOwnProperty.call(body, "welcomeEnabled") ? {
+      welcomeEnabled: Boolean(body.welcomeEnabled),
+      welcomeChannelId: String(body.welcomeChannelId || ""),
+      welcomeMessage: String(body.welcomeMessage || "").slice(0, 1800),
+      welcomeEmbed: body.welcomeEmbed !== false
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "automodEnabled") ? {
+      automodEnabled: Boolean(body.automodEnabled),
+      automodInvites: Boolean(body.automodInvites),
+      automodLinks: Boolean(body.automodLinks),
+      automodSpam: Boolean(body.automodSpam),
+      automodMentions: Boolean(body.automodMentions)
+    } : {})
   };
   if (settings.welcomeEnabled && !settings.welcomeChannelId) {
     return res.status(400).json({ error: "Choose a welcome channel first." });
