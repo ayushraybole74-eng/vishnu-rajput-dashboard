@@ -218,11 +218,13 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     } catch (botError) {
       console.error("Bot guild lookup unavailable:", botError.message);
     }
-    const manageableGuilds = userGuilds.filter(canManageGuild);
-    res.json(manageableGuilds.map(g => ({
+    // Return every server granted by Discord OAuth so the picker is never
+    // blank just because a member lacks Manage Server permission.
+    res.json(userGuilds.map(g => ({
       id: g.id,
       name: g.name,
       icon: g.icon,
+      canManage: canManageGuild(g),
       botPresent: botMap.has(g.id),
       botServiceAvailable,
       settings: getGuildSettings(g.id)
