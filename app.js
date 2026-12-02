@@ -19,8 +19,9 @@ async function api(url, options={}) {
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
- $("coming-page").classList.toggle("hidden",!moduleInfo[page]);
- const title=page==="welcome"?"Welcome":moduleInfo[page]?.[0]||"Overview";
+ $("coming-page").classList.toggle("hidden",!moduleInfo[page]||page==="automod");
+ $("automod-page").classList.toggle("hidden",page!=="automod");
+ const title=page==="welcome"?"Welcome":page==="automod"?"AutoMod":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
