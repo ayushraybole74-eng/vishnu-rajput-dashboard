@@ -1,7 +1,15 @@
 const $ = (id) => document.getElementById(id);
 let selectedGuild = null;
 let guilds = [];
-
+const moduleInfo = {
+  goodbye: ["Goodbye messages", "Configure a farewell message when a member leaves. This module is planned and not active yet."],
+  autoroles: ["Auto Roles", "Automatically assign selected roles to new members. This module is planned and not active yet."],
+  reactionroles: ["Reaction Roles", "Let members choose roles through message interactions. This module is planned and not active yet."],
+  moderation: ["Moderation", "Manage moderation tools and server safety settings. This module is planned and not active yet."],
+  automod: ["AutoMod", "Configure automated message and spam protections. This module is planned and not active yet."],
+  logs: ["Audit Logs", "Choose channels for server and moderation event logs. This module is planned and not active yet."],
+  custom: ["Custom Commands", "Create server-specific custom bot commands. This module is planned and not active yet."]
+};
 async function api(url, options = {}) {
   const response = await fetch(url, {
     ...options,
@@ -14,16 +22,31 @@ async function api(url, options = {}) {
 function showPage(page) {
   $("overview-page").classList.toggle("hidden", page !== "overview");
   $("welcome-page").classList.toggle("hidden", page !== "welcome");
-  $("page-title").textContent = page === "welcome" ? "Welcome module" : "Overview";
+  $("coming-page").classList.toggle("hidden", !moduleInfo[page]);
+  $("page-title").textContent = page === "welcome" ? "Welcome module" : moduleInfo[page]?.[0] || "Overview";
+  if (moduleInfo[page]) {
+    $("coming-title").textContent = moduleInfo[page][0];
+    $("coming-description").textContent = moduleInfo[page][1];
+  }
   document.querySelectorAll(".nav[data-page]").forEach(n => n.classList.toggle("active", n.dataset.page === page));
 }
 document.querySelectorAll(".nav[data-page]").forEach(button => button.addEventListener("click", () => {
-  if (button.dataset.page === "welcome" && !selectedGuild) return;
-  showPage(button.dataset.page);
+  const page = button.dataset.page;
+  if (page === "welcome" && !selectedGuild) return;
+  if (moduleInfo[page] && !selectedGuild) {
+    $("coming-title").textContent = "Select a server first";
+    $("coming-description").textContent = "Go to Overview and select a server to view its module settings.";
+    $("overview-page").classList.add("hidden");
+    $("welcome-page").classList.add("hidden");
+    $("coming-page").classList.remove("hidden");
+    $("page-title").textContent = "Select a server";
+    return;
+  }
+  showPage(page);
 }));
 $("back").addEventListener("click", () => { selectedGuild = null; showPage("overview"); });
+$("coming-back").addEventListener("click", () => { selectedGuild = null; showPage("overview"); });
 $("refresh").addEventListener("click", loadGuilds);
-
 async function init() {
   try {
     const data = await api("/api/me");
@@ -45,6 +68,7 @@ async function loadGuilds() {
   $("guild-grid").innerHTML = '<div class="loading">Loading your servers…</div>';
   try {
     guilds = await api("/api/guilds");
+    $("server-count").textContent = guilds.length;
     if (!guilds.length) {
       $("guild-grid").innerHTML = '<div class="empty">No manageable servers found. Make sure you have <b>Manage Server</b> permission in Discord.</div>';
       return;
