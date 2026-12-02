@@ -6,7 +6,7 @@ const moduleInfo = {
  autoroles:["Auto Roles","Choose roles to assign automatically when members join. Bot-side role assignment is not active yet."],
  reactionroles:["Reaction Roles","Build message-based role menus for your community. This module is not active yet."],
  moderation:["Moderation","Configure moderation actions and staff permissions. The bot-side moderation tools are not active yet."],
- automod:["AutoMod","Plan filters for spam, links, and unwanted messages. Automated enforcement is not active yet."],
+ automod:["AutoMod","Configure automatic filters for Discord invites, links, spam and excessive mentions."],
  logs:["Audit Logs","Choose where member, message, and moderation events should be recorded. Logging support is not active yet."],
  custom:["Custom Commands","Create custom replies and shortcuts for your server. Command execution support is not active yet."]
 };
