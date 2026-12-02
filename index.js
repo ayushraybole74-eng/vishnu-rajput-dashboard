@@ -16,7 +16,7 @@ const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
 // Cache the OAuth guild list briefly and share in-flight requests. Server selection
 // loads settings and channels together, so both checks must not hit Discord separately.
 const guildListCache = new Map();
-const GUILD_CACHE_TTL_MS = 60 * 1000;
+const GUILD_CACHE_TTL_MS = 5 * 60 * 1000;
 
 for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET"]) {
   if (!process.env[key]) {
@@ -76,11 +76,12 @@ function canManageGuild(guild) {
 async function discordFetch(url, token) {
   const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
   if (response.status === 429) {
-    const retryAfter = Number(response.headers.get("retry-after") || 0);
-    const waitSeconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 0;
-    throw new Error(waitSeconds
-      ? `Discord rate limit reached. Please wait ${waitSeconds} seconds, then try again.`
-      : "Discord rate limit reached. Please wait a minute, then try again.");
+    const details = await response.json().catch(() => ({}));
+    const headerDelay = Number(response.headers.get("retry-after") || 0);
+    const bodyDelay = Number(details.retry_after || 0);
+    const waitSeconds = Math.max(1, Math.ceil(Math.max(headerDelay, bodyDelay)));
+    console.warn("Discord API rate limit:", { route: new URL(url).pathname, retryAfterSeconds: waitSeconds });
+    throw new Error(`Discord is temporarily rate-limiting this request. Please wait ${waitSeconds} seconds, then try again.`);
   }
   if (!response.ok) throw new Error(`Discord API returned ${response.status}`);
   return response.json();
@@ -219,7 +220,7 @@ async function checkGuildAccess(req, res, next) {
   try {
     const config = botConfig(res);
     if (!config) return;
-    const userGuilds = await discordFetch(`${DISCORD_API}/users/@me/guilds`, req.session.accessToken);
+    const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
     const userGuild = userGuilds.find(g => g.id === req.params.guildId);
     if (!userGuild || !canManageGuild(userGuild)) {
       return res.status(403).json({ error: "Manage Server permission is required." });
