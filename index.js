@@ -247,7 +247,7 @@ app.get("/api/guilds/:guildId/channels", requireLogin, checkGuildAccess, async (
   }
 });
 
-app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, res) => {
+app.get("/api/guilds/:guildId/roles", requireLogin, checkGuildAccess, async (req,res)=>{try{const data=await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/roles`);res.json(data.roles||[]);}catch(error){res.status(502).json({error:error.message||"Could not load roles."});}});\n\napp.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, res) => {
   res.json(getGuildSettings(req.params.guildId));
 });
 
