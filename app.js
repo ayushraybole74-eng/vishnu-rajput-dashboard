@@ -46,7 +46,8 @@ $("save-joinroles").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("joinroles-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({joinRoleIds:[...$("join-role-select").selectedOptions].map(o=>o.value),joinWaitScreening:$("join-wait-screening").checked,joinDelayEnabled:$("join-delay-enabled").checked,joinDelaySeconds:Number($("join-delay-seconds").value)||10})});$("joinroles-status").textContent="Join Roles settings saved.";}catch(e){$("joinroles-status").textContent=e.message;}
 });
-\nasync function api(url, options={}) {
+
+async function api(url, options={}) {
  const response=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
  const data=await response.json().catch(()=>({}));
  if(!response.ok) throw new Error(data.error||"Request failed");
@@ -58,7 +59,8 @@ function showPage(page) {
  $("coming-page").classList.toggle("hidden",!["overview","welcome","goodbye","autoroles","automod"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
- $("autoroles-page").classList.toggle("hidden",page!=="autoroles");\n $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
+ $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
+ $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
  const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
@@ -112,12 +114,15 @@ async function openGuild(id){
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
-  $("automod-enabled").checked=!!settings.automodEnabled;\n autoRuleState=settings.automodRules||{}; renderAutoModRules(autoRuleState);\n $("join-wait-screening").checked=settings.joinWaitScreening!==false; $("join-delay-enabled").checked=!!settings.joinDelayEnabled; $("join-delay-seconds").value=settings.joinDelaySeconds||10;
+  $("automod-enabled").checked=!!settings.automodEnabled;
+ autoRuleState=settings.automodRules||{}; renderAutoModRules(autoRuleState);
+ $("join-wait-screening").checked=settings.joinWaitScreening!==false; $("join-delay-enabled").checked=!!settings.joinDelayEnabled; $("join-delay-seconds").value=settings.joinDelaySeconds||10;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
   $("welcome-channel").value=settings.welcomeChannelId||"";
   $("goodbye-enabled").checked=!!settings.goodbyeEnabled; $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!"; $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
   $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML; $("goodbye-channel").value=settings.goodbyeChannelId||"";
-  $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join(""); [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));\n  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
+  $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join(""); [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
+  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
  }catch(error){alert(error.message);}
