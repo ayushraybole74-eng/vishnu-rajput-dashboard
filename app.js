@@ -107,7 +107,8 @@ $("refresh").addEventListener("click",loadGuilds);
 async function init(){
  try{
   const data=await api("/api/me");
-  if(!data.user){$("app-content").classList.add("hidden");$("login-panel").classList.remove("hidden");$("user-area").innerHTML='<a class="login" href="/auth/discord">Login with Discord</a>';return;}
+  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("login-panel").classList.remove("hidden");$("user-area").innerHTML='<a class="login" href="/auth/discord">Login with Discord</a>';return;}
+  document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
   $("login-panel").classList.add("hidden");
   $("app-content").classList.remove("hidden");
   $("user-area").innerHTML=`${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:""}<span>${escapeHtml(data.user.username)}</span><button class="ghost" id="logout">Logout</button>`;
@@ -177,6 +178,8 @@ async function openGuild(id){
  $("server-switch").querySelector(".server-avatar").textContent=selectedGuild.name.slice(0,2).toUpperCase();
  if(!selectedGuild.botPresent){alert("Vishnu Rajput Bot is not in this server yet. Add the bot first, then refresh.");return;}
  $("selected-name").textContent=selectedGuild.name;
+ $("save-status").textContent="Loading server controls…";
+ showPage("welcome");
  $("server-count").textContent=guilds.filter(g=>g.canManage).length;
  try{
   const [settings,channels,roles]=await Promise.all([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
@@ -194,7 +197,7 @@ async function openGuild(id){
   $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
- }catch(error){alert(error.message);}
+ }catch(error){$("save-status").textContent="Could not load controls: "+error.message;showPage("welcome");console.error("Server controls load failed:",error);}
 }
 function currentSettings(){return{welcomeEnabled:$("welcome-enabled").checked,welcomeChannelId:$("welcome-channel").value,welcomeMessage:$("welcome-message").value,welcomeEmbed:$("welcome-embed").checked};}
 function updateWelcomePreview(){
