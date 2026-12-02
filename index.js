@@ -13,6 +13,10 @@ const DATA_DIR = path.join(__dirname, "data");
 const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
 const DISCORD_API = "https://discord.com/api/v10";
 const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
+// Cache the OAuth guild list briefly and share in-flight requests. Server selection
+// loads settings and channels together, so both checks must not hit Discord separately.
+const guildListCache = new Map();
+const GUILD_CACHE_TTL_MS = 60 * 1000;
 
 for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET"]) {
   if (!process.env[key]) {
@@ -71,8 +75,27 @@ function canManageGuild(guild) {
 }
 async function discordFetch(url, token) {
   const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (response.status === 429) {
+    const retryAfter = Number(response.headers.get("retry-after") || 0);
+    const waitSeconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 0;
+    throw new Error(waitSeconds
+      ? `Discord rate limit reached. Please wait ${waitSeconds} seconds, then try again.`
+      : "Discord rate limit reached. Please wait a minute, then try again.");
+  }
   if (!response.ok) throw new Error(`Discord API returned ${response.status}`);
   return response.json();
+}
+async function getUserGuilds(userId, token) {
+  const cached = guildListCache.get(userId);
+  if (cached && cached.expiresAt > Date.now()) return cached.promise;
+  const promise = discordFetch(`${DISCORD_API}/users/@me/guilds`, token);
+  guildListCache.set(userId, { promise, expiresAt: Date.now() + GUILD_CACHE_TTL_MS });
+  try {
+    return await promise;
+  } catch (error) {
+    guildListCache.delete(userId);
+    throw error;
+  }
 }
 function botConfig(res) {
   const base = (process.env.BOT_SERVICE_URL || "").replace(/\/+$/, "");
@@ -157,6 +180,7 @@ app.get("/auth/callback", async (req, res) => {
       avatar: user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128` : null
     };
     req.session.accessToken = tokenData.access_token;
+    guildListCache.delete(user.id);
     res.redirect("/");
   } catch (error) {
     console.error("OAuth callback error:", error);
@@ -174,7 +198,7 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     const config = botConfig(res);
     if (!config) return;
     const [userGuilds, botData] = await Promise.all([
-      discordFetch(`${DISCORD_API}/users/@me/guilds`, req.session.accessToken),
+      getUserGuilds(req.session.user.id, req.session.accessToken),
       botRequest(config, "/internal/guilds")
     ]);
     const botMap = new Map(botData.guilds.map(g => [g.id, g]));
