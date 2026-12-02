@@ -143,7 +143,21 @@ app.use(session({
     maxAge: 7 * 24 * 60 * 60 * 1000
   }
 }));
-app.use(express.static(__dirname));
+// Serve only the two browser assets the dashboard needs. Do not expose
+// the repository root (index.js, package.json, README, data/, or config files).
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
+});
+app.get("/app.js", (req, res) => {
+  res.type("application/javascript").sendFile(path.join(__dirname, "app.js"));
+});
+app.get("/style.css", (req, res) => {
+  res.type("text/css").sendFile(path.join(__dirname, "style.css"));
+});
 
 app.get("/internal/settings", requireBotSecret, (req, res) => {
   res.json(readSettings());
