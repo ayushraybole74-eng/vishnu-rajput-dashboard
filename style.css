@@ -255,3 +255,90 @@ body.logged-in #login-panel{display:none!important}
 .dashboard-welcome-mark span{font-size:35px;font-weight:900;color:#fff}
 .dashboard-welcome-mark small{font-size:7px;letter-spacing:1.2px;color:#c3e3ff}
 @media(max-width:650px){.dashboard-welcome{padding:19px 17px;border-radius:12px}.dashboard-welcome-copy h2{font-size:23px}.dashboard-welcome-copy p{font-size:10px}.dashboard-welcome-mark{width:75px;height:75px;flex-basis:75px;border-radius:17px}.dashboard-welcome-mark span{font-size:25px}.dashboard-welcome-mark small{font-size:6px}.profile-name{max-width:78px}.profile-chip{gap:6px;padding-right:8px}}
+
+
+/* v13: clear visual hierarchy for auth, control-center home, and server modules */
+body.logged-out{background:#081321}
+body.logged-out .app-shell{display:block;min-height:100vh;background:radial-gradient(ellipse at 78% 18%,#153d61 0,transparent 42%),#081321}
+body.logged-out .main{width:100%;max-width:none;padding:32px 18px;display:grid;place-items:center}
+body.logged-out #login-panel{width:min(1040px,100%);min-height:560px;margin:0;padding:clamp(26px,6vw,72px);display:flex!important;align-items:center;gap:35px;border:1px solid #294a69;border-radius:26px;background:linear-gradient(125deg,#10243a 0%,#102c49 58%,#12385b 100%);box-shadow:0 35px 100px #0009;position:relative}
+body.logged-out #login-panel:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff0b;border-radius:18px;pointer-events:none}
+body.logged-out .login-copy{max-width:570px}
+body.logged-out .login-copy .overline{color:#66c5ff;font-size:10px;letter-spacing:2px}
+body.logged-out .login-copy h2{font-size:clamp(40px,6vw,64px);line-height:1.02;color:#f5f9ff;margin:20px 0}
+body.logged-out .login-copy h2 span{color:#56baff}
+body.logged-out .login-copy p{max-width:550px;color:#b2c7dc;font-size:13px;line-height:1.8}
+body.logged-out .login-disclosure{font-size:10px!important;color:#819db8!important}
+body.logged-out .login-copy .primary{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-width:245px;min-height:54px;margin-top:22px;padding:0 23px;border:1px solid #5ebcff;border-radius:12px;background:linear-gradient(110deg,#168ee7,#2564d9);box-shadow:0 12px 30px #087bd344;font-size:13px}
+body.logged-out .login-art{width:280px;height:280px;flex:0 0 280px;margin-left:auto;border:1px solid #62baff44;border-radius:38px;background:radial-gradient(circle,#2d80bb55,transparent 68%);transform:rotate(3deg)}
+body.logged-out .art-logo{width:150px;height:150px;border-radius:35px;background:linear-gradient(145deg,#45b8ff,#15558c);box-shadow:0 25px 65px #020b17aa;font-size:54px}
+body.logged-in{background:#081321}
+body.logged-in .app-shell{background:#081321}
+body.logged-in .sidebar{width:258px;min-width:258px;background:linear-gradient(180deg,#0d1c2e,#0a1727);border-right:1px solid #203a54;padding:21px 13px}
+body.logged-in .brand{padding-bottom:25px}
+body.logged-in .brand-mark{background:linear-gradient(145deg,#39b9ff,#1765bc);border-radius:12px}
+body.logged-in .server-switch{background:#132943;border:1px solid #294967;border-radius:12px;padding:12px;margin-bottom:20px}
+body.logged-in .nav{border-radius:9px;margin:2px 0;padding:10px 12px;color:#9eb4ca}
+body.logged-in .nav.active{background:linear-gradient(90deg,#174d79,#173858);color:#f3f9ff;box-shadow:inset 3px 0 #48baff}
+body.logged-in .side-label{color:#5f82a3}
+body.logged-in .main{max-width:none;padding:0 clamp(16px,3vw,42px) 30px;background:radial-gradient(ellipse at 70% 0%,#12304a55,transparent 38%),#081321}
+body.logged-in .topbar{min-height:88px;border-color:#20384f;margin-bottom:25px}
+body.logged-in .topbar h1{color:#f0f7ff}
+body.logged-in .breadcrumb{color:#7896b3}
+body.logged-in .top-server{padding:9px 12px;background:#10243a;border:1px solid #203d59;border-radius:10px}
+body.logged-in .profile-chip{background:#142b43;border-color:#2c4d6c;padding:5px 13px 5px 6px}
+body.logged-in #overview-page{width:100%;max-width:1280px;margin:0 auto}
+body.logged-in .page-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 20px}
+body.logged-in .page-intro h2{font-size:27px;color:#f1f7ff;margin:7px 0}
+body.logged-in .page-intro p{color:#9eb5cc}
+body.logged-in .dashboard-welcome{max-width:none;min-height:178px;margin:0 0 22px;padding:30px 34px;border-radius:18px;border-color:#2b5b82;background:radial-gradient(circle at 84% 40%,#258ed755,transparent 29%),linear-gradient(115deg,#12395c,#102b48 64%,#123657);box-shadow:0 20px 55px #020a1680}
+body.logged-in .dashboard-welcome-copy h2{font-size:35px}
+body.logged-in .dashboard-welcome-copy p{font-size:13px}
+body.logged-in .dashboard-welcome-mark{width:122px;height:122px;flex-basis:122px;border-radius:28px}
+body.logged-in .stats-grid{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 25px}
+body.logged-in .stat-card{min-height:104px;display:flex;align-items:center;gap:15px;background:#102239;border:1px solid #24425f;border-radius:14px;padding:19px}
+body.logged-in .section-head{margin:22px 0 13px}
+body.logged-in .section-head h2{color:#f0f7ff;font-size:20px}
+body.logged-in .section-head p{color:#91a9c2}
+body.logged-in .server-picker{max-width:none;margin:0;padding:18px;background:#102239;border:1px solid #294967;border-radius:16px}
+body.logged-in .server-picker-head{padding-bottom:15px;margin-bottom:13px}
+body.logged-in .server-picker-head b{font-size:15px}
+body.logged-in .guild-grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}
+body.logged-in .server-picker .guild-card{min-height:82px;padding:13px;background:#142b43;border-color:#294865}
+body.logged-in .server-picker .guild-info b{font-size:12px}
+body.logged-in .module-heading{max-width:1180px;margin:8px auto 20px}
+body.logged-in .welcome-layout{max-width:1180px;margin:0 auto;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);gap:18px}
+body.logged-in .module-card,body.logged-in .preview-card,body.logged-in .note{background:#102239;border-color:#294967;border-radius:15px}
+body.logged-in .module-card{padding:22px}
+body.logged-in .preview-card{padding:18px}
+body.logged-in .page-panel{width:100%}
+@media(max-width:850px){
+ body.logged-out .login-art{width:190px;height:190px;flex-basis:190px}
+ body.logged-out .art-logo{width:115px;height:115px;font-size:42px}
+ body.logged-in .welcome-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ body.logged-out .main{padding:12px}
+ body.logged-out #login-panel{min-height:0;display:block!important;padding:28px 22px;border-radius:18px}
+ body.logged-out .login-copy h2{font-size:42px}
+ body.logged-out .login-art{display:none}
+ body.logged-in .sidebar{width:176px;min-width:176px;padding:13px 8px}
+ body.logged-in .main{padding:0 12px 20px}
+ body.logged-in .topbar{min-height:70px;gap:8px}
+ body.logged-in .topbar h1{font-size:18px}
+ body.logged-in .topbar-right{gap:7px}
+ body.logged-in .top-server{display:none}
+ body.logged-in .profile-name{max-width:80px}
+ body.logged-in .page-intro{align-items:flex-start;flex-direction:column}
+ body.logged-in .page-intro h2{font-size:22px}
+ body.logged-in .dashboard-welcome{min-height:140px;padding:20px 17px}
+ body.logged-in .dashboard-welcome-copy h2{font-size:25px}
+ body.logged-in .dashboard-welcome-mark{width:72px;height:72px;flex-basis:72px}
+ body.logged-in .dashboard-welcome-mark span{font-size:24px}
+ body.logged-in .stats-grid{grid-template-columns:1fr;gap:9px}
+ body.logged-in .stat-card{min-height:76px;padding:13px}
+ body.logged-in .server-picker{padding:12px}
+ body.logged-in .server-picker-head{align-items:stretch;flex-direction:column}
+ body.logged-in .guild-grid{grid-template-columns:1fr}
+ body.logged-in .module-card{padding:15px}
+}
