@@ -1,71 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <title>Vishnu Rajput • Control Panel</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318"><title>Vishnu Rajput • Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-icon">VR</div><div><b>VISHNU RAJPUT</b><small>BOT CONTROL PANEL</small></div></div>
-      <div class="side-label">MAIN</div>
-      <button class="nav active" data-page="overview">⌂ <span>Overview</span></button>
-      <div class="side-label">SERVER MODULES</div>
-      <button class="nav" data-page="welcome">✦ <span>Welcome</span></button>
-      <button class="nav" data-page="goodbye">⇥ <span>Goodbye</span><em>SOON</em></button>
-      <button class="nav" data-page="autoroles">♙ <span>Auto Roles</span><em>SOON</em></button>
-      <button class="nav" data-page="reactionroles">◎ <span>Reaction Roles</span><em>SOON</em></button>
-      <button class="nav" data-page="moderation">⌁ <span>Moderation</span><em>SOON</em></button>
-      <button class="nav" data-page="automod">◉ <span>AutoMod</span><em>SOON</em></button>
-      <button class="nav" data-page="logs">▤ <span>Audit Logs</span><em>SOON</em></button>
-      <button class="nav" data-page="custom">⌘ <span>Custom Commands</span><em>SOON</em></button>
-      <div class="side-bottom"><span class="status-dot"></span> Dashboard online</div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div><span class="eyebrow">VISHNU RAJPUT BOT / CONTROL CENTER</span><h1 id="page-title">Overview</h1></div>
-        <div class="user-area" id="user-area"><a class="login" href="/auth/discord">Login with Discord</a></div>
-      </header>
-      <section id="login-panel" class="hero hidden">
-        <div class="hero-glow"></div>
-        <div class="hero-content"><span class="pill">DISCORD BOT DASHBOARD</span><h2>One place.<br><span>Total control.</span></h2><p>Connect Discord, select your server, and manage Vishnu Rajput Bot from this control panel.</p><a class="primary" href="/auth/discord">Continue with Discord <b>→</b></a></div>
-        <div class="hero-mark">VR</div>
-      </section>
-      <section id="app-content" class="hidden">
-        <div id="overview-page">
-          <div class="welcome-banner"><div><span class="pill">CONTROL CENTER</span><h2>Welcome to Vishnu Rajput.</h2><p>Your server tools, settings and bot controls in one dashboard.</p></div><div class="banner-orb">VR</div></div>
-          <div class="stats-grid">
-            <div class="stat-card"><span>AVAILABLE SERVERS</span><b id="server-count">—</b><small>Manageable Discord servers</small></div>
-            <div class="stat-card"><span>BOT CONNECTION</span><b class="stat-live">● Ready</b><small>Choose a server to configure</small></div>
-            <div class="stat-card"><span>CONTROL MODULES</span><b>09</b><small>Modules planned for the panel</small></div>
-          </div>
-          <div class="section-head"><div><h2>Your servers</h2><p>Servers where you have Manage Server permission</p></div><button class="ghost" id="refresh">↻ Refresh</button></div>
-          <div id="guild-grid" class="guild-grid"><div class="loading">Loading your servers…</div></div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">VR</span><span><b>VISHNU RAJPUT</b><small>BOT DASHBOARD</small></span></a>
+    <div class="server-switch"><span class="server-avatar">VR</span><span><small>MANAGING SERVER</small><b>Choose a server</b></span><span class="chevron">⌄</span></div>
+    <div class="side-label">GENERAL</div>
+    <button class="nav active" data-page="overview"><i>⌂</i><span>Overview</span></button>
+    <div class="side-label">WELCOME & ENGAGEMENT</div>
+    <button class="nav" data-page="welcome"><i>✦</i><span>Welcome</span></button>
+    <button class="nav" data-page="goodbye"><i>⇥</i><span>Goodbye</span><em>SOON</em></button>
+    <button class="nav" data-page="autoroles"><i>♙</i><span>Auto Roles</span><em>SOON</em></button>
+    <button class="nav" data-page="reactionroles"><i>◎</i><span>Reaction Roles</span><em>SOON</em></button>
+    <div class="side-label">SERVER MANAGEMENT</div>
+    <button class="nav" data-page="moderation"><i>⌁</i><span>Moderation</span><em>SOON</em></button>
+    <button class="nav" data-page="automod"><i>◉</i><span>AutoMod</span><em>SOON</em></button>
+    <button class="nav" data-page="logs"><i>▤</i><span>Audit Logs</span><em>SOON</em></button>
+    <button class="nav" data-page="custom"><i>⌘</i><span>Custom Commands</span><em>SOON</em></button>
+    <div class="sidebar-bottom"><span class="online-dot"></span><span>Dashboard operational</span><small>VISHNU RAJPUT BOT</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="breadcrumb">DASHBOARD <span>/</span> <b id="page-title">Overview</b></div><h1 id="heading-title">Overview</h1></div><div class="user-area" id="user-area"><a class="login" href="/auth/discord">Login with Discord</a></div></header>
+    <section id="login-panel" class="login-panel hidden"><div class="login-copy"><span class="overline">YOUR DISCORD, YOUR SETTINGS</span><h2>Manage your<br><span>community.</span></h2><p>Connect Discord to configure Vishnu Rajput Bot with one clean control panel.</p><a class="primary" href="/auth/discord">Continue with Discord <b>→</b></a></div><div class="login-art"><div class="art-ring"></div><div class="art-logo">VR</div></div></section>
+    <section id="app-content" class="hidden">
+      <div id="overview-page">
+        <div class="hero-card"><div><span class="tag">CONTROL CENTER</span><h2>Welcome back.</h2><p>Everything you need to manage your Discord server, in one place.</p></div><div class="hero-symbol">VR</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▦</span><div><small>AVAILABLE SERVERS</small><b id="server-count">—</b><p>Servers you can manage</p></div></article>
+          <article class="stat-card"><span class="stat-icon green">●</span><div><small>BOT STATUS</small><b class="live-text">Connected</b><p>Choose a server to get started</p></div></article>
+          <article class="stat-card"><span class="stat-icon purple">✧</span><div><small>MODULES</small><b>09</b><p>Tools in your control panel</p></div></article>
         </div>
-        <div id="welcome-page" class="page-panel hidden">
-          <div class="section-head"><div><h2>Welcome messages</h2><p>Automatically greet members when they join.</p></div><button class="ghost" id="back">← Servers</button></div>
-          <div class="module-card">
-            <div class="module-title"><div class="module-icon">✦</div><div><h3>Welcome module</h3><p>Configure the welcome message for <b id="selected-name">your server</b>.</p></div><label class="switch"><input type="checkbox" id="welcome-enabled"><span></span></label></div>
-            <div class="field"><label for="welcome-channel">WELCOME CHANNEL</label><select id="welcome-channel"><option value="">Choose a text channel</option></select></div>
-            <div class="field"><label for="welcome-message">WELCOME MESSAGE</label><textarea id="welcome-message" rows="5" maxlength="1800">Welcome {user} to **{server}**! You are member #{count}.</textarea><small>Variables: <code>{user}</code> mention · <code>{server}</code> server name · <code>{count}</code> member count</small></div>
-            <label class="check-row"><input type="checkbox" id="welcome-embed" checked><span>Send as a Discord embed</span></label>
-            <div class="actions"><button class="primary" id="save-welcome">Save changes</button><button class="ghost" id="test-welcome">Send test message</button><span id="save-status" class="status"></span></div>
-          </div>
-          <div class="note"><b>Bot permissions required</b><p>The bot needs View Channel, Send Messages, and Embed Links (when embeds are enabled) in the selected channel. Enable the Server Members Intent in the Discord Developer Portal so join events can be received.</p></div>
+        <div class="section-head"><div><h2>Your servers</h2><p>Select a server to open its settings.</p></div><button class="ghost" id="refresh">↻ Refresh</button></div>
+        <div id="guild-grid" class="guild-grid"><div class="loading">Loading your servers…</div></div>
+      </div>
+      <div id="welcome-page" class="page-panel hidden">
+        <div class="section-head"><div><h2>Welcome messages</h2><p>Give every new member a warm introduction.</p></div><button class="ghost" id="back">← All servers</button></div>
+        <div class="module-card">
+          <div class="module-title"><span class="module-icon">✦</span><div><h3>Welcome module</h3><p>Settings for <b id="selected-name">your server</b></p></div><label class="switch"><input type="checkbox" id="welcome-enabled"><span></span></label></div>
+          <div class="field"><label for="welcome-channel">WELCOME CHANNEL</label><select id="welcome-channel"><option value="">Choose a text channel</option></select></div>
+          <div class="field"><label for="welcome-message">WELCOME MESSAGE</label><textarea id="welcome-message" rows="7" maxlength="1800">Welcome {user} to **{server}**! You are member #{count}.</textarea><small>Use <code>{user}</code> for member mention · <code>{server}</code> for server name · <code>{count}</code> for member count. Emojis and Discord formatting are supported.</small></div>
+          <label class="check-row"><input type="checkbox" id="welcome-embed" checked><span>Send as a rich embed</span></label>
+          <div class="actions"><button class="primary" id="save-welcome">Save changes</button><button class="ghost" id="test-welcome">Send test message</button><span id="save-status" class="status"></span></div>
         </div>
-        <div id="coming-page" class="module-card coming-page hidden">
-          <div class="module-icon">✧</div><span class="pill">MODULE IN DEVELOPMENT</span>
-          <h2 id="coming-title">More server tools</h2>
-          <p id="coming-description">This module is planned for a future dashboard update. It is not active yet.</p>
-          <button class="ghost" id="coming-back">← Back to servers</button>
-        </div>
-      </section>
-      <footer>VISHNU RAJPUT BOT <span>•</span> DASHBOARD</footer>
-    </main>
-  </div>
-  <script src="/app.js"></script>
-</body>
-</html>
+        <div class="note"><b>Required permissions</b><p>Give the bot View Channel, Send Messages and Embed Links in the selected channel. Server Members Intent must be enabled in the Discord Developer Portal.</p></div>
+      </div>
+      <div id="coming-page" class="module-card coming-page hidden"><span class="module-icon">✧</span><span class="tag">COMING IN THE NEXT BUILD</span><h2 id="coming-title">Module setup</h2><p id="coming-description">This module is not connected to the bot yet. It will become configurable here when its bot-side support is ready.</p><button class="ghost" id="coming-back">← Back to servers</button></div>
+    </section>
+    <footer><span class="footer-mark">VR</span> VISHNU RAJBOT BOT <i>•</i> COMMUNITY CONTROL PANEL</footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>
