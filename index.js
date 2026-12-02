@@ -105,13 +105,10 @@ async function getUserGuilds(userId, token) {
     throw error;
   }
 }
-function botConfig(res) {
+function botConfig() {
   const base = (process.env.BOT_SERVICE_URL || "").replace(/\/+$/, "");
   const secret = process.env.BOT_SYNC_SECRET;
-  if (!base || !secret) {
-    res.status(503).json({ error: "Bot connection is not configured yet." });
-    return null;
-  }
+  if (!base || !secret) return null;
   return { base, secret };
 }
 async function botRequest(config, route, options = {}) {
@@ -178,7 +175,7 @@ app.get("/auth/discord", (req, res) => {
 
 app.get("/auth/invite", requireLogin, (req, res) => {
   const guildId = String(req.query.guild_id || "");
-  if (!/^\\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
+  if (!/^\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
   const params = new URLSearchParams({
     client_id: process.env.DISCORD_CLIENT_ID,
     scope: "bot applications.commands",
@@ -244,11 +241,13 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     let botMap = new Map();
     let botServiceAvailable = false;
     try {
-      const config = botConfig(res);
+      const config = botConfig();
       if (config) {
         const botData = await botRequest(config, "/internal/guilds");
         botMap = new Map((botData.guilds || []).map(g => [g.id, g]));
         botServiceAvailable = true;
+      } else {
+        console.warn("Bot service is not configured; returning Discord server list without bot status.");
       }
     } catch (botError) {
       console.error("Bot guild lookup unavailable:", botError.message);
@@ -275,8 +274,8 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
 
 async function checkGuildAccess(req, res, next) {
   try {
-    const config = botConfig(res);
-    if (!config) return;
+    const config = botConfig();
+    if (!config) return res.status(503).json({ error: "Bot connection is not configured yet." });
     const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
     const userGuild = userGuilds.find(g => g.id === req.params.guildId);
     if (!userGuild || !canManageGuild(userGuild)) {
