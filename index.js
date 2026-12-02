@@ -162,6 +162,19 @@ app.get("/auth/discord", (req, res) => {
   res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
 });
 
+app.get("/auth/invite", requireLogin, (req, res) => {
+  const guildId = String(req.query.guild_id || "");
+  if (!/^\\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
+  const params = new URLSearchParams({
+    client_id: process.env.DISCORD_CLIENT_ID,
+    scope: "bot applications.commands",
+    permissions: "0",
+    guild_id: guildId,
+    disable_guild_select: "true"
+  });
+  res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
+});
+
 app.get("/auth/callback", async (req, res) => {
   try {
     const { code, state } = req.query;
