@@ -2,8 +2,8 @@ const $ = id => document.getElementById(id);
 let selectedGuild = null;
 let guilds = [];
 const moduleInfo = {
- goodbye:["Goodbye messages","Set a farewell channel, message, and embed when a member leaves. Bot-side support is being built."],
- autoroles:["Auto Roles","Choose roles to assign automatically when members join. Bot-side role assignment is not active yet."],
+ goodbye:["Goodbye messages","Configure a farewell channel, message, and embed when a member leaves."],
+ autoroles:["Auto Roles","Choose roles that are assigned automatically when members join."],
  reactionroles:["Reaction Roles","Build message-based role menus for your community. This module is not active yet."],
  moderation:["Moderation","Configure moderation actions and staff permissions. The bot-side moderation tools are not active yet."],
  automod:["AutoMod","Configure automatic filters for Discord invites, links, spam and excessive mentions."],
@@ -20,7 +20,7 @@ function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
  $("coming-page").classList.toggle("hidden",!moduleInfo[page]||page==="automod");
- $("automod-page").classList.toggle("hidden",page!=="automod");
+ $("automod-page").classList.toggle("hidden",page!=="automod");\n $("goodbye-page").classList.toggle("hidden",page!=="goodbye");\n $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  const title=page==="welcome"?"Welcome":page==="automod"?"AutoMod":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
@@ -35,7 +35,7 @@ document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventList
 $("server-switch").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("coming-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
-$("automod-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
+$("automod-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});\n$("goodbye-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});\n$("autoroles-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("refresh").addEventListener("click",loadGuilds);
 async function init(){
  try{
@@ -68,7 +68,7 @@ async function openGuild(id){
  $("selected-name").textContent=selectedGuild.name;
  $("server-count").textContent=guilds.length;
  try{
-  const [settings,channels]=await Promise.all([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`)]);
+  const [settings,channels,roles]=await Promise.all([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
@@ -78,7 +78,7 @@ async function openGuild(id){
   $("automod-spam").checked=!!settings.automodSpam;
   $("automod-mentions").checked=!!settings.automodMentions;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
-  $("welcome-channel").value=settings.welcomeChannelId||"";
+  $("welcome-channel").value=settings.welcomeChannelId||"";\n  $("goodbye-enabled").checked=!!settings.goodbyeEnabled; $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!"; $("goodbye-embed").checked=settings.goodbyeEmbed!==false;\n  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML; $("goodbye-channel").value=settings.goodbyeChannelId||"";\n  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");\n  [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));\n  $("automod-caps").checked=!!settings.automodCaps; $("automod-repeat").checked=!!settings.automodRepeat; $("automod-words").value=(settings.automodWords||[]).join(", ");
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
  }catch(error){alert(error.message);}
 }
@@ -116,5 +116,5 @@ $("save-automod").addEventListener("click",async()=>{
  }catch(error){$("automod-status").textContent=error.message;}
 });
 
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+$("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$("goodbye-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({goodbyeEnabled:$("goodbye-enabled").checked,goodbyeChannelId:$("goodbye-channel").value,goodbyeMessage:$("goodbye-message").value,goodbyeEmbed:$("goodbye-embed").checked})});$("goodbye-status").textContent="Goodbye settings saved.";}catch(e){$("goodbye-status").textContent=e.message;}});\n$("save-autoroles").addEventListener("click",async()=>{if(!selectedGuild)return;$("autoroles-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:$("autoroles-enabled").checked,autoroleIds:[...$("autoroles-roles").selectedOptions].map(o=>o.value)})});$("autoroles-status").textContent="Auto Roles settings saved.";}catch(e){$("autoroles-status").textContent=e.message;}});\nfunction escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 init();
