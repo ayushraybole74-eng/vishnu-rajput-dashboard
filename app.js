@@ -69,7 +69,7 @@ async function api(url, options={}) {
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
- $("coming-page").classList.toggle("hidden",!["overview","welcome","goodbye","autoroles","automod","joinroles"].includes(page));
+ $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
