@@ -109,7 +109,7 @@ async function loadGuilds(){
   if(!guilds.length){$("guild-grid").innerHTML='<div class="empty">Discord returned no servers for this login. Log out, then login again and approve the “guilds” permission.</div>';return;}
   renderGuildCards(guilds);
   const search=$("server-search"); if(search){search.value="";search.oninput=()=>renderGuildCards(guilds.filter(g=>g.name.toLowerCase().includes(search.value.trim().toLowerCase())));}
- }catch(error){$("guild-grid").innerHTML=`<div class="empty">${escapeHtml(error.message)}</div>`;}
+ }catch(error){$("guild-grid").innerHTML=`<div class="empty">Could not load servers: ${escapeHtml(error.message)}<br><button class="ghost" id="retry-guilds" type="button">Try again</button></div>`;const retry=$("retry-guilds");if(retry)retry.addEventListener("click",loadGuilds);}
 }
 function renderGuildCards(list){
  $("guild-grid").innerHTML=list.map(g=>{
