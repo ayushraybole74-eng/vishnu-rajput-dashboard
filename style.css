@@ -52,3 +52,15 @@ footer{margin-top:auto;padding-top:32px;color:#737687;font-size:8px;letter-spaci
 .sapphire-rule-card.rule-enabled{border-color:#168cf2;background:#2a3340}
 .sapphire-rule-card:not(.rule-enabled) .sapphire-rule-conditions{opacity:.72}
 .sapphire-rule-card .rule-count{min-width:34px;text-align:center}
+
+/* Server picker action states */
+.guild-card{cursor:default}
+.guild-card.guild-unavailable{opacity:.7}
+.guild-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid #3e4653;border-radius:5px;padding:7px 10px;background:#303743;color:#e8edf5;font-size:10px;font-weight:700}
+button.guild-action{cursor:pointer}
+button.guild-action:hover{border-color:#168cf2;background:#263e55}
+.guild-action.add-guild{background:#168cf2;border-color:#168cf2;color:white}
+.guild-action.add-guild:hover{background:#0879d7}
+.guild-action.muted{color:#9299a6;font-size:9px}
+.guild-card .guild-info{min-width:0}
+@media(max-width:650px){.guild-card{gap:8px}.guild-action{padding:7px 8px;font-size:9px}}
