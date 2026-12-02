@@ -266,7 +266,8 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
       welcomeMessage: String(body.welcomeMessage || "").slice(0, 1800),
       welcomeEmbed: body.welcomeEmbed !== false
     } : {}),
-    ...(Object.prototype.hasOwnProperty.call(body, "automodRules") ? { automodEnabled: Boolean(body.automodEnabled), automodRules: body.automodRules && typeof body.automodRules === "object" ? body.automodRules : previous.automodRules } : {}),\n    ...(Object.prototype.hasOwnProperty.call(body, "joinRoleIds") ? { joinRoleIds: Array.isArray(body.joinRoleIds) ? body.joinRoleIds.map(String).slice(0, 20) : [], joinWaitScreening: body.joinWaitScreening !== false, joinDelayEnabled: Boolean(body.joinDelayEnabled), joinDelaySeconds: Math.max(1, Math.min(3600, Number(body.joinDelaySeconds) || 10)) } : {}),\n    ...(Object.prototype.hasOwnProperty.call(body, "automodEnabled") ? {
+    ...(Object.prototype.hasOwnProperty.call(body, "automodRules") ? { automodEnabled: Boolean(body.automodEnabled), automodRules: body.automodRules && typeof body.automodRules === "object" ? body.automodRules : previous.automodRules } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "joinRoleIds") ? { joinRoleIds: Array.isArray(body.joinRoleIds) ? body.joinRoleIds.map(String).slice(0, 20) : [], joinWaitScreening: body.joinWaitScreening !== false, joinDelayEnabled: Boolean(body.joinDelayEnabled), joinDelaySeconds: Math.max(1, Math.min(3600, Number(body.joinDelaySeconds) || 10)) } : {}),\n    ...(Object.prototype.hasOwnProperty.call(body, "automodEnabled") ? {
       automodEnabled: Boolean(body.automodEnabled),
       automodInvites: Boolean(body.automodInvites),
       automodLinks: Boolean(body.automodLinks),
