@@ -117,12 +117,27 @@ async function init(){
 }
 async function loadGuilds(){
  $("guild-grid").innerHTML='<div class="loading">Loading your servers…</div>';
+ $("server-select-list").innerHTML='<div class="loading">Loading your servers…</div>';
  try{
   const result=await api("/api/guilds");guilds=Array.isArray(result)?result:(Array.isArray(result.guilds)?result.guilds:[]);$("server-count").textContent=guilds.filter(g=>g.canManage).length;
-  if(!guilds.length){$("guild-grid").innerHTML='<div class="empty">Discord returned no servers for this login. Log out, then login again and approve the “guilds” permission.</div>';return;}
+  if(!guilds.length){
+   const message='Discord returned no servers for this login. Log out, then login again and approve the “guilds” permission.';
+   $("guild-grid").innerHTML=`<div class="empty">${message}</div>`;
+   $("server-select-list").innerHTML=`<div class="server-select-empty"><b>No servers returned by Discord</b><span>${message}</span><button type="button" class="ghost" id="retry-server-select">Try again</button></div>`;
+   const retry=$("retry-server-select");if(retry)retry.addEventListener("click",loadGuilds);
+   $("server-select-count").textContent="0 servers";
+   return;
+  }
   renderGuildCards(guilds);renderServerSelectMenu(guilds);
-  const search=$("server-search"); if(search){search.value="";search.oninput=()=>renderGuildCards(guilds.filter(g=>g.name.toLowerCase().includes(search.value.trim().toLowerCase())));}
- }catch(error){$("guild-grid").innerHTML=`<div class="empty">Could not load servers: ${escapeHtml(error.message)}<br><button class="ghost" id="retry-guilds" type="button">Try again</button></div>`;const retry=$("retry-guilds");if(retry)retry.addEventListener("click",loadGuilds);}
+  const search=$("server-search"); if(search){search.value="";search.oninput=()=>renderGuildCards(guilds.filter(g=>String(g.name||"").toLowerCase().includes(search.value.trim().toLowerCase())));}
+ }catch(error){
+  const message=escapeHtml(error.message);
+  $("guild-grid").innerHTML=`<div class="empty">Could not load servers: ${message}<br><button class="ghost" id="retry-guilds" type="button">Try again</button></div>`;
+  $("server-select-list").innerHTML=`<div class="server-select-empty"><b>Could not load servers</b><span>${message}</span><button type="button" class="ghost" id="retry-server-select">Try again</button></div>`;
+  const retry=$("retry-guilds");if(retry)retry.addEventListener("click",loadGuilds);
+  const modalRetry=$("retry-server-select");if(modalRetry)modalRetry.addEventListener("click",loadGuilds);
+  $("server-select-count").textContent="Server list unavailable";
+ }
 }
 function renderServerSelectMenu(list){
  const host=$("server-select-list");
