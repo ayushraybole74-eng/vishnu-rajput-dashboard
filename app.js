@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 let selectedGuild = null;
 let guilds = [];
 const moduleInfo = {
- goodbye:["Goodbye messages","Configure a farewell channel, message, and embed when a member leaves."],
+ general:["General Settings","Configure dashboard-wide server settings."],\n commands:["Commands","Configure bot commands and their permissions."],\n messages:["Messages","Configure message-related features."],\n branding:["Custom Branding","Configure custom bot branding."],\n social:["Social Notifications","Configure social notification feeds."],\n roleconnections:["Role Connections","Configure linked roles and role connections."],\n goodbye:["Goodbye messages","Configure a farewell channel, message, and embed when a member leaves."],
  autoroles:["Auto Roles","Choose roles that are assigned automatically when members join."],
  reactionroles:["Reaction Roles","Build message-based role menus for your community. This module is not active yet."],
  moderation:["Moderation","Configure moderation actions and staff permissions. The bot-side moderation tools are not active yet."],
