@@ -44,3 +44,11 @@ footer{margin-top:auto;padding-top:32px;color:#737687;font-size:8px;letter-spaci
 .server-picker .guild-info small{font-size:8px}
 .server-picker .arrow{font-size:17px;color:#aeb4bf}
 @media(max-width:650px){.server-picker{margin:18px 0;padding:10px}.server-picker-head{align-items:flex-start;flex-direction:column}.server-picker-head input{width:100%}.server-picker .guild-grid{max-height:55vh}}
+
+/* Auto moderation rule enable controls */
+.rule-top-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.rule-switch{transform:scale(.86);transform-origin:right center}
+.sapphire-rule-card{border:1px solid transparent;transition:border-color .15s,background .15s}
+.sapphire-rule-card.rule-enabled{border-color:#168cf2;background:#2a3340}
+.sapphire-rule-card:not(.rule-enabled) .sapphire-rule-conditions{opacity:.72}
+.sapphire-rule-card .rule-count{min-width:34px;text-align:center}
