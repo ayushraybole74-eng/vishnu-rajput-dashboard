@@ -6,7 +6,8 @@ const moduleInfo = {
  autoroles:["Auto Roles","Choose roles that are assigned automatically when members join."],
  reactionroles:["Reaction Roles","Build message-based role menus for your community. This module is not active yet."],
  moderation:["Moderation","Configure moderation actions and staff permissions. The bot-side moderation tools are not active yet."],
- automod:["Auto Moderation","Configure advanced automatic message rules."],\n joinroles:["Join Roles","Configure roles automatically assigned to joining members."],
+ automod:["Auto Moderation","Configure advanced automatic message rules."],
+ joinroles:["Join Roles","Configure roles automatically assigned to joining members."],
  logs:["Audit Logs","Choose where member, message, and moderation events should be recorded. Logging support is not active yet."],
  custom:["Custom Commands","Create custom replies and shortcuts for your server. Command execution support is not active yet."]
 };
@@ -25,7 +26,7 @@ function renderAutoModRules(saved){
  }).join("");
  host.querySelectorAll(".add-rule-condition").forEach(b=>b.addEventListener("click",()=>addRuleCondition(b.dataset.rule)));
  host.querySelectorAll(".remove-condition").forEach(b=>b.addEventListener("click",()=>{const cfg=autoRuleState[b.dataset.rule]||{enabled:true,conditions:[]};cfg.conditions.splice(Number(b.dataset.index),1);autoRuleState[b.dataset.rule]=cfg;renderAutoModRules(autoRuleState);}));
- host.querySelectorAll(".manage-rule-roles").forEach(b=>b.addEventListener("click",()=>alert("Role exclusions can be configured after selecting roles in the server role manager.")));
+ host.querySelectorAll(".manage-rule-roles").forEach(b=>b.addEventListener("click",()=>{const cfg=autoRuleState[b.dataset.rule]||{enabled:true,conditions:[]};const current=(cfg.excludedRoleIds||[]).join(",");const value=prompt("Enter role IDs to exclude, separated by commas:",current);if(value===null)return;cfg.excludedRoleIds=value.split(",").map(x=>x.trim()).filter(Boolean);autoRuleState[b.dataset.rule]=cfg;renderAutoModRules(autoRuleState);}));
 }
 let autoRuleState={};
 function addRuleCondition(key){
@@ -112,17 +113,12 @@ async function openGuild(id){
   $("welcome-message").value=settings.welcomeMessage||"";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
   $("automod-enabled").checked=!!settings.automodEnabled;\n autoRuleState=settings.automodRules||{}; renderAutoModRules(autoRuleState);\n $("join-wait-screening").checked=settings.joinWaitScreening!==false; $("join-delay-enabled").checked=!!settings.joinDelayEnabled; $("join-delay-seconds").value=settings.joinDelaySeconds||10;
-  $("automod-invites").checked=!!settings.automodInvites;
-  $("automod-links").checked=!!settings.automodLinks;
-  $("automod-spam").checked=!!settings.automodSpam;
-  $("automod-mentions").checked=!!settings.automodMentions;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
   $("welcome-channel").value=settings.welcomeChannelId||"";
   $("goodbye-enabled").checked=!!settings.goodbyeEnabled; $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!"; $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
   $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML; $("goodbye-channel").value=settings.goodbyeChannelId||"";
   $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join(""); [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));\n  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
-  $("automod-caps").checked=!!settings.automodCaps; $("automod-repeat").checked=!!settings.automodRepeat; $("automod-words").value=(settings.automodWords||[]).join(", ");
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
  }catch(error){alert(error.message);}
 }
