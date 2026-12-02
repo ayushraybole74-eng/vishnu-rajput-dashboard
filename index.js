@@ -81,7 +81,7 @@ function canManageGuild(guild) {
     (perms & PermissionsBitField.Flags.Administrator) !== 0n;
 }
 async function discordFetch(url, token) {
-  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(12000) });
   if (response.status === 429) {
     const details = await response.json().catch(() => ({}));
     const headerDelay = Number(response.headers.get("retry-after") || 0);
@@ -117,6 +117,7 @@ function botConfig(res) {
 async function botRequest(config, route, options = {}) {
   const response = await fetch(config.base + route, {
     ...options,
+    signal: options.signal || AbortSignal.timeout(3500),
     headers: {
       "Content-Type": "application/json",
       "x-bot-sync-secret": config.secret,
