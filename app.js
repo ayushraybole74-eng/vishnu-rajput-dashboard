@@ -31,6 +31,7 @@ document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventList
  if(page!=="overview"&&!selectedGuild){$("overview-page").classList.add("hidden");$("welcome-page").classList.add("hidden");$("coming-page").classList.remove("hidden");$("coming-title").textContent="Select a server first";$("coming-description").textContent="Open Overview and select a server before configuring its modules.";$("page-title").textContent="Select a server";$("heading-title").textContent="Select a server";return;}
  showPage(page);
 }));
+$("server-switch").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("coming-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
 $("refresh").addEventListener("click",loadGuilds);
