@@ -6,11 +6,46 @@ const moduleInfo = {
  autoroles:["Auto Roles","Choose roles that are assigned automatically when members join."],
  reactionroles:["Reaction Roles","Build message-based role menus for your community. This module is not active yet."],
  moderation:["Moderation","Configure moderation actions and staff permissions. The bot-side moderation tools are not active yet."],
- automod:["AutoMod","Configure automatic filters for Discord invites, links, spam and excessive mentions."],
+ automod:["Auto Moderation","Configure advanced automatic message rules."],\n joinroles:["Join Roles","Configure roles automatically assigned to joining members."],
  logs:["Audit Logs","Choose where member, message, and moderation events should be recorded. Logging support is not active yet."],
  custom:["Custom Commands","Create custom replies and shortcuts for your server. Command execution support is not active yet."]
 };
-async function api(url, options={}) {
+const AUTO_RULES=[["spam","Spam","Take actions when a user sends messages too fast."],["channelSpam","Channel spam","Take actions when a user sends messages across multiple channels too fast."],["repeated","Repeated messages","Take actions when a user sends the same message multiple times."],["characters","Characters","Take actions when a user sends messages with too many characters."],["mentions","Mentions","Take actions when a user mentions too many users in a short time."],["attachments","Attachments","Take actions when a user sends too many attachments in a short time."],["emojis","Emojis","Take actions when a user sends too many emojis in a short time."],["lines","Message lines","Take actions when a user sends too many message lines (large messages) in a short time."],["caps","Capitalization","Take actions when a user's message has too many capitalized letters."],["words","Words","Take actions when a user's message includes certain words."]];
+function renderAutoModRules(saved){
+ const host=$("automod-rules");
+ host.innerHTML=AUTO_RULES.map(([key,name,desc])=>{
+  const cfg=saved[key]||{};
+  const enabled=cfg.enabled!==false && !!cfg.enabled;
+  const conditions=Array.isArray(cfg.conditions)?cfg.conditions:[];
+  return `<article class="sapphire-rule-card" data-rule="${key}">
+   <div class="sapphire-rule-top"><div><h3>${name}</h3><p>${desc}</p></div><span class="rule-count">${conditions.length}/10 <b>⊕</b></span></div>
+   <div class="sapphire-rule-actions"><button type="button" class="manage-rule-roles" data-rule="${key}">Manage roles</button><button type="button" class="add-rule-condition" data-rule="${key}">${key==="words"?"Add group":"Add condition"}</button></div>
+   <div class="sapphire-rule-conditions">${conditions.length?conditions.map((c,i)=>`<div class="condition-row"><span>${escapeHtml(c.label||"Condition")}</span><span>${escapeHtml(c.action||"Delete message")}</span><button type="button" class="remove-condition" data-rule="${key}" data-index="${i}">×</button></div>`).join(""):'<b>No actions set</b><small>Start by adding a condition</small>'}</div>
+  </article>`;
+ }).join("");
+ host.querySelectorAll(".add-rule-condition").forEach(b=>b.addEventListener("click",()=>addRuleCondition(b.dataset.rule)));
+ host.querySelectorAll(".remove-condition").forEach(b=>b.addEventListener("click",()=>{const cfg=autoRuleState[b.dataset.rule]||{enabled:true,conditions:[]};cfg.conditions.splice(Number(b.dataset.index),1);autoRuleState[b.dataset.rule]=cfg;renderAutoModRules(autoRuleState);}));
+ host.querySelectorAll(".manage-rule-roles").forEach(b=>b.addEventListener("click",()=>alert("Role exclusions can be configured after selecting roles in the server role manager.")));
+}
+let autoRuleState={};
+function addRuleCondition(key){
+ const label=prompt("Condition name (example: 5 messages in 8 seconds):","5 messages in 8 seconds");
+ if(!label)return;
+ const threshold=Number(prompt("Threshold number:","5")); if(!Number.isFinite(threshold)||threshold<1)return;
+ const action=prompt("Action: delete, warn, or timeout","delete"); if(!action)return;
+ const cfg=autoRuleState[key]||{enabled:true,conditions:[]};
+ cfg.enabled=true;cfg.conditions.push({label:label.slice(0,100),threshold:Math.min(10000,threshold),action:["delete","warn","timeout"].includes(action.toLowerCase())?action.toLowerCase():"delete"});
+ autoRuleState[key]=cfg;renderAutoModRules(autoRuleState);
+}
+document.querySelectorAll("[data-jtab]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-jtab]").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll("[data-jpanel]").forEach(p=>p.classList.toggle("hidden",p.dataset.jpanel!==b.dataset.jtab));
+}));
+$("save-joinroles").addEventListener("click",async()=>{
+ if(!selectedGuild)return;$("joinroles-status").textContent="Saving…";
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({joinRoleIds:[...$("join-role-select").selectedOptions].map(o=>o.value),joinWaitScreening:$("join-wait-screening").checked,joinDelayEnabled:$("join-delay-enabled").checked,joinDelaySeconds:Number($("join-delay-seconds").value)||10})});$("joinroles-status").textContent="Join Roles settings saved.";}catch(e){$("joinroles-status").textContent=e.message;}
+});
+\nasync function api(url, options={}) {
  const response=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
  const data=await response.json().catch(()=>({}));
  if(!response.ok) throw new Error(data.error||"Request failed");
@@ -22,8 +57,8 @@ function showPage(page) {
  $("coming-page").classList.toggle("hidden",!["overview","welcome","goodbye","autoroles","automod"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
- $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
- const title=page==="welcome"?"Welcome":page==="automod"?"AutoMod":moduleInfo[page]?.[0]||"Overview";
+ $("autoroles-page").classList.toggle("hidden",page!=="autoroles");\n $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
+ const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
@@ -76,7 +111,7 @@ async function openGuild(id){
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
-  $("automod-enabled").checked=!!settings.automodEnabled;
+  $("automod-enabled").checked=!!settings.automodEnabled;\n autoRuleState=settings.automodRules||{}; renderAutoModRules(autoRuleState);\n $("join-wait-screening").checked=settings.joinWaitScreening!==false; $("join-delay-enabled").checked=!!settings.joinDelayEnabled; $("join-delay-seconds").value=settings.joinDelaySeconds||10;
   $("automod-invites").checked=!!settings.automodInvites;
   $("automod-links").checked=!!settings.automodLinks;
   $("automod-spam").checked=!!settings.automodSpam;
@@ -85,7 +120,7 @@ async function openGuild(id){
   $("welcome-channel").value=settings.welcomeChannelId||"";
   $("goodbye-enabled").checked=!!settings.goodbyeEnabled; $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!"; $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
   $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML; $("goodbye-channel").value=settings.goodbyeChannelId||"";
-  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
+  $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join(""); [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));\n  $("autoroles-enabled").checked=!!settings.autorolesEnabled; $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
   $("automod-caps").checked=!!settings.automodCaps; $("automod-repeat").checked=!!settings.automodRepeat; $("automod-words").value=(settings.automodWords||[]).join(", ");
   $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
@@ -110,22 +145,10 @@ $("test-welcome").addEventListener("click",async()=>{
 });
 
 $("save-automod").addEventListener("click",async()=>{
- if(!selectedGuild)return;
- $("automod-status").textContent="Saving…";
- const settings={
-  automodEnabled:$("automod-enabled").checked,
-  automodInvites:$("automod-invites").checked,
-  automodLinks:$("automod-links").checked,
-  automodSpam:$("automod-spam").checked,
-  automodMentions:$("automod-mentions").checked,
-  automodCaps:$("automod-caps").checked, automodRepeat:$("automod-repeat").checked, automodWords:$("automod-words").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,50)
- };
- try{
-  await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(settings)});
-  $("automod-status").textContent="AutoMod settings saved.";
- }catch(error){$("automod-status").textContent=error.message;}
+ if(!selectedGuild)return;$("automod-status").textContent="Saving…";
+ const settings={automodEnabled:$("automod-enabled").checked,automodRules:autoRuleState};
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(settings)});$("automod-status").textContent="Auto Moderation settings saved.";}catch(e){$("automod-status").textContent=e.message;}
 });
-
 $("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$("goodbye-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({goodbyeEnabled:$("goodbye-enabled").checked,goodbyeChannelId:$("goodbye-channel").value,goodbyeMessage:$("goodbye-message").value,goodbyeEmbed:$("goodbye-embed").checked})});$("goodbye-status").textContent="Goodbye settings saved.";}catch(e){$("goodbye-status").textContent=e.message;}});
 $("save-autoroles").addEventListener("click",async()=>{if(!selectedGuild)return;$("autoroles-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:$("autoroles-enabled").checked,autoroleIds:[...$("autoroles-roles").selectedOptions].map(o=>o.value)})});$("autoroles-status").textContent="Auto Roles settings saved.";}catch(e){$("autoroles-status").textContent=e.message;}});
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
