@@ -59,6 +59,9 @@ async function loadGuilds(){
 }
 async function openGuild(id){
  selectedGuild=guilds.find(g=>g.id===id);if(!selectedGuild)return;
+ $("top-server-name").textContent=selectedGuild.name;
+ $("server-switch").querySelector(".server-copy b").textContent=selectedGuild.name;
+ $("server-switch").querySelector(".server-avatar").textContent=selectedGuild.name.slice(0,2).toUpperCase();
  if(!selectedGuild.botPresent){alert("Vishnu Rajput Bot is not in this server yet. Add the bot first, then refresh.");return;}
  $("selected-name").textContent=selectedGuild.name;
  $("server-count").textContent=guilds.length;
@@ -69,10 +72,16 @@ async function openGuild(id){
   $("welcome-embed").checked=settings.welcomeEmbed!==false;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
   $("welcome-channel").value=settings.welcomeChannelId||"";
-  $("save-status").textContent="";showPage("welcome");
+  $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
  }catch(error){alert(error.message);}
 }
 function currentSettings(){return{welcomeEnabled:$("welcome-enabled").checked,welcomeChannelId:$("welcome-channel").value,welcomeMessage:$("welcome-message").value,welcomeEmbed:$("welcome-embed").checked};}
+function updateWelcomePreview(){
+ const raw=$("welcome-message").value||"Your welcome message will appear here.";
+ const preview=raw.replace(/\\{user\\}/g,"@NewMember").replace(/\\{server\\}/g,selectedGuild?.name||"your server").replace(/\\{count\\}/g,"1");
+ $("welcome-preview-text").textContent=preview;
+}
+$("welcome-message").addEventListener("input",updateWelcomePreview);
 $("save-welcome").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("save-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});$("save-status").textContent="Saved successfully.";}
