@@ -61,7 +61,7 @@ $("save-joinroles").addEventListener("click",async()=>{
 });
 
 async function api(url, options={}) {
- const response=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+ const response=await fetch(url,{...options,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...(options.headers||{})}});
  const data=await response.json().catch(()=>({}));
  if(!response.ok) throw new Error(data.error||"Request failed");
  return data;
@@ -105,8 +105,8 @@ async function init(){
 async function loadGuilds(){
  $("guild-grid").innerHTML='<div class="loading">Loading your servers…</div>';
  try{
-  guilds=await api("/api/guilds");$("server-count").textContent=guilds.length;
-  if(!guilds.length){$("guild-grid").innerHTML='<div class="empty">No manageable servers found. Make sure you have Manage Server permission in Discord.</div>';return;}
+  const result=await api("/api/guilds");guilds=Array.isArray(result)?result:(Array.isArray(result.guilds)?result.guilds:[]);$("server-count").textContent=guilds.length;
+  if(!guilds.length){$("guild-grid").innerHTML='<div class="empty">Discord returned no servers for this login. Log out, then login again and approve the “guilds” permission.</div>';return;}
   renderGuildCards(guilds);
   const search=$("server-search"); if(search){search.value="";search.oninput=()=>renderGuildCards(guilds.filter(g=>g.name.toLowerCase().includes(search.value.trim().toLowerCase())));}
  }catch(error){$("guild-grid").innerHTML=`<div class="empty">${escapeHtml(error.message)}</div>`;}
