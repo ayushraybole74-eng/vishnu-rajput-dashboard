@@ -216,6 +216,7 @@ async function openGuild(id){
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;fillWelcomeEmbedFields(settings.welcomeEmbedConfig||{});
+   restoreWelcomeDraft(id);updateWelcomePreview();
   $("automod-enabled").checked=!!settings.automodEnabled;
   autoRuleState=settings.automodRules||{};renderAutoModRules(autoRuleState);
   $("join-wait-screening").checked=settings.joinWaitScreening!==false;
