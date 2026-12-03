@@ -212,7 +212,12 @@ async function openGuild(id){
   updateWelcomePreview();return;
  }
  try{
-  const [settings,channels,roles]=await Promise.all([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
+  const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
+  const settings=results[0].status==="fulfilled"?results[0].value:{};
+  const channelResult=results[1];
+  const channels=channelResult.status==="fulfilled"?(Array.isArray(channelResult.value)?channelResult.value:(Array.isArray(channelResult.value.channels)?channelResult.value.channels:[])):[];
+  const roles=results[2].status==="fulfilled"?(Array.isArray(results[2].value)?results[2].value:(Array.isArray(results[2].value.roles)?results[2].value.roles:[])):[];
+  if(channelResult.status==="rejected")console.error("Channel list failed:",channelResult.reason);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;fillWelcomeEmbedFields(settings.welcomeEmbedConfig||{});
@@ -240,7 +245,7 @@ async function openGuild(id){
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
   $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
-  $("save-status").textContent="";updateWelcomePreview();showPage("welcome");
+  $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channels.length?"":"No text channels found. Check the bot server access and channel permissions.");updateWelcomePreview();showPage("welcome");
  }catch(error){
   $("save-status").textContent="Controls opened, but server data could not load: "+error.message;
   updateWelcomePreview();showPage("welcome");console.error("Server controls load failed:",error);
