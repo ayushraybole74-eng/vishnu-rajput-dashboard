@@ -133,10 +133,13 @@ app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
+  proxy: true,
   cookie: {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // Render terminates HTTPS at its proxy. "auto" follows the forwarded
+    // protocol and avoids issuing a cookie the browser will reject.
+    secure: "auto",
     maxAge: 7 * 24 * 60 * 60 * 1000
   }
 }));
