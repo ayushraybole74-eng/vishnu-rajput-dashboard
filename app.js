@@ -311,8 +311,8 @@ function updateDynamicImagePreview(){
   : "linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
  $("dynamic-preview-server-name").textContent=selectedGuild?.name||"Your Server";
  const previewAvatar=panel.querySelector(".dynamic-preview-avatar");if(previewAvatar)previewAvatar.src="https://cdn.discordapp.com/embed/avatars/0.png";
- $("dynamic-preview-name").textContent="New Member";
- $("dynamic-preview-count").textContent="MEMBER #"+(selectedGuild?.memberCount||"1");
+ const previewName=panel.querySelector(".dynamic-preview-name");if(previewName)previewName.textContent="New Member";
+ const previewCount=panel.querySelector(".dynamic-preview-count");if(previewCount)previewCount.textContent="MEMBER #"+(selectedGuild?.memberCount||"1");
 }
 function updateWelcomePreview(){
  const raw=$("welcome-message").value||"Your welcome message will appear here.";
