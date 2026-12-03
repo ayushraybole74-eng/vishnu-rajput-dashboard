@@ -246,3 +246,8 @@ body.logged-out .server-access-panel{max-width:980px;margin:0 auto}
 body.logged-out .server-access-list{padding-top:16px}
 body.logged-in .server-access-panel{margin-top:22px}
 @media(max-width:600px){.server-access-panel{padding:15px}.server-access-heading{align-items:flex-start;flex-direction:column}.server-access-heading h2{font-size:21px}.server-access-heading .login{width:100%}}
+
+/* Keep post-login server cards visible. */
+body.logged-in #server-access-panel{display:block!important;visibility:visible!important;position:relative;z-index:2}
+body.logged-in #server-access-panel #guild-grid{display:grid!important;min-height:64px}
+body.logged-in #server-access-panel .server-access-list{display:block!important;visibility:visible!important}
