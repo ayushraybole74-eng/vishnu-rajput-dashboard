@@ -260,3 +260,23 @@ body:not(.logged-in) .sidebar,body:not(.logged-in) .topbar,body:not(.logged-in) 
 body.logged-in #login-panel{display:none!important}
 body.logged-in #app-content{display:block!important}
 #login-status:empty{display:none}
+
+
+/* Two-stage flow: login -> server selection -> selected server dashboard. */
+body.logged-in.server-selecting .sidebar{display:none!important}
+body.logged-in.server-selecting .main{width:100%;max-width:1200px;margin:0 auto;padding:24px clamp(14px,4vw,42px)}
+body.logged-in.server-selecting .topbar{display:flex!important}
+body.logged-in.server-selecting #server-access-panel{display:block!important;max-width:1120px;margin:30px auto}
+body.logged-in.server-selecting #overview-page,
+body.logged-in.server-selecting .page-panel{display:none!important}
+body.logged-in.dashboard-active #server-access-panel{display:none!important}
+body.logged-in.dashboard-active .sidebar{display:flex}
+body.logged-in.dashboard-active #overview-page{display:block}
+body.logged-in.dashboard-active .page-panel{display:block}
+body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
+.guild-card{cursor:pointer}
+.guild-card .guild-action{cursor:pointer}
+@media(max-width:760px){
+ body.logged-in.server-selecting .main{padding:12px}
+ body.logged-in.server-selecting #server-access-panel{margin:16px auto}
+}
