@@ -297,9 +297,12 @@ async function checkGuildAccess(req, res, next) {
 
 app.get("/api/guilds/:guildId/channels", requireLogin, checkGuildAccess, async (req, res) => {
   try {
-    const channels = await botRequest(req.botConfig, `/internal/guilds/${encodeURIComponent(req.params.guildId)}/channels`, { signal: AbortSignal.timeout(20000) });
-    res.set("Cache-Control", "no-store");
-    res.json(Array.isArray(channels) ? channels : (Array.isArray(channels.channels) ? channels.channels : []));
+    const payload = await botRequest(req.botConfig, `/internal/guilds/${encodeURIComponent(req.params.guildId)}/channels`, { signal: AbortSignal.timeout(20000) });
+    const list = Array.isArray(payload) ? payload : Array.isArray(payload?.channels) ? payload.channels : Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.data?.channels) ? payload.data.channels : [];
+    const channels = list.filter(ch => ch && ch.id != null && typeof ch.name === "string").map(ch => ({ id: String(ch.id), name: ch.name, type: ch.type }));
+    console.log("Dashboard channel proxy:", req.params.guildId, channels.length, "channels");
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.json({ channels });
   } catch (error) {
     res.status(502).json({ error: error.message || "Could not load channels." });
   }
