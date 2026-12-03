@@ -343,3 +343,8 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .dynamic-preview-server{font-size:14px;font-weight:600}
 .dynamic-preview-count{font-size:11px;font-weight:800;letter-spacing:1.6px;margin-top:5px}
 .dynamic-preview-label{position:absolute;right:12px;bottom:10px;font-size:9px;letter-spacing:1.2px;opacity:.9;font-weight:800}
+
+/* Dynamic welcome image live preview */
+.dynamic-image-preview{background-image:linear-gradient(120deg,#243c63,#4267a6 55%,#17243a);background-size:cover;background-position:center;min-height:220px}
+.dynamic-image-preview.hidden{display:none!important}
+#dynamic-preview-avatar{display:block;object-fit:cover}
