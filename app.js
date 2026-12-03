@@ -185,6 +185,7 @@ async function openGuild(id){
  if($("top-guild-trigger-name"))$("top-guild-trigger-name").textContent=selectedGuild.name;
  renderTopGuildMenu();
  $("selected-name").textContent=selectedGuild.name;
+  restoreWelcomeDraft(id);
  $("save-status").textContent="Loading server controls…";
  showPage("welcome");
  $("server-count").textContent=guilds.filter(g=>g.canManage).length;
@@ -261,7 +262,12 @@ function updateWelcomePreview(){
  const preview=raw.replace(/\$\{([a-zA-Z]+)\}|\{([a-zA-Z]+)\}/g,(match,a,b)=>sample[a||b]??match);
  $("welcome-preview-text").textContent=preview;
 }
-$("welcome-message").addEventListener("input",updateWelcomePreview);
+function saveWelcomeDraft(){if(!selectedGuild)return;try{localStorage.setItem("vr-welcome-draft-"+selectedGuild.id,JSON.stringify({message:$("welcome-message").value,config:currentSettings().welcomeEmbedConfig,embed:$("welcome-embed").checked,enabled:$("welcome-enabled").checked,channel:$("welcome-channel").value}));}catch{}}
+function restoreWelcomeDraft(guildId){try{const raw=localStorage.getItem("vr-welcome-draft-"+guildId);if(!raw)return;const draft=JSON.parse(raw);if(typeof draft.message==="string")$("welcome-message").value=draft.message;if(draft.config)fillWelcomeEmbedFields(draft.config);if(typeof draft.embed==="boolean")$("welcome-embed").checked=draft.embed;if(typeof draft.enabled==="boolean")$("welcome-enabled").checked=draft.enabled;}catch{}}
+$("welcome-message").addEventListener("input",()=>{updateWelcomePreview();saveWelcomeDraft();});
+["welcome-author","welcome-author-icon","welcome-title","welcome-thumbnail","welcome-image","welcome-dynamic-background","welcome-dynamic-enabled","welcome-footer","welcome-footer-icon","welcome-color","welcome-timestamp"].forEach(id=>$(id)?.addEventListener("input",saveWelcomeDraft));
+$("welcome-enabled").addEventListener("change",saveWelcomeDraft);
+$("welcome-channel").addEventListener("change",saveWelcomeDraft);
 ["welcome-author","welcome-author-icon","welcome-title","welcome-thumbnail","welcome-image","welcome-dynamic-background","welcome-dynamic-enabled","welcome-footer","welcome-footer-icon","welcome-color","welcome-timestamp"].forEach(id=>$(id)?.addEventListener("input",updateWelcomePreview));
 function readImageFile(input){
  const file=input.files&&input.files[0]; if(!file)return Promise.resolve(undefined);
@@ -333,7 +339,7 @@ $("save-youtube").addEventListener("click",async()=>{
 });
 $("save-welcome").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("save-status").textContent="Saving…";
- try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});$("save-status").textContent="Saved successfully.";}
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});try{localStorage.removeItem("vr-welcome-draft-"+selectedGuild.id);}catch{}$("save-status").textContent="Saved successfully.";}
  catch(error){$("save-status").textContent=error.message;}
 });
 $("test-welcome").addEventListener("click",async()=>{
