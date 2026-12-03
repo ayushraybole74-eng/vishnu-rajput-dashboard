@@ -257,11 +257,28 @@ function renderWelcomeVariables(){
 }
 $("welcome-variable-search")?.addEventListener("input",renderWelcomeVariables);renderWelcomeVariables();
 function fillWelcomeEmbedFields(config={}){const values={"welcome-author":"author","welcome-author-icon":"authorIcon","welcome-title":"title","welcome-color":"color","welcome-thumbnail":"thumbnail","welcome-image":"image","welcome-dynamic-background":"dynamicImageBackground","welcome-footer":"footer","welcome-footer-icon":"footerIcon"};for(const [id,key] of Object.entries(values))if($(id))$(id).value=config[key]??(id==="welcome-color"?"#5865F2":"");if($("welcome-timestamp"))$("welcome-timestamp").checked=config.timestamp!==false;if($("welcome-dynamic-enabled"))$("welcome-dynamic-enabled").checked=!!config.dynamicImageEnabled;}
+function updateDynamicImagePreview(){
+ const panel=$("welcome-dynamic-preview");
+ if(!panel)return;
+ const enabled=!!$("welcome-dynamic-enabled")?.checked;
+ panel.classList.toggle("hidden",!enabled);
+ if(!enabled)return;
+ const bg=($("welcome-dynamic-background")?.value||"").trim();
+ const safeBg=/^https?:\/\//i.test(bg)?bg:"";
+ panel.style.backgroundImage=safeBg
+  ? "linear-gradient(90deg,rgba(5,10,25,.58),rgba(5,10,25,.08)),url("+JSON.stringify(safeBg)+")"
+  : "linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
+ $("dynamic-preview-server-name").textContent=selectedGuild?.name||"Your Server";
+ $("dynamic-preview-avatar").src="https://cdn.discordapp.com/embed/avatars/0.png";
+ $("dynamic-preview-name").textContent="New Member";
+ $("dynamic-preview-count").textContent="MEMBER #"+(selectedGuild?.memberCount||"1");
+}
 function updateWelcomePreview(){
  const raw=$("welcome-message").value||"Your welcome message will appear here.";
- const sample={usermention:"@NewMember",userid:"123456789012345678",username:"NewMember",userdisplayname:"New Member",usercreatedat:"Jan 1, 2024",userjoinedtimestamp:String(Math.floor(Date.now()/1000)),userjoinedat:"just now",useravatar:"[member avatar URL]",guildname:selectedGuild?.name||"Your Server",guildid:selectedGuild?.id||"123456789012345678",guildicon:"[server icon URL]",guildmembercount:"1",guildvanitycode:"",guildowner:"[server owner ID]",guildcreatedat:"[server creation date]",guildboostcount:"0",guildboostlevel:"0",channelname:"welcome",channelid:"123456789012345678",user:"@NewMember",server:selectedGuild?.name||"Your Server",count:"1"};
- const preview=raw.replace(/\$\{([a-zA-Z]+)\}|\{([a-zA-Z]+)\}/g,(match,a,b)=>sample[a||b]??match);
- $("welcome-preview-text").textContent=preview;
+ const serverName=selectedGuild?.name||"Your Server";
+ const sample={usermention:"@NewMember",userid:"123456789012345678",username:"NewMember",userdisplayname:"New Member",usercreatedat:"Jan 1, 2024",userjoinedtimestamp:String(Math.floor(Date.now()/1000)),userjoinedat:"just now",useravatar:"[member avatar URL]",guildname:serverName,guildid:selectedGuild?.id||"123456789012345678",guildicon:"[server icon URL]",guildmembercount:String(selectedGuild?.memberCount||1),guildvanitycode:"",guildowner:"[server owner ID]",guildcreatedat:"[server creation date]",guildboostcount:"0",guildboostlevel:"0",channelname:"welcome",channelid:"123456789012345678",user:"@NewMember",server:serverName,count:String(selectedGuild?.memberCount||1)};
+ $("welcome-preview-text").textContent=raw.replace(/\$\{([a-zA-Z]+)\}|\{([a-zA-Z]+)\}/g,(match,a,b)=>sample[a||b]??match);
+ updateDynamicImagePreview();
 }
 function saveWelcomeDraft(){if(!selectedGuild)return;try{localStorage.setItem("vr-welcome-draft-"+selectedGuild.id,JSON.stringify({message:$("welcome-message").value,config:currentSettings().welcomeEmbedConfig,embed:$("welcome-embed").checked,enabled:$("welcome-enabled").checked,channel:$("welcome-channel").value}));}catch{}}
 function restoreWelcomeDraft(guildId){try{const raw=localStorage.getItem("vr-welcome-draft-"+guildId);if(!raw)return;const draft=JSON.parse(raw);if(typeof draft.message==="string")$("welcome-message").value=draft.message;if(draft.config)fillWelcomeEmbedFields(draft.config);if(typeof draft.embed==="boolean")$("welcome-embed").checked=draft.embed;if(typeof draft.enabled==="boolean")$("welcome-enabled").checked=draft.enabled;}catch{}}
