@@ -131,7 +131,9 @@ app.use(express.json({ limit: "10mb" }));
 app.use(session({
   name: "vr.dashboard.sid",
   secret: process.env.SESSION_SECRET,
+  store: new (require("session-file-store")(session))({ path: path.join(DATA_DIR, "sessions"), ttl: 7 * 24 * 60 * 60, retries: 0 }),
   resave: false,
+  rolling: true,
   saveUninitialized: false,
   proxy: true,
   cookie: {
@@ -373,6 +375,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
         author:String(body.welcomeEmbedConfig.author||"").slice(0,256),authorIcon:String(body.welcomeEmbedConfig.authorIcon||"").slice(0,500),
         title:String(body.welcomeEmbedConfig.title||"").slice(0,256),color:/^#[0-9a-fA-F]{6}$/.test(String(body.welcomeEmbedConfig.color||""))?String(body.welcomeEmbedConfig.color):"#5865F2",
         thumbnail:String(body.welcomeEmbedConfig.thumbnail||"").slice(0,500),image:String(body.welcomeEmbedConfig.image||"").slice(0,500),
+        dynamicImageEnabled:body.welcomeEmbedConfig.dynamicImageEnabled===true,dynamicImageBackground:String(body.welcomeEmbedConfig.dynamicImageBackground||"").slice(0,500),
         footer:String(body.welcomeEmbedConfig.footer||"").slice(0,2048),footerIcon:String(body.welcomeEmbedConfig.footerIcon||"").slice(0,500),
         timestamp:body.welcomeEmbedConfig.timestamp!==false
       } : previous.welcomeEmbedConfig||{}
