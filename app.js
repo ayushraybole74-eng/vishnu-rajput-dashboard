@@ -202,7 +202,33 @@ async function openGuild(id){
  $("join-wait-screening").checked=base.joinWaitScreening!==false;
  $("join-delay-enabled").checked=!!base.joinDelayEnabled;
  $("join-delay-seconds").value=base.joinDelaySeconds||10;
- const channelOptions=channels.filter(c=>c&&c.id&&typeof c.name==="string").map(c=>({id:String(c.id),name:c.name}));
+ $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
+ $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
+  $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
+ $("join-role-select").innerHTML="";
+ $("autoroles-roles").innerHTML="";
+ if(!selectedGuild.botPresent){
+  $("save-status").textContent="Bot is not in this server yet. Add Vishnu Rajbot to load channels and roles; the control panel is still visible.";
+  updateWelcomePreview();return;
+ }
+ try{
+  const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
+  const settings=results[0].status==="fulfilled"?results[0].value:{};
+  const channelResult=results[1];
+  const channels=channelResult.status==="fulfilled"?(Array.isArray(channelResult.value)?channelResult.value:(Array.isArray(channelResult.value.channels)?channelResult.value.channels:[])):[];
+  const roles=results[2].status==="fulfilled"?(Array.isArray(results[2].value)?results[2].value:(Array.isArray(results[2].value.roles)?results[2].value.roles:[])):[];
+  if(channelResult.status==="rejected")console.error("Channel list failed:",channelResult.reason);
+  $("welcome-enabled").checked=!!settings.welcomeEnabled;
+  $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
+  $("welcome-embed").checked=settings.welcomeEmbed!==false;fillWelcomeEmbedFields(settings.welcomeEmbedConfig||{});
+   restoreWelcomeDraft(id);updateWelcomePreview();
+  $("automod-enabled").checked=!!settings.automodEnabled;
+  autoRuleState=settings.automodRules||{};renderAutoModRules(autoRuleState);
+  $("join-wait-screening").checked=settings.joinWaitScreening!==false;
+  $("join-delay-enabled").checked=!!settings.joinDelayEnabled;
+  $("join-delay-seconds").value=settings.joinDelaySeconds||10;
+  $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
+   const channelOptions=channels.filter(c=>c&&c.id&&typeof c.name==="string").map(c=>({id:String(c.id),name:c.name}));
    function fillChannelSelect(selectId,selectedId=""){
     const select=$(selectId);if(!select)return;
     select.replaceChildren(new Option("Choose a text channel",""));
