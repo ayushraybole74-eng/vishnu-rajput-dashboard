@@ -107,9 +107,9 @@ $("refresh").addEventListener("click",loadGuilds);
 async function init(){
  try{
   const data=await api("/api/me");
-  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");return;}
+  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("server-login-button").classList.remove("hidden");$("guild-grid").innerHTML='<div class="empty">Login with Discord to load your servers.</div>';return;}
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
-
+  $("server-login-button").classList.add("hidden");
   $("app-content").classList.remove("hidden");
   $("user-area").innerHTML=`<div class="profile-chip">${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:`<span class="profile-fallback">${escapeHtml(String(data.user.username||"U").slice(0,1).toUpperCase())}</span>`}<span class="profile-name">${escapeHtml(data.user.username)}</span></div><button class="profile-logout" id="logout" type="button" title="Logout">↪</button>`;
   $("logout").addEventListener("click",async()=>{await api("/auth/logout",{method:"POST"});location.reload();});
