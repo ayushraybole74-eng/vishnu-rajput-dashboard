@@ -94,6 +94,30 @@
   </div>
   <div class="note"><b>Required permissions</b><p>Give the bot View Channel, Send Messages and Embed Links in the selected channel. Server Members Intent must be enabled in the Discord Developer Portal.</p></div>
  </div>
+ <div id="dynamicimages-page" class="page-panel hidden">
+  <div class="module-heading"><div><div class="eyebrow">CUSTOMIZATIONS / DYNAMIC IMAGES</div><h2>Dynamic Image Editor</h2><p>Design your welcome image with text, fonts, colors, avatar, and shapes.</p></div><button class="ghost" id="dynamic-back">← All servers</button></div>
+  <div class="dynamic-editor-layout"><div class="module-card dynamic-editor-controls">
+   <div class="module-title"><span class="module-icon">▧</span><div><h3>Welcome image design</h3><p>Saved with this server welcome settings.</p></div><label class="switch"><input type="checkbox" id="welcome-dynamic-enabled"><span></span></label></div>
+   <div class="field"><label for="welcome-dynamic-background">BACKGROUND IMAGE URL</label><input id="welcome-dynamic-background" placeholder="https://example.com/background.jpg"></div>
+   <div class="dynamic-editor-section"><h3>Text layers</h3>
+    <div class="field"><label for="dynamic-main-text">MAIN TEXT</label><input id="dynamic-main-text" maxlength="80" value="${userdisplayname}"></div>
+    <div class="field"><label for="dynamic-subtitle">SUBTITLE</label><input id="dynamic-subtitle" maxlength="100" value="Welcome to ${guildname}"></div>
+    <div class="field"><label for="dynamic-count-text">MEMBER COUNT TEXT</label><input id="dynamic-count-text" maxlength="80" value="MEMBER #${guildmembercount}"></div>
+    <div class="dynamic-editor-grid"><div class="field"><label for="dynamic-font-family">FONT</label><select id="dynamic-font-family"><option value="sans-serif">Sans Serif</option><option value="serif">Serif</option><option value="monospace">Monospace</option><option value="Arial">Arial</option></select></div><div class="field"><label for="dynamic-font-size">MAIN FONT SIZE</label><input id="dynamic-font-size" type="number" min="18" max="90" value="48"></div><div class="field"><label for="dynamic-text-color">TEXT COLOR</label><input id="dynamic-text-color" type="color" value="#ffffff"></div><div class="field"><label for="dynamic-text-align">TEXT ALIGNMENT</label><select id="dynamic-text-align"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></div></div>
+   </div>
+   <div class="dynamic-editor-section"><h3>Avatar and shapes</h3><div class="dynamic-editor-grid">
+    <div class="field"><label for="dynamic-avatar-shape">AVATAR SHAPE</label><select id="dynamic-avatar-shape"><option value="circle">Circle</option><option value="rounded">Rounded square</option><option value="square">Square</option></select></div>
+    <div class="field"><label for="dynamic-avatar-size">AVATAR SIZE</label><input id="dynamic-avatar-size" type="number" min="40" max="220" value="164"></div>
+    <div class="field"><label for="dynamic-shape-type">DECORATIVE SHAPE</label><select id="dynamic-shape-type"><option value="none">None</option><option value="circle">Circle</option><option value="rect">Rectangle</option><option value="rounded">Rounded rectangle</option></select></div>
+    <div class="field"><label for="dynamic-shape-color">SHAPE COLOR</label><input id="dynamic-shape-color" type="color" value="#5865f2"></div>
+    <div class="field"><label for="dynamic-shape-size">SHAPE SIZE</label><input id="dynamic-shape-size" type="range" min="30" max="500" value="180"></div>
+   </div><p class="preview-note">Position values are percentages across the 1200 by 420 image.</p><div class="dynamic-editor-grid">
+    <div class="field"><label for="dynamic-avatar-x">AVATAR X POSITION</label><input id="dynamic-avatar-x" type="number" min="0" max="100" value="50"></div><div class="field"><label for="dynamic-avatar-y">AVATAR Y POSITION</label><input id="dynamic-avatar-y" type="number" min="0" max="100" value="34"></div>
+    <div class="field"><label for="dynamic-text-x">TEXT X POSITION</label><input id="dynamic-text-x" type="number" min="0" max="100" value="50"></div><div class="field"><label for="dynamic-text-y">TEXT Y POSITION</label><input id="dynamic-text-y" type="number" min="0" max="100" value="70"></div>
+    <div class="field"><label for="dynamic-shape-x">SHAPE X POSITION</label><input id="dynamic-shape-x" type="number" min="0" max="100" value="15"></div><div class="field"><label for="dynamic-shape-y">SHAPE Y POSITION</label><input id="dynamic-shape-y" type="number" min="0" max="100" value="50"></div>
+   </div></div><div class="actions"><button class="primary" id="save-dynamic-image">Save image design</button><span id="dynamic-image-status" class="status"></span></div>
+  </div><aside class="preview-card"><div class="preview-head"><span>LIVE IMAGE PREVIEW</span><i>●</i></div><div id="dynamic-editor-preview" class="dynamic-editor-preview"><div id="dynamic-editor-shape" class="dynamic-editor-shape"></div><img id="dynamic-editor-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sample member"><div id="dynamic-editor-text" class="dynamic-editor-text"><b id="dynamic-editor-main">New Member</b><span id="dynamic-editor-subtitle">Welcome to Your Server</span><small id="dynamic-editor-count">MEMBER #1</small></div></div><p class="preview-note">Live sample preview. Turn on the switch to attach the generated image to welcome embeds.</p></aside></div>
+ </div>
  <div id="botprofile-page" class="page-panel hidden">
   <div class="module-heading"><div><div class="eyebrow">SERVER / BOT PROFILE</div><h2>Server bot profile</h2><p>Change Vishnu Rajbot's profile only inside this server.</p></div><button class="ghost" id="profile-back">← All servers</button></div>
   <div class="module-card">
