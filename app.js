@@ -207,6 +207,8 @@ async function openGuild(id){
    $("youtube-enabled").checked=!!settings.youtubeEnabled;
    $("youtube-channel-url").value=settings.youtubeChannelUrl||"";
    $("youtube-destination").value=settings.youtubeDestinationId||"";
+   $("youtube-message").value=settings.youtubeMessage||"📢 **{channel}** uploaded a new video!\n**{video.title}**\n{video.url}";
+   updateYouTubePreview();
   $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
