@@ -93,7 +93,7 @@ function openServerSelect(){
  $("server-select-search").focus();
 }
 function closeServerSelect(){$("server-select-modal").classList.add("hidden");}
-$("server-switch").addEventListener("click",openServerSelect);
+const serverSwitch=$("server-switch");if(serverSwitch)serverSwitch.addEventListener("click",openServerSelect);
 document.querySelectorAll("[data-close-server-select]").forEach(el=>el.addEventListener("click",closeServerSelect));
 $("server-select-refresh").addEventListener("click",loadGuilds);
 $("server-select-search").addEventListener("input",()=>renderServerSelectMenu(guilds.filter(g=>String(g.name||"").toLowerCase().includes($("server-select-search").value.trim().toLowerCase()))));
@@ -107,14 +107,14 @@ $("refresh").addEventListener("click",loadGuilds);
 async function init(){
  try{
   const data=await api("/api/me");
-  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("login-panel").classList.remove("hidden");$("user-area").innerHTML='<a class="login" href="/auth/discord">Login with Discord</a>';return;}
+  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");return;}
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
-  $("login-panel").classList.add("hidden");
+
   $("app-content").classList.remove("hidden");
   $("user-area").innerHTML=`<div class="profile-chip">${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:`<span class="profile-fallback">${escapeHtml(String(data.user.username||"U").slice(0,1).toUpperCase())}</span>`}<span class="profile-name">${escapeHtml(data.user.username)}</span></div><button class="profile-logout" id="logout" type="button" title="Logout">↪</button>`;
   $("logout").addEventListener("click",async()=>{await api("/auth/logout",{method:"POST"});location.reload();});
   await loadGuilds();
- }catch(error){$("login-panel").classList.remove("hidden");$("login-panel").insertAdjacentHTML("beforeend",`<p class="status">${escapeHtml(error.message)}</p>`);}
+ }catch(error){console.error("Dashboard initialization failed:",error);}
 }
 async function loadGuilds(){
  $("guild-grid").innerHTML='<div class="loading">Loading your servers…</div>';
@@ -174,8 +174,6 @@ async function openGuild(id){
  selectedGuild=guilds.find(g=>g.id===id);if(!selectedGuild)return;
  if(!selectedGuild.canManage){alert("You can see this server, but you need Manage Server or Administrator permission to configure it.");return;}
  $("top-server-name").textContent=selectedGuild.name;
- $("server-switch").querySelector(".server-copy b").textContent=selectedGuild.name;
- $("server-switch").querySelector(".server-avatar").textContent=selectedGuild.name.slice(0,2).toUpperCase();
  $("selected-name").textContent=selectedGuild.name;
  $("save-status").textContent="Loading server controls…";
  showPage("welcome");
