@@ -152,7 +152,7 @@ function renderServerSelectMenu(list){
  host.innerHTML=list.map(g=>{
   const icon=g.icon?`https://cdn.discordapp.com/icons/${encodeURIComponent(g.id)}/${encodeURIComponent(g.icon)}.png?size=96`:"";
   const status=!g.canManage?"Manage Server permission required":(g.botPresent?"Bot connected":"Bot not added");
-  const action=!g.canManage?'<span class="server-select-tag muted">No access</span>':(g.botPresent?'<button type="button" class="server-select-action">Select server <span>→</span></button>':'<button type="button" class="server-select-action add">Add bot <span>↗</span></button>');
+  const action=!g.canManage?'<span class="server-select-tag muted">No access</span>':('<button type="button" class="server-select-action">Select server <span>→</span></button>'+(!g.botPresent?'<button type="button" class="server-select-action add">Add bot <span>↗</span></button>':''));
   return `<article class="server-select-row ${g.canManage?"":"disabled"}" data-select-guild="${escapeHtml(g.id)}"><div class="server-select-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(String(g.name||"??").slice(0,2).toUpperCase())}</div><div class="server-select-info"><b>${escapeHtml(g.name||"Unnamed server")}</b><small><i class="${g.botPresent?"connected":""}"></i>${status}</small></div>${action}</article>`;
  }).join("");
  host.querySelectorAll(".server-select-action:not(.add)").forEach(button=>button.addEventListener("click",()=>{const id=button.closest("[data-select-guild]").dataset.selectGuild;closeServerSelect();openGuild(id);}));
@@ -164,7 +164,7 @@ function renderGuildCards(list){
  host.innerHTML=list.map(g=>{
    const icon=g.icon?`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=96`:"";
    const status=!g.canManage?"NO MANAGE PERMISSION":(g.botPresent?"BOT CONNECTED":"BOT NOT ADDED");
-   const action=!g.canManage?'<span class="guild-action muted">No access</span>':(g.botPresent?'<button class="guild-action manage-guild" type="button">Manage <span>→</span></button>':'<button class="guild-action add-guild" type="button">Add Bot <span>↗</span></button>');
+   const action=!g.canManage?'<span class="guild-action muted">No access</span>':('<button class="guild-action manage-guild" type="button">Manage <span>→</span></button>'+(!g.botPresent?'<button class="guild-action add-guild" type="button">Add Bot <span>↗</span></button>':''));
    return `<article class="guild-card ${g.canManage?"":"guild-unavailable"}" data-guild-card="${g.id}"><div class="guild-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(g.name.slice(0,2).toUpperCase())}</div><div class="guild-info"><b>${escapeHtml(g.name)}</b><small>${status}</small></div>${action}</article>`;
   }).join("");
  host.querySelectorAll(".manage-guild").forEach(button=>button.addEventListener("click",()=>openGuild(button.closest("[data-guild-card]").dataset.guildCard)));
