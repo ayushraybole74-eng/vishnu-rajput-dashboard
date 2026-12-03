@@ -80,23 +80,34 @@ function showPage(page) {
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
  document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
 }
+function showServerSelection(){
+ selectedGuild=null;
+ document.body.classList.add("server-selecting");
+ document.body.classList.remove("dashboard-active");
+ $("top-server-name").textContent="Select a server";
+ $("page-title").textContent="Select a server";
+ $("heading-title").textContent="Your Discord servers";
+ document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.remove("active"));
+}
 document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventListener("click",()=>{
  const page=button.dataset.page;
  if(!document.body.classList.contains("logged-in")){document.body.classList.add("logged-out");$("login-panel").scrollIntoView({behavior:"smooth",block:"start"});return;}
- if(page!=="overview"&&!selectedGuild){$("overview-page").classList.add("hidden");$("welcome-page").classList.add("hidden");$("coming-page").classList.remove("hidden");$("coming-title").textContent="Select a server first";$("coming-description").textContent="Open Overview and select a server before configuring its modules.";$("page-title").textContent="Select a server";$("heading-title").textContent="Select a server";return;}
+ if(!selectedGuild){showServerSelection();return;}
  showPage(page);
 }));
-$("back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
-$("coming-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
-$("automod-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
-$("goodbye-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
-$("autoroles-back").addEventListener("click",()=>{selectedGuild=null;showPage("overview");});
+$("back").addEventListener("click",showServerSelection);
+$("coming-back").addEventListener("click",showServerSelection);
+$("automod-back").addEventListener("click",showServerSelection);
+$("goodbye-back").addEventListener("click",showServerSelection);
+$("autoroles-back").addEventListener("click",showServerSelection);
 $("refresh").addEventListener("click",loadGuilds);
+$("refresh-servers-select").addEventListener("click",loadGuilds);
 async function init(){
  try{
   const data=await api("/api/me");
   if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("server-login-button").classList.remove("hidden");$("guild-grid").innerHTML='<div class="empty">Login with Discord to load your servers.</div>';return;}
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
+  showServerSelection();
   $("server-login-button").classList.add("hidden");
   $("app-content").classList.remove("hidden");
   $("user-area").innerHTML=`<div class="profile-chip">${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:`<span class="profile-fallback">${escapeHtml(String(data.user.username||"U").slice(0,1).toUpperCase())}</span>`}<span class="profile-name">${escapeHtml(data.user.username)}</span></div><button class="profile-logout" id="logout" type="button" title="Logout">↪</button>`;
@@ -130,15 +141,21 @@ function renderGuildCards(list){
  host.innerHTML=list.map(g=>{
    const icon=g.icon?`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=96`:"";
    const status=!g.canManage?"NO MANAGE PERMISSION":(g.botPresent?"BOT CONNECTED":"BOT NOT ADDED");
-   const action=!g.canManage?'<span class="guild-action muted">No access</span>':('<button class="guild-action manage-guild" type="button">Manage <span>→</span></button>'+(!g.botPresent?'<button class="guild-action add-guild" type="button">Add Bot <span>↗</span></button>':''));
+   const action=!g.canManage?'<span class="guild-action muted">No access</span>':('<button class="guild-action manage-guild" type="button">Open Dashboard <span>→</span></button>'+(!g.botPresent?'<button class="guild-action add-guild" type="button">Add Bot <span>↗</span></button>':''));
    return `<article class="guild-card ${g.canManage?"":"guild-unavailable"}" data-guild-card="${g.id}"><div class="guild-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(g.name.slice(0,2).toUpperCase())}</div><div class="guild-info"><b>${escapeHtml(g.name)}</b><small>${status}</small></div>${action}</article>`;
   }).join("");
- host.querySelectorAll(".manage-guild").forEach(button=>button.addEventListener("click",()=>openGuild(button.closest("[data-guild-card]").dataset.guildCard)));
- host.querySelectorAll(".add-guild").forEach(button=>button.addEventListener("click",()=>{const id=button.closest("[data-guild-card]").dataset.guildCard;location.href=`/auth/invite?guild_id=${encodeURIComponent(id)}`;}));
+ host.querySelectorAll("[data-guild-card]").forEach(card=>card.addEventListener("click",event=>{
+  if(event.target.closest(".add-guild"))return;
+  if(!event.target.closest(".manage-guild")&&!card.classList.contains("guild-unavailable"))openGuild(card.dataset.guildCard);
+ }));
+ host.querySelectorAll(".manage-guild").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();openGuild(button.closest("[data-guild-card]").dataset.guildCard);}));
+ host.querySelectorAll(".add-guild").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();const id=button.closest("[data-guild-card]").dataset.guildCard;location.href=`/auth/invite?guild_id=${encodeURIComponent(id)}`;}));
 }
 async function openGuild(id){
  selectedGuild=guilds.find(g=>g.id===id);if(!selectedGuild)return;
  if(!selectedGuild.canManage){alert("You can see this server, but you need Manage Server or Administrator permission to configure it.");return;}
+ document.body.classList.remove("server-selecting");
+ document.body.classList.add("dashboard-active");
  $("top-server-name").textContent=selectedGuild.name;
  $("selected-name").textContent=selectedGuild.name;
  $("save-status").textContent="Loading server controls…";
