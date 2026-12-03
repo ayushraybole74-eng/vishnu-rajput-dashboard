@@ -348,3 +348,21 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .dynamic-image-preview{background-image:linear-gradient(120deg,#243c63,#4267a6 55%,#17243a);background-size:cover;background-position:center;min-height:220px}
 .dynamic-image-preview.hidden{display:none!important}
 #dynamic-preview-avatar{display:block;object-fit:cover}
+
+/* Customizations - Dynamic Image editor */
+.dynamic-editor-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.dynamic-editor-controls{min-width:0}
+.dynamic-editor-section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.dynamic-editor-section h3{margin:0 0 13px;font-size:14px}
+.dynamic-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dynamic-editor-grid .field{margin:0}
+.dynamic-editor-grid input[type=color]{height:40px;padding:4px}
+.dynamic-editor-preview{position:relative;width:100%;aspect-ratio:1200/420;min-height:180px;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:linear-gradient(120deg,#243c63,#4267a6 55%,#17243a);background-size:cover;background-position:center;color:#fff}
+.dynamic-editor-shape{position:absolute;z-index:0;transform:translate(-50%,-50%);opacity:.8}
+#dynamic-editor-avatar{position:absolute;z-index:1;transform:translate(-50%,-50%);max-width:30%;max-height:70%;object-fit:cover;border:3px solid white;box-shadow:0 3px 14px #0008}
+.dynamic-editor-text{position:absolute;z-index:2;max-width:90%;width:85%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:5px;text-shadow:0 2px 8px #000b}
+.dynamic-editor-text b{font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.dynamic-editor-text span{font-size:clamp(9px,1.6vw,15px);font-weight:600}
+.dynamic-editor-text small{font-size:clamp(8px,1.3vw,12px);font-weight:800;letter-spacing:1px}
+@media(max-width:900px){.dynamic-editor-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.dynamic-editor-grid{grid-template-columns:1fr}.dynamic-editor-preview{min-height:145px}}
