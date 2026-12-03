@@ -243,7 +243,8 @@ $("save-bot-profile").addEventListener("click",async()=>{
  }catch(e){status.textContent=e.message;}
 });
 function updateYouTubePreview(){
- const channelName=$("youtube-channel-url").value.trim().split("/").filter(Boolean).pop()||"YouTube Channel";
+ const channelPart=$("youtube-channel-url").value.trim().split("/").filter(Boolean).pop()||"YouTube Channel";
+ const channelName=channelPart.startsWith("@")?channelPart.slice(1):(channelPart.startsWith("UC")?"YouTube Channel":channelPart);
  const selected=$("youtube-destination").selectedOptions[0];
  const destName=selected&&selected.value?selected.textContent.trim():"# notifications";
  const destId=$("youtube-destination").value;
@@ -255,6 +256,7 @@ function updateYouTubePreview(){
  $("youtube-preview-url").href="https://www.youtube.com/watch?v=example";
  $("youtube-preview-url").textContent="youtube.com/watch?v=example";
  $("youtube-preview-channel").textContent=destName;
+ $("youtube-destination-link").href=channelLink||"#";
  $("youtube-destination-link").textContent=channelLink||"Choose a channel to see its direct link.";
 }
 $("youtube-message").addEventListener("input",updateYouTubePreview);
