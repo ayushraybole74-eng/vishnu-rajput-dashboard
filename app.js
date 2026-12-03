@@ -310,7 +310,7 @@ function updateDynamicImagePreview(){
   ? "linear-gradient(90deg,rgba(5,10,25,.58),rgba(5,10,25,.08)),url("+JSON.stringify(safeBg)+")"
   : "linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
  $("dynamic-preview-server-name").textContent=selectedGuild?.name||"Your Server";
- $("dynamic-preview-avatar").src="https://cdn.discordapp.com/embed/avatars/0.png";
+ const previewAvatar=panel.querySelector(".dynamic-preview-avatar");if(previewAvatar)previewAvatar.src="https://cdn.discordapp.com/embed/avatars/0.png";
  $("dynamic-preview-name").textContent="New Member";
  $("dynamic-preview-count").textContent="MEMBER #"+(selectedGuild?.memberCount||"1");
 }
