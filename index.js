@@ -307,6 +307,42 @@ app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
   res.json(getGuildSettings(req.params.guildId));
 });
 
+app.get("/api/youtube/search", requireLogin, async (req,res)=>{
+  const query=String(req.query.q||"").trim().slice(0,100);
+  if(query.length<2)return res.status(400).json({error:"Enter at least 2 characters to search."});
+  try{
+   const searchUrl="https://www.youtube.com/results?"+new URLSearchParams({search_query:query,sp:"EgIQAg%3D%3D"}).toString();
+   const response=await fetch(searchUrl,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36","Accept-Language":"en-US,en;q=0.9"},signal:AbortSignal.timeout(12000)});
+   if(!response.ok)throw new Error("YouTube search is temporarily unavailable.");
+   const source=await response.text();
+   const channels=[];const seen=new Set();const marker='"channelRenderer":';
+   let offset=0;
+   while(channels.length<10){
+    const at=source.indexOf(marker,offset);if(at<0)break;offset=at+marker.length;
+    const start=source.indexOf("{",at+marker.length);if(start<0)break;
+    let depth=0,inString=false,escaped=false,end=-1;
+    for(let i=start;i<source.length;i++){
+     const ch=source[i];
+     if(inString){if(escaped)escaped=false;else if(ch==="\\\\")escaped=true;else if(ch==='"')inString=false;continue;}
+     if(ch==='"'){inString=true;continue;}
+     if(ch==="{")depth++;else if(ch==="}"&&--depth===0){end=i+1;break;}
+    }
+    if(end<0)break;
+    try{
+     const item=JSON.parse(source.slice(start,end));
+     const id=item.channelId||item.navigationEndpoint?.browseEndpoint?.browseId;
+     const name=item.title?.simpleText||item.title?.runs?.map(x=>x.text).join("")||"";
+     if(!id||!id.startsWith("UC")||!name||seen.has(id))continue;
+     seen.add(id);
+     const thumbs=item.thumbnail?.thumbnails||[];
+     const thumbnail=thumbs.length?thumbs[thumbs.length-1].url:"";
+     const custom=item.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl;
+     channels.push({id,name,url:"https://www.youtube.com/channel/"+id,customUrl:custom||"",thumbnail});
+    }catch{}
+   }
+   res.set("Cache-Control","no-store");res.json({channels});
+  }catch(error){console.error("YouTube channel search error:",error.message);res.status(502).json({error:error.message||"Could not search YouTube channels."});}
+ });
 app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => {
   const body = req.body || {};
   const previous = getGuildSettings(req.params.guildId);
