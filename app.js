@@ -242,6 +242,24 @@ $("save-bot-profile").addEventListener("click",async()=>{
   status.textContent="Server bot profile updated.";
  }catch(e){status.textContent=e.message;}
 });
+function updateYouTubePreview(){
+ const channelName=$("youtube-channel-url").value.trim().split("/").filter(Boolean).pop()||"YouTube Channel";
+ const selected=$("youtube-destination").selectedOptions[0];
+ const destName=selected&&selected.value?selected.textContent.trim():"# notifications";
+ const destId=$("youtube-destination").value;
+ const channelLink=selectedGuild&&destId?"https://discord.com/channels/"+selectedGuild.id+"/"+destId:"";
+ const raw=$("youtube-message").value||"Your upload notification message will appear here.";
+ const rendered=raw.replaceAll("{channel}",channelName).replaceAll("{video.title}","New video title").replaceAll("{video.url}","https://www.youtube.com/watch?v=example");
+ $("youtube-preview-text").textContent=rendered;
+ $("youtube-preview-title").textContent="New video title";
+ $("youtube-preview-url").href="https://www.youtube.com/watch?v=example";
+ $("youtube-preview-url").textContent="youtube.com/watch?v=example";
+ $("youtube-preview-channel").textContent=destName;
+ $("youtube-destination-link").textContent=channelLink||"Choose a channel to see its direct link.";
+}
+$("youtube-message").addEventListener("input",updateYouTubePreview);
+$("youtube-channel-url").addEventListener("input",updateYouTubePreview);
+$("youtube-destination").addEventListener("change",updateYouTubePreview);
 $("save-youtube").addEventListener("click",async()=>{
  if(!selectedGuild)return;
  const status=$("youtube-status");status.textContent="Saving…";
@@ -249,7 +267,8 @@ $("save-youtube").addEventListener("click",async()=>{
   await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({
    youtubeEnabled:$("youtube-enabled").checked,
    youtubeChannelUrl:$("youtube-channel-url").value.trim(),
-   youtubeDestinationId:$("youtube-destination").value
+   youtubeDestinationId:$("youtube-destination").value,
+   youtubeMessage:$("youtube-message").value
   })});
   status.textContent="YouTube notification settings saved.";
  }catch(e){status.textContent=e.message;}
