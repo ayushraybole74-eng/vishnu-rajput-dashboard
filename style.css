@@ -279,3 +279,11 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
  body.logged-in.server-selecting .main{padding:12px}
  body.logged-in.server-selecting #server-access-panel{margin:16px auto}
 }
+
+/* Social / YouTube notification preview */
+.social-preview-card{margin-top:18px}
+.youtube-video-preview{margin-top:12px;padding:10px;border:1px solid rgba(148,163,184,.22);border-radius:10px;background:rgba(15,23,42,.55);display:grid;gap:7px;max-width:380px}
+.youtube-thumb{height:116px;border-radius:7px;background:linear-gradient(135deg,#202b3d,#111827);display:grid;place-items:center;color:#ff4545;font-size:34px}
+.youtube-video-preview b{font-size:13px}
+.youtube-video-preview a{font-size:11px;color:#8ab4ff;overflow-wrap:anywhere}
+#youtube-destination-link{display:block;margin-top:7px;color:#8ab4ff;font-size:12px;overflow-wrap:anywhere}
