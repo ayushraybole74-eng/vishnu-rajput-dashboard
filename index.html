@@ -95,7 +95,7 @@
   <div class="module-card">
    <div class="module-title"><span class="module-icon">▶</span><div><h3>YouTube upload alerts</h3><p>Configure one YouTube channel for this Discord server.</p></div><label class="switch"><input type="checkbox" id="youtube-enabled"><span></span></label></div>
    <div class="field"><label for="youtube-channel-url">YOUTUBE CHANNEL LINK</label><input id="youtube-channel-url" maxlength="250" placeholder="https://www.youtube.com/channel/UC..."><small>Paste the YouTube channel link. A channel ID link starting with UC is supported.</small></div>
-   <div class="field"><label for="youtube-destination">DISCORD NOTIFICATION CHANNEL</label><select id="youtube-destination"><option value="">Choose a text channel</option></select><small id="youtube-destination-link">Choose a channel to see its direct link.</small></div>
+   <div class="field"><label for="youtube-destination">DISCORD NOTIFICATION CHANNEL</label><select id="youtube-destination"><option value="">Choose a text channel</option></select><a id="youtube-destination-link" href="#" target="_blank" rel="noopener">Choose a channel to see its direct link.</a></div>
    <div class="field"><label for="youtube-message">NOTIFICATION MESSAGE</label><textarea id="youtube-message" rows="5" maxlength="1500">📢 **{channel}** uploaded a new video!
 **{video.title}**
 {video.url}</textarea><small>Variables: <code>{channel}</code> YouTube channel · <code>{video.title}</code> video title · <code>{video.url}</code> video link.</small></div>
