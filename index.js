@@ -307,9 +307,23 @@ app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
   res.json(getGuildSettings(req.params.guildId));
 });
 
-app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, res) => {
+app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => {
   const body = req.body || {};
   const previous = getGuildSettings(req.params.guildId);
+  let resolvedYoutubeChannelId = (String(body.youtubeChannelUrl || "").match(/youtube\.com\/channel\/(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "";
+  if (Object.prototype.hasOwnProperty.call(body, "youtubeEnabled") && !resolvedYoutubeChannelId && body.youtubeChannelUrl) {
+    try {
+      const channelUrl = new URL(String(body.youtubeChannelUrl));
+      if (!["youtube.com", "www.youtube.com", "m.youtube.com"].includes(channelUrl.hostname) || !/^\/@[A-Za-z0-9._-]+/.test(channelUrl.pathname)) throw new Error("Use a valid YouTube channel link, such as https://www.youtube.com/@channelname.");
+      const page = await fetch(channelUrl.toString(), { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(12000) });
+      if (!page.ok) throw new Error("Could not read that YouTube channel link.");
+      const source = await page.text();
+      resolvedYoutubeChannelId = (source.match(/"externalId":"(UC[\w-]{20,})"/) || source.match(/"channelId":"(UC[\w-]{20,})"/) || [])[1] || "";
+      if (!resolvedYoutubeChannelId) throw new Error("Could not find the channel ID. Paste the full /channel/UC... link instead.");
+    } catch (error) {
+      return res.status(400).json({ error: error.message || "Could not resolve YouTube channel link." });
+    }
+  }
   const settings = {
     ...previous,
     ...(Object.prototype.hasOwnProperty.call(body, "welcomeEnabled") ? {
@@ -337,7 +351,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
     ...(Object.prototype.hasOwnProperty.call(body, "youtubeEnabled") ? {
       youtubeEnabled: Boolean(body.youtubeEnabled),
       youtubeChannelUrl: String(body.youtubeChannelUrl || "").slice(0, 250),
-      youtubeChannelId: (String(body.youtubeChannelUrl || "").match(/youtube\.com\/channel\/(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "",
+      youtubeChannelId: resolvedYoutubeChannelId,
       youtubeDestinationId: String(body.youtubeDestinationId || ""),
       youtubeMessage: String(body.youtubeMessage || "📢 **{channel}** uploaded a new video!\\n**{video.title}**\\n{video.url}").slice(0, 1500)
     } : {}),
