@@ -6,7 +6,7 @@ const moduleInfo = {
  commands:["Commands","Configure bot commands and their permissions."],
  messages:["Messages","Configure message-related features."],
  branding:["Custom Branding","Configure custom bot branding."],
- social:["Social Notifications","Configure social notification feeds."],
+ social:["Social Notifications","Configure YouTube upload notifications."],
  roleconnections:["Role Connections","Configure linked roles and role connections."],
  goodbye:["Goodbye messages","Configure a farewell channel, message, and embed when a member leaves."],
  autoroles:["Auto Roles","Choose roles that are assigned automatically when members join."],
@@ -69,12 +69,14 @@ async function api(url, options={}) {
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
- $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles"].includes(page));
+ $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
- const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":moduleInfo[page]?.[0]||"Overview";
+  $("botprofile-page").classList.toggle("hidden",page!=="botprofile");
+  $("social-page").classList.toggle("hidden",page!=="social");
+ const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"YouTube Notifications":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
@@ -100,6 +102,8 @@ $("coming-back").addEventListener("click",showServerSelection);
 $("automod-back").addEventListener("click",showServerSelection);
 $("goodbye-back").addEventListener("click",showServerSelection);
 $("autoroles-back").addEventListener("click",showServerSelection);
+$("profile-back").addEventListener("click",showServerSelection);
+$("social-back").addEventListener("click",showServerSelection);
 $("refresh").addEventListener("click",loadGuilds);
 $("refresh-servers-select").addEventListener("click",loadGuilds);
 async function init(){
@@ -176,6 +180,7 @@ async function openGuild(id){
  $("join-delay-seconds").value=base.joinDelaySeconds||10;
  $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
+  $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
  $("join-role-select").innerHTML="";
  $("autoroles-roles").innerHTML="";
  if(!selectedGuild.botPresent){
@@ -199,6 +204,9 @@ async function openGuild(id){
   $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
   $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
   $("goodbye-channel").value=settings.goodbyeChannelId||"";
+   $("youtube-enabled").checked=!!settings.youtubeEnabled;
+   $("youtube-channel-url").value=settings.youtubeChannelUrl||"";
+   $("youtube-destination").value=settings.youtubeDestinationId||"";
   $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
@@ -217,6 +225,35 @@ function updateWelcomePreview(){
  $("welcome-preview-text").textContent=preview;
 }
 $("welcome-message").addEventListener("input",updateWelcomePreview);
+function readImageFile(input){
+ const file=input.files&&input.files[0]; if(!file)return Promise.resolve(undefined);
+ if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)||file.size>4*1024*1024)throw new Error("Choose a PNG, JPG, WEBP or GIF image under 4 MB.");
+ return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error("Could not read image."));reader.readAsDataURL(file);});
+}
+$("save-bot-profile").addEventListener("click",async()=>{
+ if(!selectedGuild)return;
+ const status=$("bot-profile-status");status.textContent="Saving…";
+ try{
+  const [avatar,banner]=await Promise.all([readImageFile($("bot-profile-avatar")),readImageFile($("bot-profile-banner"))]);
+  const body={nick:$("bot-profile-nick").value,bio:$("bot-profile-bio").value};
+  if(avatar!==undefined)body.avatar=avatar;if(banner!==undefined)body.banner=banner;
+  await api(`/api/guilds/${selectedGuild.id}/profile`,{method:"POST",body:JSON.stringify(body)});
+  $("bot-profile-avatar").value="";$("bot-profile-banner").value="";
+  status.textContent="Server bot profile updated.";
+ }catch(e){status.textContent=e.message;}
+});
+$("save-youtube").addEventListener("click",async()=>{
+ if(!selectedGuild)return;
+ const status=$("youtube-status");status.textContent="Saving…";
+ try{
+  await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({
+   youtubeEnabled:$("youtube-enabled").checked,
+   youtubeChannelUrl:$("youtube-channel-url").value.trim(),
+   youtubeDestinationId:$("youtube-destination").value
+  })});
+  status.textContent="YouTube notification settings saved.";
+ }catch(e){status.textContent=e.message;}
+});
 $("save-welcome").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("save-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});$("save-status").textContent="Saved successfully.";}
