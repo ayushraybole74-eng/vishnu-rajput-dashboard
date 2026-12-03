@@ -68,15 +68,15 @@ async function api(url, options={}) {
 }
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
- $("welcome-page").classList.toggle("hidden",page!=="welcome");
- $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social"].includes(page));
+ $("welcome-page").classList.toggle("hidden",page!=="welcome");$("dynamicimages-page").classList.toggle("hidden",page!=="dynamicimages");
+ $("coming-page").classList.toggle("hidden",["overview","welcome","dynamicimages","goodbye","autoroles","automod","joinroles","botprofile","social"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
   $("botprofile-page").classList.toggle("hidden",page!=="botprofile");
   $("social-page").classList.toggle("hidden",page!=="social");
- const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"YouTube Notifications":moduleInfo[page]?.[0]||"Overview";
+ const title=page==="dynamicimages"?"Dynamic Images":page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"YouTube Notifications":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
@@ -97,7 +97,7 @@ document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventList
  if(!selectedGuild){showServerSelection();return;}
  showPage(page);
 }));
-$("back").addEventListener("click",showServerSelection);
+$("back").addEventListener("click",showServerSelection);$("dynamic-back").addEventListener("click",showServerSelection);
 $("coming-back").addEventListener("click",showServerSelection);
 $("automod-back").addEventListener("click",showServerSelection);
 $("goodbye-back").addEventListener("click",showServerSelection);
@@ -246,7 +246,7 @@ async function openGuild(id){
   updateWelcomePreview();showPage("welcome");console.error("Server controls load failed:",error);
  }
 }
-function currentSettings(){return{welcomeEnabled:$("welcome-enabled").checked,welcomeChannelId:$("welcome-channel").value,welcomeMessage:$("welcome-message").value,welcomeEmbed:$("welcome-embed").checked,welcomeEmbedConfig:{author:$("welcome-author").value,authorIcon:$("welcome-author-icon").value,title:$("welcome-title").value,color:$("welcome-color").value,thumbnail:$("welcome-thumbnail").value,image:$("welcome-image").value,dynamicImageEnabled:$("welcome-dynamic-enabled").checked,dynamicImageBackground:$("welcome-dynamic-background").value,footer:$("welcome-footer").value,footerIcon:$("welcome-footer-icon").value,timestamp:$("welcome-timestamp").checked}};}
+function currentSettings(){return{welcomeEnabled:$("welcome-enabled").checked,welcomeChannelId:$("welcome-channel").value,welcomeMessage:$("welcome-message").value,welcomeEmbed:$("welcome-embed").checked,welcomeEmbedConfig:{author:$("welcome-author").value,authorIcon:$("welcome-author-icon").value,title:$("welcome-title").value,color:$("welcome-color").value,thumbnail:$("welcome-thumbnail").value,image:$("welcome-image").value,dynamicImageEnabled:$("welcome-dynamic-enabled").checked,dynamicImageBackground:$("welcome-dynamic-background").value,dynamicImageDesign:readDynamicDesign(),footer:$("welcome-footer").value,footerIcon:$("welcome-footer-icon").value,timestamp:$("welcome-timestamp").checked}};}
 const WELCOME_VARIABLES=[
  ["${usermention}","Mention the joining member"],["${userid}","Member's Discord ID"],["${username}","Member's username"],["${userdisplayname}","Member's server display name"],["${usercreatedat}","Account creation date"],["${userjoinedtimestamp}","Join time as a Unix timestamp"],["${userjoinedat}","Join date and time"],["${useravatar}","Member avatar image URL"],["${guildname}","Server name"],["${guildid}","Server ID"],["${guildicon}","Server icon image URL"],["${guildmembercount}","Current server member count"],["${guildvanitycode}","Server vanity invite code"],["${guildowner}","Server owner's user ID"],["${guildcreatedat}","Server creation date"],["${guildboostcount}","Server boost count"],["${guildboostlevel}","Server boost level"],["${channelname}","Welcome channel name"],["${channelid}","Welcome channel ID"],["{user}","Legacy member mention"],["{server}","Legacy server name"],["{count}","Legacy member count"]
 ];
@@ -256,7 +256,21 @@ function renderWelcomeVariables(){
  host.querySelectorAll("[data-variable]").forEach(button=>button.addEventListener("click",()=>{const field=$("welcome-message"),value=button.dataset.variable,start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+value+field.value.slice(end);field.focus();field.setSelectionRange(start+value.length,start+value.length);updateWelcomePreview();}));
 }
 $("welcome-variable-search")?.addEventListener("input",renderWelcomeVariables);renderWelcomeVariables();
-function fillWelcomeEmbedFields(config={}){const values={"welcome-author":"author","welcome-author-icon":"authorIcon","welcome-title":"title","welcome-color":"color","welcome-thumbnail":"thumbnail","welcome-image":"image","welcome-dynamic-background":"dynamicImageBackground","welcome-footer":"footer","welcome-footer-icon":"footerIcon"};for(const [id,key] of Object.entries(values))if($(id))$(id).value=config[key]??(id==="welcome-color"?"#5865F2":"");if($("welcome-timestamp"))$("welcome-timestamp").checked=config.timestamp!==false;if($("welcome-dynamic-enabled"))$("welcome-dynamic-enabled").checked=!!config.dynamicImageEnabled;}
+function readDynamicDesign(){
+ const keys=["mainText","subtitle","countText","fontFamily","fontSize","textColor","textAlign","avatarShape","avatarSize","shapeType","shapeColor","shapeSize","avatarX","avatarY","textX","textY","shapeX","shapeY"],out={};
+ for(const key of keys){const id="dynamic-"+key.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),el=$(id);if(el)out[key]=el.type==="number"||el.type==="range"?Number(el.value):el.value;}return out;
+}
+function fillDynamicDesign(d={}){const keys=["mainText","subtitle","countText","fontFamily","fontSize","textColor","textAlign","avatarShape","avatarSize","shapeType","shapeColor","shapeSize","avatarX","avatarY","textX","textY","shapeX","shapeY"];for(const key of keys){const id="dynamic-"+key.replace(/[A-Z]/g,m=>"-"+m.toLowerCase());if($(id)&&d[key]!==undefined)$(id).value=d[key];}updateDynamicEditorPreview();}
+function updateDynamicEditorPreview(){
+ const val=id=>$(id)?.value,preview=$("dynamic-editor-preview");if(!preview)return;
+ const bg=(val("welcome-dynamic-background")||"").trim();preview.style.backgroundImage=/^https?:\\/\\//i.test(bg)?"linear-gradient(90deg,rgba(5,10,25,.25),rgba(5,10,25,.25)),url("+JSON.stringify(bg)+")":"linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
+ const shape=$("dynamic-editor-shape"),type=val("dynamic-shape-type")||"none",size=Number(val("dynamic-shape-size"))||180;shape.style.display=type==="none"?"none":"block";shape.style.width=(size/12)+"%";shape.style.height=(size/12)+"%";shape.style.left=(Number(val("dynamic-shape-x"))||0)+"%";shape.style.top=(Number(val("dynamic-shape-y"))||0)+"%";shape.style.background=val("dynamic-shape-color")||"#5865f2";shape.style.borderRadius=type==="circle"?"50%":type==="rounded"?"18px":"0";
+ const av=$("dynamic-editor-avatar");av.style.width=((Number(val("dynamic-avatar-size"))||164)/12)+"%";av.style.left=(Number(val("dynamic-avatar-x"))||50)+"%";av.style.top=(Number(val("dynamic-avatar-y"))||34)+"%";av.style.borderRadius=val("dynamic-avatar-shape")==="circle"?"50%":val("dynamic-avatar-shape")==="rounded"?"18px":"0";
+ const tx=$("dynamic-editor-text");tx.style.left=(Number(val("dynamic-text-x"))||50)+"%";tx.style.top=(Number(val("dynamic-text-y"))||70)+"%";tx.style.textAlign=val("dynamic-text-align")||"center";tx.style.color=val("dynamic-text-color")||"#fff";tx.style.fontFamily=val("dynamic-font-family")||"sans-serif";
+ $("dynamic-editor-main").style.fontSize=(Math.max(18,Math.min(90,Number(val("dynamic-font-size"))||48))/3)+"px";
+ $("dynamic-editor-main").textContent=(val("dynamic-main-text")||"${userdisplayname}").replace("${userdisplayname}","New Member");$("dynamic-editor-subtitle").textContent=(val("dynamic-subtitle")||"Welcome to ${guildname}").replace("${guildname}",selectedGuild?.name||"Your Server");$("dynamic-editor-count").textContent=(val("dynamic-count-text")||"MEMBER #${guildmembercount}").replace("${guildmembercount}",String(selectedGuild?.memberCount||1));
+}
+function fillWelcomeEmbedFields(config={}){const values={"welcome-author":"author","welcome-author-icon":"authorIcon","welcome-title":"title","welcome-color":"color","welcome-thumbnail":"thumbnail","welcome-image":"image","welcome-dynamic-background":"dynamicImageBackground","welcome-footer":"footer","welcome-footer-icon":"footerIcon"};for(const [id,key] of Object.entries(values))if($(id))$(id).value=config[key]??(id==="welcome-color"?"#5865F2":"");if($("welcome-timestamp"))$("welcome-timestamp").checked=config.timestamp!==false;if($("welcome-dynamic-enabled"))$("welcome-dynamic-enabled").checked=!!config.dynamicImageEnabled;fillDynamicDesign(config.dynamicImageDesign||{});}
 function updateDynamicImagePreview(){
  const panel=$("welcome-dynamic-preview");
  if(!panel)return;
@@ -283,6 +297,7 @@ function updateWelcomePreview(){
 function saveWelcomeDraft(){if(!selectedGuild)return;try{localStorage.setItem("vr-welcome-draft-"+selectedGuild.id,JSON.stringify({message:$("welcome-message").value,config:currentSettings().welcomeEmbedConfig,embed:$("welcome-embed").checked,enabled:$("welcome-enabled").checked,channel:$("welcome-channel").value}));}catch{}}
 function restoreWelcomeDraft(guildId){try{const raw=localStorage.getItem("vr-welcome-draft-"+guildId);if(!raw)return;const draft=JSON.parse(raw);if(typeof draft.message==="string")$("welcome-message").value=draft.message;if(draft.config)fillWelcomeEmbedFields(draft.config);if(typeof draft.embed==="boolean")$("welcome-embed").checked=draft.embed;if(typeof draft.enabled==="boolean")$("welcome-enabled").checked=draft.enabled;}catch{}}
 $("welcome-message").addEventListener("input",()=>{updateWelcomePreview();saveWelcomeDraft();});
+["dynamic-main-text","dynamic-subtitle","dynamic-count-text","dynamic-font-family","dynamic-font-size","dynamic-text-color","dynamic-text-align","dynamic-avatar-shape","dynamic-avatar-size","dynamic-shape-type","dynamic-shape-color","dynamic-shape-size","dynamic-avatar-x","dynamic-avatar-y","dynamic-text-x","dynamic-text-y","dynamic-shape-x","dynamic-shape-y","welcome-dynamic-background","welcome-dynamic-enabled"].forEach(id=>{const el=$(id);if(el){el.addEventListener("input",()=>{updateDynamicEditorPreview();updateWelcomePreview();saveWelcomeDraft();});el.addEventListener("change",()=>{updateDynamicEditorPreview();updateWelcomePreview();saveWelcomeDraft();});}});
 ["welcome-author","welcome-author-icon","welcome-title","welcome-thumbnail","welcome-image","welcome-dynamic-background","welcome-dynamic-enabled","welcome-footer","welcome-footer-icon","welcome-color","welcome-timestamp"].forEach(id=>$(id)?.addEventListener("input",saveWelcomeDraft));
 $("welcome-enabled").addEventListener("change",saveWelcomeDraft);
 $("welcome-channel").addEventListener("change",saveWelcomeDraft);
@@ -355,6 +370,7 @@ $("save-youtube").addEventListener("click",async()=>{
   status.textContent="YouTube notification settings saved.";
  }catch(e){status.textContent=e.message;}
 });
+$("save-dynamic-image").addEventListener("click",async()=>{if(!selectedGuild)return;$("dynamic-image-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});$("dynamic-image-status").textContent="Dynamic image design saved.";}catch(e){$("dynamic-image-status").textContent=e.message;}});
 $("save-welcome").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("save-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});try{localStorage.removeItem("vr-welcome-draft-"+selectedGuild.id);}catch{}$("save-status").textContent="Saved successfully.";}
