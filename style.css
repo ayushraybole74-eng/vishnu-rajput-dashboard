@@ -231,3 +231,18 @@ body.logged-in .page-panel{max-width:1450px}
 @media(max-width:1050px){.main{padding-left:25px;padding-right:25px}.sidebar{width:230px;min-width:230px}.welcome-layout{grid-template-columns:1fr}.preview-card{max-width:none}.login-art{width:190px;height:190px}.art-logo{width:115px;height:115px}.sapphire-rule-list{grid-template-columns:1fr}}
 @media(max-width:760px){.app-shell{display:block}.sidebar{position:relative;width:100%;min-width:0;height:auto;max-height:310px;padding:13px;overflow-y:auto;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 12px}.brand-mark{width:34px;height:34px}.server-switch{max-width:100%;margin-bottom:7px}.side-label{padding:10px 8px 4px}.nav{width:calc(50% - 4px);display:inline-flex;vertical-align:top;padding:9px;font-size:11px}.sidebar-bottom{margin-top:10px}.main{padding:0 16px 22px}.topbar{min-height:76px;margin-bottom:20px}.topbar h1{font-size:19px}.topbar-right{gap:8px}.top-server{display:none}.profile-name{max-width:95px}.page-intro,.module-heading{align-items:flex-start}.page-intro h2,.module-heading h2,.section-head h2{font-size:20px}.stats-grid{grid-template-columns:1fr;gap:9px}.stat-card{padding:13px}.dashboard-welcome{padding:21px}.dashboard-welcome-copy h2{font-size:25px}.dashboard-welcome-mark{width:80px;height:80px}.dashboard-welcome-mark span{font-size:24px}.server-picker{padding:14px}.server-picker-head{align-items:stretch;flex-direction:column}.server-picker-head input{max-width:none}.guild-grid,.server-picker .guild-grid{grid-template-columns:1fr}.guild-card,.server-picker .guild-card{flex-wrap:wrap}.guild-action{margin-left:auto}.welcome-layout{grid-template-columns:1fr}.module-card{padding:16px}.login-panel{min-height:0;margin:0;padding:34px 25px}.login-copy h2{font-size:39px}.login-art{display:none}.server-select-dialog{max-height:94vh}.server-select-footer{flex-direction:column}.server-select-row{flex-wrap:wrap}.server-select-action{margin-left:auto}}
 @media(max-width:430px){.main{padding-left:12px;padding-right:12px}.topbar{align-items:flex-start;padding:15px 0}.topbar-right{align-self:center}.user-area{gap:5px}.profile-chip{gap:6px;padding-right:8px}.profile-name{max-width:78px;font-size:10px}.profile-logout{width:31px;height:31px}.page-intro{flex-direction:column}.dashboard-welcome-mark{display:none}.nav{width:100%}.server-select-modal{padding:8px}.server-select-tools{padding:10px}.server-select-list{padding:0 10px 12px}}
+
+/* Separate Server Access panel */
+.server-access-panel{width:100%;max-width:1450px;margin:24px auto 28px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 35px #0002}
+.server-access-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:2px 2px 20px;border-bottom:1px solid var(--line)}
+.server-access-heading h2{margin:8px 0 6px;font-size:24px;letter-spacing:-.6px}
+.server-access-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.server-access-list{padding-top:18px}
+.server-access-list .server-picker-head{margin-bottom:14px}
+.server-access-list .guild-grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}
+.server-access-panel .hidden{display:none!important}
+body.logged-out .main{justify-content:flex-start;padding-top:8vh}
+body.logged-out .server-access-panel{max-width:980px;margin:0 auto}
+body.logged-out .server-access-list{padding-top:16px}
+body.logged-in .server-access-panel{margin-top:22px}
+@media(max-width:600px){.server-access-panel{padding:15px}.server-access-heading{align-items:flex-start;flex-direction:column}.server-access-heading h2{font-size:21px}.server-access-heading .login{width:100%}}
