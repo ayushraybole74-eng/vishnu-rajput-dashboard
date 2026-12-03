@@ -215,7 +215,11 @@ async function openGuild(id){
   const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
   const settings=results[0].status==="fulfilled"?results[0].value:{};
   const channelResult=results[1];
-  const channels=channelResult.status==="fulfilled"?(Array.isArray(channelResult.value)?channelResult.value:(Array.isArray(channelResult.value.channels)?channelResult.value.channels:[])):[];
+  const channelPayload=channelResult.status==="fulfilled"?channelResult.value:null;
+  const channels=Array.isArray(channelPayload)?channelPayload:
+    Array.isArray(channelPayload?.channels)?channelPayload.channels:
+    Array.isArray(channelPayload?.data)?channelPayload.data:
+    Array.isArray(channelPayload?.data?.channels)?channelPayload.data.channels:[];
   const roles=results[2].status==="fulfilled"?(Array.isArray(results[2].value)?results[2].value:(Array.isArray(results[2].value.roles)?results[2].value.roles:[])):[];
   if(channelResult.status==="rejected")console.error("Channel list failed:",channelResult.reason);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
@@ -228,11 +232,23 @@ async function openGuild(id){
   $("join-delay-enabled").checked=!!settings.joinDelayEnabled;
   $("join-delay-seconds").value=settings.joinDelaySeconds||10;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
-   const channelOptions=channels.filter(c=>c&&c.id&&typeof c.name==="string").map(c=>({id:String(c.id),name:c.name}));
+   const channelOptions=channels
+    .filter(c=>c&&c.id!=null&&typeof c.name==="string"&&c.name.trim())
+    .map(c=>({id:String(c.id),name:c.name.trim()}));
    function fillChannelSelect(selectId,selectedId=""){
     const select=$(selectId);if(!select)return;
-    select.replaceChildren(new Option("Choose a text channel",""));
-    channelOptions.forEach(channel=>select.add(new Option("# "+channel.name,channel.id)));
+    select.options.length=0;
+    const placeholder=document.createElement("option");
+    placeholder.value="";
+    placeholder.textContent="Choose a text channel";
+    select.appendChild(placeholder);
+    for(const channel of channelOptions){
+      const option=document.createElement("option");
+      option.value=channel.id;
+      option.textContent="# "+channel.name;
+      select.appendChild(option);
+    }
+    select.disabled=false;
     select.value=selectedId&&channelOptions.some(channel=>channel.id===String(selectedId))?String(selectedId):"";
    }
    fillChannelSelect("welcome-channel",settings.welcomeChannelId);
