@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=21">
 </head>
-<body>
+<body class="logged-out">
 <div class="app-shell">
 <aside class="sidebar">
   <a class="brand" href="/"><span class="brand-mark">VR</span><span class="brand-copy"><b>VISHNU RAJBOT</b><small>COMMUNITY BOT</small></span></a>
@@ -41,6 +41,7 @@
   <h2>Welcome to your<br><span>Control Panel.</span></h2>
   <p>Sign in with Discord to view your servers and manage your community settings from one place.</p>
   <a id="server-login-button" class="login primary" href="/auth/discord">Login with Discord</a>
+  <p id="login-status" class="login-disclosure" role="status" aria-live="polite"></p>
   <p class="login-disclosure">Discord securely handles sign-in authorization. Vishnu Rajbot is an independent third-party service and is not affiliated with Discord Inc.</p>
  </div>
  <div class="login-art"><div class="art-logo">VR</div></div>
