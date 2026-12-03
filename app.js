@@ -106,6 +106,27 @@ $("profile-back").addEventListener("click",showServerSelection);
 $("social-back").addEventListener("click",showServerSelection);
 $("refresh").addEventListener("click",loadGuilds);
 $("refresh-servers-select").addEventListener("click",loadGuilds);
+function renderTopGuildMenu(){
+ const host=$("top-guild-list");if(!host)return;
+ if(!guilds.length){host.innerHTML='<div class="top-guild-empty">No servers found.</div>';return;}
+ host.innerHTML=guilds.map(g=>{
+  const icon=g.icon?'<img src="https://cdn.discordapp.com/icons/'+encodeURIComponent(g.id)+'/'+encodeURIComponent(g.icon)+'.png?size=64" alt="">':escapeHtml(String(g.name||"").slice(0,2).toUpperCase());
+  const status=!g.canManage?"No access":(g.botPresent?"Bot connected":"Bot not added");
+  return '<button type="button" class="top-guild-item '+(g.canManage?'':'disabled')+'" data-top-guild="'+escapeHtml(g.id)+'"><span class="top-guild-item-icon">'+icon+'</span><span class="top-guild-item-copy"><b>'+escapeHtml(g.name)+'</b><small>'+status+'</small></span>'+(selectedGuild&&selectedGuild.id===g.id?'<span class="top-guild-check">✓</span>':'')+'</button>';
+ }).join("");
+ host.querySelectorAll("[data-top-guild]").forEach(button=>button.addEventListener("click",()=>{
+  const id=button.dataset.topGuild;$("top-guild-menu").classList.add("hidden");
+  if(!selectedGuild){openGuild(id);return;}
+  if(selectedGuild.id!==id)openGuild(id);
+ }));
+}
+if($("top-guild-trigger"))$("top-guild-trigger").addEventListener("click",event=>{
+ event.stopPropagation();$("top-guild-menu").classList.toggle("hidden");
+});
+document.addEventListener("click",event=>{
+ const picker=$("top-guild-picker");
+ if(picker&&!picker.contains(event.target))$("top-guild-menu").classList.add("hidden");
+});
 async function init(){
  try{
   const data=await api("/api/me");
@@ -132,7 +153,7 @@ async function loadGuilds(){
    host.innerHTML='<div class="empty">No Discord servers were returned. Log out and sign in again, making sure to approve the server-list permission.</div>';
    return;
   }
-  renderGuildCards(guilds);
+  renderGuildCards(guilds);renderTopGuildMenu();
  }catch(error){
   const message=escapeHtml(error.message);
   host.innerHTML=`<div class="empty">Could not load servers: ${message}<br><button class="ghost" id="retry-guilds" type="button">Try again</button></div>`;
@@ -161,6 +182,8 @@ async function openGuild(id){
  document.body.classList.remove("server-selecting");
  document.body.classList.add("dashboard-active");
  $("top-server-name").textContent=selectedGuild.name;
+ if($("top-guild-trigger-name"))$("top-guild-trigger-name").textContent=selectedGuild.name;
+ renderTopGuildMenu();
  $("selected-name").textContent=selectedGuild.name;
  $("save-status").textContent="Loading server controls…";
  showPage("welcome");
@@ -244,6 +267,24 @@ $("save-bot-profile").addEventListener("click",async()=>{
   status.textContent="Server bot profile updated.";
  }catch(e){status.textContent=e.message;}
 });
+async function searchYouTubeChannels(){
+ const query=$("youtube-channel-search").value.trim(),host=$("youtube-channel-results");
+ if(!query){host.innerHTML='<div class="youtube-search-message">Enter a channel name to search.</div>';return;}
+ host.innerHTML='<div class="youtube-search-message">Searching YouTube…</div>';
+ try{
+  const result=await api("/api/youtube/search?q="+encodeURIComponent(query));
+  if(!result.channels||!result.channels.length){host.innerHTML='<div class="youtube-search-message">No channels found. Try another name or paste the channel link below.</div>';return;}
+  host.innerHTML=result.channels.map(channel=>'<button type="button" class="youtube-channel-result" data-channel-id="'+escapeHtml(channel.id)+'" data-channel-url="'+escapeHtml(channel.url)+'" data-channel-name="'+escapeHtml(channel.name)+'">'+(channel.thumbnail?'<img src="'+escapeHtml(channel.thumbnail)+'" alt="">':'<span class="youtube-result-fallback">▶</span>')+'<span><b>'+escapeHtml(channel.name)+'</b><small>'+escapeHtml(channel.url)+'</small></span><strong>Select</strong></button>').join("");
+  host.querySelectorAll(".youtube-channel-result").forEach(button=>button.addEventListener("click",()=>{
+   $("youtube-channel-url").value=button.dataset.channelUrl;
+   $("youtube-channel-search").value=button.dataset.channelName;
+   host.innerHTML='<div class="youtube-search-selected">Selected: '+escapeHtml(button.dataset.channelName)+'</div>';
+   updateYouTubePreview();
+  }));
+ }catch(error){host.innerHTML='<div class="youtube-search-message">Search failed: '+escapeHtml(error.message)+'</div>';}
+}
+if($("youtube-channel-search-btn"))$("youtube-channel-search-btn").addEventListener("click",searchYouTubeChannels);
+if($("youtube-channel-search"))$("youtube-channel-search").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();searchYouTubeChannels();}});
 function updateYouTubePreview(){
  const channelPart=$("youtube-channel-url").value.trim().split("/").filter(Boolean).pop()||"YouTube Channel";
  const channelName=channelPart.startsWith("@")?channelPart.slice(1):(channelPart.startsWith("UC")?"YouTube Channel":channelPart);
