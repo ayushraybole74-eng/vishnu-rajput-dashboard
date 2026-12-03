@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d1320"><title>Vishnu Rajput • Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=23">
+<link rel="stylesheet" href="/style.css?v=24">
 </head>
 <body class="logged-out">
 <div class="app-shell">
@@ -16,7 +16,8 @@
   <button class="nav" data-page="general"><i>⚙</i><span>General Settings</span></button>
   <button class="nav" data-page="commands"><i>▣</i><span>Commands</span></button>
   <button class="nav" data-page="messages"><i>▤</i><span>Messages</span></button>
-  <button class="nav" data-page="branding"><i>✦</i><span>Custom Branding</span></button>
+  <button class="nav" data-page="botprofile"><i>✦</i><span>Server Bot Profile</span></button>
+  <button class="nav" data-page="branding"><i>✧</i><span>Custom Branding</span></button>
   <div class="side-label">MODULES</div>
   <button class="nav" data-page="automod"><i>◈</i><span>Auto Moderation</span></button>
   <button class="nav" data-page="moderation"><i>◆</i><span>Moderation</span></button>
@@ -74,9 +75,30 @@
     <label class="check-row"><input type="checkbox" id="welcome-embed" checked><span>Send as an embed</span></label>
     <div class="actions"><button class="primary" id="save-welcome">Save changes</button><button class="ghost" id="test-welcome">Send test</button><span id="save-status" class="status"></span></div>
    </div>
-   <aside class="preview-card"><div class="preview-head"><span>LIVE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Today at 12:00</small></div><div class="preview-embed"><div class="preview-title">Welcome to the server!</div><p id="welcome-preview-text">Welcome @NewMember to your server! You are member #1.</p><div class="preview-footer">Vishnu Rajbot • Welcome</div></div></div></div><p class="preview-note">Preview is illustrative. Actual Discord formatting is applied when the bot sends the message.</p></aside>
+   <aside class="preview-card"><div class="preview-head"><span>LIVE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Today at 12:00</small></div><div class="preview-embed"><p id="welcome-preview-text">Welcome @NewMember to your server! You are member #1.</p><div class="preview-footer">Vishnu Rajbot • Welcome</div></div></div></div><p class="preview-note">Preview is illustrative. Actual Discord formatting is applied when the bot sends the message.</p></aside>
   </div>
   <div class="note"><b>Required permissions</b><p>Give the bot View Channel, Send Messages and Embed Links in the selected channel. Server Members Intent must be enabled in the Discord Developer Portal.</p></div>
+ </div>
+ <div id="botprofile-page" class="page-panel hidden">
+  <div class="module-heading"><div><div class="eyebrow">SERVER / BOT PROFILE</div><h2>Server bot profile</h2><p>Change Vishnu Rajbot's profile only inside this server.</p></div><button class="ghost" id="profile-back">← All servers</button></div>
+  <div class="module-card">
+   <div class="field"><label for="bot-profile-nick">SERVER NICKNAME</label><input id="bot-profile-nick" maxlength="32" placeholder="Vishnu Rajbot"></div>
+   <div class="field"><label for="bot-profile-bio">SERVER BIO</label><textarea id="bot-profile-bio" rows="3" maxlength="190" placeholder="Write a short server-specific bio (190 characters max)"></textarea></div>
+   <div class="field"><label for="bot-profile-avatar">SERVER AVATAR</label><input id="bot-profile-avatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPG, WEBP or GIF. Maximum 4 MB.</small></div>
+   <div class="field"><label for="bot-profile-banner">SERVER BANNER</label><input id="bot-profile-banner" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPG, WEBP or GIF. Maximum 4 MB.</small></div>
+   <div class="actions"><button class="primary" id="save-bot-profile">Save server profile</button><span id="bot-profile-status" class="status"></span></div>
+   <p class="preview-note">These changes use Discord's per-server bot member profile. They do not change the bot's global username or avatar.</p>
+  </div>
+ </div>
+ <div id="social-page" class="page-panel hidden">
+  <div class="module-heading"><div><div class="eyebrow">MODULES / SOCIAL</div><h2>YouTube notifications</h2><p>Post a message when your YouTube channel uploads a new video.</p></div><button class="ghost" id="social-back">← All servers</button></div>
+  <div class="module-card">
+   <div class="module-title"><span class="module-icon">▶</span><div><h3>YouTube upload alerts</h3><p>Configure one YouTube channel for this Discord server.</p></div><label class="switch"><input type="checkbox" id="youtube-enabled"><span></span></label></div>
+   <div class="field"><label for="youtube-channel-url">YOUTUBE CHANNEL URL OR CHANNEL ID</label><input id="youtube-channel-url" maxlength="250" placeholder="https://www.youtube.com/channel/UC..."><small>For now, use a channel URL containing its UC channel ID.</small></div>
+   <div class="field"><label for="youtube-destination">POST NOTIFICATIONS IN</label><select id="youtube-destination"><option value="">Choose a text channel</option></select></div>
+   <div class="actions"><button class="primary" id="save-youtube">Save YouTube notifications</button><span id="youtube-status" class="status"></span></div>
+  </div>
+  <div class="note"><b>How it works</b><p>The bot checks the channel's public YouTube upload feed and posts new video links. The first check sets a baseline so old uploads are not spammed.</p></div>
  </div>
  <div id="goodbye-page" class="page-panel hidden">
 <div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / GOODBYE</div><h2>Goodbye messages</h2><p>Send a farewell message when a member leaves.</p></div><button class="ghost" id="goodbye-back">← All servers</button></div>
@@ -115,5 +137,5 @@
 <footer><span class="footer-mark">VR</span> VISHNU RAJBOT <i>•</i> COMMUNITY CONTROL PANEL</footer>
 </main>
 </div>
-<script src="/app.js?v=23"></script>
+<script src="/app.js?v=24"></script>
 </body></html>
