@@ -271,7 +271,6 @@ body.logged-in.server-selecting #overview-page,
 body.logged-in.server-selecting .page-panel{display:none!important}
 body.logged-in.dashboard-active #server-access-panel{display:none!important}
 body.logged-in.dashboard-active .sidebar{display:flex}
-body.logged-in.dashboard-active #overview-page{display:block}
 body.logged-in.dashboard-active .page-panel{display:block}
 body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .guild-card{cursor:pointer}
