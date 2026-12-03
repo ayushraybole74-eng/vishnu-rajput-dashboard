@@ -286,4 +286,4 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .youtube-thumb{height:116px;border-radius:7px;background:linear-gradient(135deg,#202b3d,#111827);display:grid;place-items:center;color:#ff4545;font-size:34px}
 .youtube-video-preview b{font-size:13px}
 .youtube-video-preview a{font-size:11px;color:#8ab4ff;overflow-wrap:anywhere}
-#youtube-destination-link{display:block;margin-top:7px;color:#8ab4ff;font-size:12px;overflow-wrap:anywhere}
+#youtube-destination-link{display:block;margin-top:7px;color:#8ab4ff;font-size:12px;overflow-wrap:anywhere;text-decoration:none}#youtube-destination-link:hover{text-decoration:underline}
