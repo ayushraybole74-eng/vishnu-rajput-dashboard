@@ -337,7 +337,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
     ...(Object.prototype.hasOwnProperty.call(body, "youtubeEnabled") ? {
       youtubeEnabled: Boolean(body.youtubeEnabled),
       youtubeChannelUrl: String(body.youtubeChannelUrl || "").slice(0, 250),
-      youtubeChannelId: (String(body.youtubeChannelUrl || "").match(/(?:youtube\\.com\\/channel\\/)(UC[\\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\\w-]{20,}$/)?.[0] || "",
+      youtubeChannelId: (String(body.youtubeChannelUrl || "").match(/(?:youtube\.com\/channel\/)(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "",
       youtubeDestinationId: String(body.youtubeDestinationId || "")
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "autorolesEnabled") ? {
@@ -363,13 +363,13 @@ app.post("/api/guilds/:guildId/profile", requireLogin, checkGuildAccess, async (
     for(const key of ["avatar","banner"]){
       if(Object.prototype.hasOwnProperty.call(body,key)){
         const value=body[key];
-        if(value!==null && (typeof value!=="string" || value.length>6*1024*1024 || !/^data:image\\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value))){
+        if(value!==null && (typeof value!=="string" || value.length>6*1024*1024 || !/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value))){
           return res.status(400).json({error:key+" must be a PNG, JPG, WEBP or GIF image under 4 MB."});
         }
         payload[key]=value;
       }
     }
-    const result=await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/profile`,{method:"POST",body:JSON.stringify(payload)});
+    const result=await botRequest(req.botConfig,\`/internal/guilds/\${encodeURIComponent(req.params.guildId)}/profile\`,{method:"POST",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
     res.json({ok:true,profile:result});
   } catch(error) { res.status(502).json({error:error.message||"Could not update server bot profile."}); }
 });
