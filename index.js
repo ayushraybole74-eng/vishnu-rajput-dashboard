@@ -371,6 +371,7 @@ app.post("/api/guilds/:guildId/profile", requireLogin, checkGuildAccess, async (
     }
     const route="/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/profile";
     const result=await botRequest(req.botConfig,route,{method:"POST",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+    res.json({ok:true,...result});
   } catch(error) { res.status(502).json({error:error.message||"Could not update server bot profile."}); }
 });
 
