@@ -114,7 +114,7 @@ function botConfig() {
 async function botRequest(config, route, options = {}) {
   const response = await fetch(config.base + route, {
     ...options,
-    signal: options.signal || AbortSignal.timeout(3500),
+    signal: options.signal || AbortSignal.timeout(15000),
     headers: {
       "Content-Type": "application/json",
       "x-bot-sync-secret": config.secret,
@@ -295,7 +295,9 @@ async function checkGuildAccess(req, res, next) {
 
 app.get("/api/guilds/:guildId/channels", requireLogin, checkGuildAccess, async (req, res) => {
   try {
-    res.json(await botRequest(req.botConfig, `/internal/guilds/${encodeURIComponent(req.params.guildId)}/channels`));
+    const channels = await botRequest(req.botConfig, `/internal/guilds/${encodeURIComponent(req.params.guildId)}/channels`, { signal: AbortSignal.timeout(20000) });
+    res.set("Cache-Control", "no-store");
+    res.json(Array.isArray(channels) ? channels : (Array.isArray(channels.channels) ? channels.channels : []));
   } catch (error) {
     res.status(502).json({ error: error.message || "Could not load channels." });
   }
