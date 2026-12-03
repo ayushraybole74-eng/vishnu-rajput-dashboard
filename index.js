@@ -368,7 +368,14 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
       welcomeEnabled: Boolean(body.welcomeEnabled),
       welcomeChannelId: String(body.welcomeChannelId || ""),
       welcomeMessage: String(body.welcomeMessage || "").slice(0, 1800),
-      welcomeEmbed: body.welcomeEmbed !== false
+      welcomeEmbed: body.welcomeEmbed !== false,
+      welcomeEmbedConfig: body.welcomeEmbedConfig && typeof body.welcomeEmbedConfig === "object" ? {
+        author:String(body.welcomeEmbedConfig.author||"").slice(0,256),authorIcon:String(body.welcomeEmbedConfig.authorIcon||"").slice(0,500),
+        title:String(body.welcomeEmbedConfig.title||"").slice(0,256),color:/^#[0-9a-fA-F]{6}$/.test(String(body.welcomeEmbedConfig.color||""))?String(body.welcomeEmbedConfig.color):"#5865F2",
+        thumbnail:String(body.welcomeEmbedConfig.thumbnail||"").slice(0,500),image:String(body.welcomeEmbedConfig.image||"").slice(0,500),
+        footer:String(body.welcomeEmbedConfig.footer||"").slice(0,2048),footerIcon:String(body.welcomeEmbedConfig.footerIcon||"").slice(0,500),
+        timestamp:body.welcomeEmbedConfig.timestamp!==false
+      } : previous.welcomeEmbedConfig||{}
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "automodRules") ? { automodEnabled: Boolean(body.automodEnabled), automodRules: body.automodRules && typeof body.automodRules === "object" ? body.automodRules : previous.automodRules } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "joinRoleIds") ? { joinRoleIds: Array.isArray(body.joinRoleIds) ? body.joinRoleIds.map(String).slice(0, 20) : [], joinWaitScreening: body.joinWaitScreening !== false, joinDelayEnabled: Boolean(body.joinDelayEnabled), joinDelaySeconds: Math.max(1, Math.min(3600, Number(body.joinDelaySeconds) || 10)) } : {}),
