@@ -251,3 +251,12 @@ body.logged-in .server-access-panel{margin-top:22px}
 body.logged-in #server-access-panel{display:block!important;visibility:visible!important;position:relative;z-index:2}
 body.logged-in #server-access-panel #guild-grid{display:grid!important;min-height:64px}
 body.logged-in #server-access-panel .server-access-list{display:block!important;visibility:visible!important}
+
+
+/* Authentication gate: modules stay hidden until Discord login succeeds. */
+body:not(.logged-in) #app-content{display:none!important}
+body:not(.logged-in) #login-panel{display:flex!important}
+body:not(.logged-in) .sidebar,body:not(.logged-in) .topbar,body:not(.logged-in) footer{display:none!important}
+body.logged-in #login-panel{display:none!important}
+body.logged-in #app-content{display:block!important}
+#login-status:empty{display:none}
