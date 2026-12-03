@@ -337,7 +337,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, r
     ...(Object.prototype.hasOwnProperty.call(body, "youtubeEnabled") ? {
       youtubeEnabled: Boolean(body.youtubeEnabled),
       youtubeChannelUrl: String(body.youtubeChannelUrl || "").slice(0, 250),
-      youtubeChannelId: (String(body.youtubeChannelUrl || "").match(/(?:youtube\.com\/channel\/)(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "",
+      youtubeChannelId: (String(body.youtubeChannelUrl || "").match(/youtube\.com\/channel\/(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "",
       youtubeDestinationId: String(body.youtubeDestinationId || "")
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "autorolesEnabled") ? {
@@ -369,8 +369,8 @@ app.post("/api/guilds/:guildId/profile", requireLogin, checkGuildAccess, async (
         payload[key]=value;
       }
     }
-    const result=await botRequest(req.botConfig,\`/internal/guilds/\${encodeURIComponent(req.params.guildId)}/profile\`,{method:"POST",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
-    res.json({ok:true,profile:result});
+    const route="/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/profile";
+    const result=await botRequest(req.botConfig,route,{method:"POST",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
   } catch(error) { res.status(502).json({error:error.message||"Could not update server bot profile."}); }
 });
 
