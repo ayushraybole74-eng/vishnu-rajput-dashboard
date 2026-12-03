@@ -97,6 +97,18 @@
   <div class="dynamic-editor-layout"><div class="module-card dynamic-editor-controls">
    <div class="module-title"><span class="module-icon">▧</span><div><h3>Welcome image design</h3><p>Saved with this server welcome settings.</p></div><label class="switch"><input type="checkbox" id="welcome-dynamic-enabled"><span></span></label></div>
    <div class="field"><label for="welcome-dynamic-background">BACKGROUND IMAGE URL</label><input id="welcome-dynamic-background" placeholder="https://example.com/background.jpg"></div>
+   <div class="dynamic-editor-section"><h3>GIF and embed builder</h3>
+    <p class="preview-note">Use a direct GIF/image URL. Variables work in URL and text fields. GIF stays animated in Discord.</p>
+    <div class="field"><label for="dynamic-gif-url">MAIN IMAGE / GIF URL</label><input id="dynamic-gif-url" type="url" placeholder="https://example.com/welcome.gif"></div>
+    <div class="dynamic-editor-grid">
+     <div class="field"><label for="dynamic-embed-author">AUTHOR NAME</label><input id="dynamic-embed-author" placeholder="Welcome, ${username}!"></div><div class="field"><label for="dynamic-author-icon">AUTHOR ICON URL</label><input id="dynamic-author-icon" placeholder="${useravatar}"></div>
+     <div class="field"><label for="dynamic-embed-title">EMBED TITLE</label><input id="dynamic-embed-title" placeholder="Welcome to ${guildname}"></div><div class="field"><label for="dynamic-embed-color">EMBED COLOR</label><input id="dynamic-embed-color" type="color" value="#5865F2"></div>
+     <div class="field"><label for="dynamic-thumbnail-url">THUMBNAIL URL</label><input id="dynamic-thumbnail-url" placeholder="${useravatar}"></div><div class="field"><label for="dynamic-footer-text">FOOTER TEXT</label><input id="dynamic-footer-text" placeholder="${guildname} • Member #${guildmembercount}"></div>
+     <div class="field"><label for="dynamic-footer-icon">FOOTER ICON URL</label><input id="dynamic-footer-icon" placeholder="${guildicon}"></div>
+    </div>
+    <label class="check-row"><input type="checkbox" id="dynamic-show-timestamp" checked><span>Show timestamp</span></label><label class="check-row"><input type="checkbox" id="dynamic-send-embed" checked><span>Send as an embed</span></label>
+    <div class="welcome-variable-panel"><div class="welcome-builder-heading"><div><h3>Variables</h3><p>Tap a variable to insert it into the selected field.</p></div><input id="dynamic-variable-search" placeholder="Search variables…"></div><div id="dynamic-variable-list" class="welcome-variable-list"></div></div>
+   </div>
    <div class="dynamic-editor-section"><h3>Text layers</h3>
     <div class="field"><label for="dynamic-main-text">MAIN TEXT</label><input id="dynamic-main-text" maxlength="80" value="${userdisplayname}"></div>
     <div class="field"><label for="dynamic-subtitle">SUBTITLE</label><input id="dynamic-subtitle" maxlength="100" value="Welcome to ${guildname}"></div>
