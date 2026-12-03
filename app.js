@@ -202,39 +202,19 @@ async function openGuild(id){
  $("join-wait-screening").checked=base.joinWaitScreening!==false;
  $("join-delay-enabled").checked=!!base.joinDelayEnabled;
  $("join-delay-seconds").value=base.joinDelaySeconds||10;
- $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
- $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
-  $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
- $("join-role-select").innerHTML="";
- $("autoroles-roles").innerHTML="";
- if(!selectedGuild.botPresent){
-  $("save-status").textContent="Bot is not in this server yet. Add Vishnu Rajbot to load channels and roles; the control panel is still visible.";
-  updateWelcomePreview();return;
- }
- try{
-  const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
-  const settings=results[0].status==="fulfilled"?results[0].value:{};
-  const channelResult=results[1];
-  const channels=channelResult.status==="fulfilled"?(Array.isArray(channelResult.value)?channelResult.value:(Array.isArray(channelResult.value.channels)?channelResult.value.channels:[])):[];
-  const roles=results[2].status==="fulfilled"?(Array.isArray(results[2].value)?results[2].value:(Array.isArray(results[2].value.roles)?results[2].value.roles:[])):[];
-  if(channelResult.status==="rejected")console.error("Channel list failed:",channelResult.reason);
-  $("welcome-enabled").checked=!!settings.welcomeEnabled;
-  $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
-  $("welcome-embed").checked=settings.welcomeEmbed!==false;fillWelcomeEmbedFields(settings.welcomeEmbedConfig||{});
-   restoreWelcomeDraft(id);updateWelcomePreview();
-  $("automod-enabled").checked=!!settings.automodEnabled;
-  autoRuleState=settings.automodRules||{};renderAutoModRules(autoRuleState);
-  $("join-wait-screening").checked=settings.joinWaitScreening!==false;
-  $("join-delay-enabled").checked=!!settings.joinDelayEnabled;
-  $("join-delay-seconds").value=settings.joinDelaySeconds||10;
-  $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
-  $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
-  $("welcome-channel").value=settings.welcomeChannelId||"";
-  $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
-  $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
-  $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
-  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
-  $("goodbye-channel").value=settings.goodbyeChannelId||"";
+ const channelOptions=channels.filter(c=>c&&c.id&&typeof c.name==="string").map(c=>({id:String(c.id),name:c.name}));
+   function fillChannelSelect(selectId,selectedId=""){
+    const select=$(selectId);if(!select)return;
+    select.replaceChildren(new Option("Choose a text channel",""));
+    channelOptions.forEach(channel=>select.add(new Option("# "+channel.name,channel.id)));
+    select.value=selectedId&&channelOptions.some(channel=>channel.id===String(selectedId))?String(selectedId):"";
+   }
+   fillChannelSelect("welcome-channel",settings.welcomeChannelId);
+   fillChannelSelect("youtube-destination",settings.youtubeDestinationId);
+   $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
+   $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
+   $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
+   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);
    $("youtube-enabled").checked=!!settings.youtubeEnabled;
    $("youtube-channel-url").value=settings.youtubeChannelUrl||"";
    $("youtube-destination").value=settings.youtubeDestinationId||"";
@@ -245,7 +225,7 @@ async function openGuild(id){
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
   $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
-  $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channels.length?"":"No text channels found. Check the bot server access and channel permissions.");updateWelcomePreview();showPage("welcome");
+  $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channelOptions.length?"Loaded "+channelOptions.length+" text channels.":"No text channels were returned by the dashboard API.");updateWelcomePreview();showPage("welcome");
  }catch(error){
   $("save-status").textContent="Controls opened, but server data could not load: "+error.message;
   updateWelcomePreview();showPage("welcome");console.error("Server controls load failed:",error);
