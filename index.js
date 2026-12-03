@@ -353,7 +353,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
       youtubeChannelUrl: String(body.youtubeChannelUrl || "").slice(0, 250),
       youtubeChannelId: resolvedYoutubeChannelId,
       youtubeDestinationId: String(body.youtubeDestinationId || ""),
-      youtubeMessage: String(body.youtubeMessage || "📢 **{channel}** uploaded a new video!\\n**{video.title}**\\n{video.url}").slice(0, 1500)
+      youtubeMessage: String(body.youtubeMessage || "📢 **{channel}** uploaded a new video!\n**{video.title}**\n{video.url}").slice(0, 1500)
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "autorolesEnabled") ? {
       autorolesEnabled: Boolean(body.autorolesEnabled), autoroleIds: Array.isArray(body.autoroleIds) ? body.autoroleIds.map(String).slice(0, 20) : []
