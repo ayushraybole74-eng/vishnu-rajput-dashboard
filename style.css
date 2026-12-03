@@ -332,3 +332,14 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .welcome-dynamic-toggle{grid-column:1/-1;margin:4px 0}.welcome-dynamic-toggle span{font-weight:600}
 
 .dynamic-image-preview{position:relative;display:flex;align-items:center;min-height:180px;margin:14px 0 10px;padding:22px;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.12);color:#fff}.dynamic-preview-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,25,.45),transparent);pointer-events:none}.dynamic-preview-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-shadow:0 2px 8px rgba(0,0,0,.6)}.dynamic-preview-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#93c5fd,#4f46e5);border:3px solid rgba(255,255,255,.9);font-weight:800}.dynamic-preview-name{font-size:22px;font-weight:800}.dynamic-preview-server{font-size:13px}.dynamic-preview-count{font-size:11px;font-weight:800;letter-spacing:1.5px;margin-top:5px}.dynamic-preview-label{position:absolute;z-index:1;right:10px;bottom:9px;font-size:9px;letter-spacing:1px;opacity:.8;font-weight:700}
+
+/* Dynamic welcome image preview */
+.dynamic-image-preview{display:flex;position:relative;align-items:center;min-height:220px;margin:16px 0 10px;padding:24px;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.16);color:#fff;isolation:isolate}
+.dynamic-image-preview.hidden{display:none!important}
+.dynamic-preview-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,25,.58),rgba(5,10,25,.08));pointer-events:none;z-index:-1}
+.dynamic-preview-content{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.dynamic-preview-avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#334155;border:3px solid #fff;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+.dynamic-preview-name{font-size:23px;font-weight:800;line-height:1.15}
+.dynamic-preview-server{font-size:14px;font-weight:600}
+.dynamic-preview-count{font-size:11px;font-weight:800;letter-spacing:1.6px;margin-top:5px}
+.dynamic-preview-label{position:absolute;right:12px;bottom:10px;font-size:9px;letter-spacing:1.2px;opacity:.9;font-weight:800}
