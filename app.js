@@ -82,6 +82,7 @@ function showPage(page) {
 }
 document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventListener("click",()=>{
  const page=button.dataset.page;
+ if(!document.body.classList.contains("logged-in")){document.body.classList.add("logged-out");$("login-panel").scrollIntoView({behavior:"smooth",block:"start"});return;}
  if(page!=="overview"&&!selectedGuild){$("overview-page").classList.add("hidden");$("welcome-page").classList.add("hidden");$("coming-page").classList.remove("hidden");$("coming-title").textContent="Select a server first";$("coming-description").textContent="Open Overview and select a server before configuring its modules.";$("page-title").textContent="Select a server";$("heading-title").textContent="Select a server";return;}
  showPage(page);
 }));
@@ -101,7 +102,7 @@ async function init(){
   $("user-area").innerHTML=`<div class="profile-chip">${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:`<span class="profile-fallback">${escapeHtml(String(data.user.username||"U").slice(0,1).toUpperCase())}</span>`}<span class="profile-name">${escapeHtml(data.user.username)}</span></div><button class="profile-logout" id="logout" type="button" title="Logout">↪</button>`;
   $("logout").addEventListener("click",async()=>{await api("/auth/logout",{method:"POST"});location.reload();});
   await loadGuilds();
- }catch(error){console.error("Dashboard initialization failed:",error);}
+ }catch(error){console.error("Dashboard initialization failed:",error);document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");const status=$("login-status");if(status)status.textContent="Dashboard connection failed. Refresh the page and try Discord login again.";}
 }
 async function loadGuilds(){
  const host=$("guild-grid");
