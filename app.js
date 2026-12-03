@@ -221,6 +221,7 @@ async function openGuild(id){
   $("join-delay-enabled").checked=!!settings.joinDelayEnabled;
   $("join-delay-seconds").value=settings.joinDelaySeconds||10;
   $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>'+channels.map(c=>`<option value="${c.id}"># ${escapeHtml(c.name)}</option>`).join("");
+  $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
   $("welcome-channel").value=settings.welcomeChannelId||"";
   $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
   $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
