@@ -97,7 +97,6 @@
 <div id="welcome-preview-plain" class="preview-plain hidden"></div></div></div><div id="welcome-dynamic-preview" class="dynamic-image-preview hidden"><div class="dynamic-preview-shade"></div><div class="dynamic-preview-content"><img class="dynamic-preview-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sample member avatar"><div class="dynamic-preview-name">New Member</div><div class="dynamic-preview-server">Welcome to <span id="dynamic-preview-server-name">Your Server</span></div><div class="dynamic-preview-count">MEMBER #1</div></div><span class="dynamic-preview-label">DYNAMIC IMAGE PREVIEW</span></div><p class="preview-note">Preview is illustrative. Actual Discord formatting is applied when the bot sends the message.</p></aside>
   </div>
   <div class="note"><b>Required permissions</b><p>Give the bot View Channel, Send Messages and Embed Links in the selected channel. Server Members Intent must be enabled in the Discord Developer Portal.</p></div>
- </div>
  <section class="module-card dm-welcome-card">
  <div class="module-title"><span class="module-icon">✉</span><div><h3>DM Welcome</h3><p>Send a private welcome message when a member joins.</p></div><label class="switch"><input type="checkbox" id="dm-welcome-enabled"><span></span></label></div>
  <div class="field"><label for="dm-welcome-message">DIRECT MESSAGE</label><textarea id="dm-welcome-message" rows="5" maxlength="1800">Welcome to ${guildname}, ${username}!</textarea></div>
@@ -107,6 +106,8 @@
  <div class="dm-preview-wrap"><div class="preview-head"><span>DM LIVE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Now · Direct Message</small></div><div class="preview-embed"><strong id="dm-preview-title">Welcome to Your Server</strong><p id="dm-preview-text">Welcome to Your Server, NewMember!</p><img id="dm-preview-thumb" class="preview-embed-thumbnail hidden" alt=""><img id="dm-preview-image" class="preview-embed-image hidden" alt=""><div id="dm-preview-footer" class="preview-footer">Your Server</div></div></div></div></div>
  <div class="actions"><button class="primary" id="save-dm-welcome">Save DM Welcome</button><span id="dm-welcome-status" class="status"></span></div>
 </section>
+  </div>
+ 
   <div id="dynamicimages-page" class="page-panel hidden">
   <div class="module-heading"><div><div class="eyebrow">CUSTOMIZATIONS / DYNAMIC IMAGES</div><h2>Dynamic Image Editor</h2><p>Design your welcome image with text, fonts, colors, avatar, and shapes.</p></div><button class="ghost" id="dynamic-back">← All servers</button></div>
   
