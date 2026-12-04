@@ -434,3 +434,18 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 
 /* Separate, top-level custom layer studio */
 .custom-layer-studio-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 20px}.custom-layer-studio-intro{padding:16px 19px;border:1px solid #385782;border-radius:13px;background:linear-gradient(110deg,#1b2d49,#17243a)}.custom-layer-studio-intro h3{margin:7px 0 5px;font-size:18px}.custom-layer-studio-intro p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.custom-layer-studio{padding:19px!important}.custom-layer-studio .custom-layer-add-row{display:flex!important;flex-wrap:wrap;gap:10px;margin:14px 0}.custom-layer-studio .custom-layer-add-row button{min-height:42px;padding:11px 17px;border-color:#5578bd;background:#263b5d;color:#fff;font-weight:800}.custom-layer-studio .custom-layer-add-row button:hover{background:#34517d}.custom-layer-studio .custom-layer-list{display:flex;flex-wrap:wrap;gap:8px}.custom-layer-studio .custom-layer-editor{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#101a29}
+
+
+/* New engagement editors */
+.dm-welcome-card,.kick-card{margin-top:18px}
+.dm-preview-wrap{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.dm-preview-wrap .preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dm-preview-wrap .discord-preview{max-width:680px}
+.logs-event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:16px 0}
+.logs-event-grid .check-row{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.kick-card{display:grid;gap:14px}
+.kick-preview{max-width:760px;margin-top:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.kick-preview .youtube-thumb{display:flex;align-items:center;justify-content:center;background:#18351f;color:#53fc18;font-weight:900;min-height:110px;border-radius:8px}
+.kick-preview #kick-preview-url{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.dm-welcome-card .preview-embed img,.welcome-layout .preview-embed img{max-width:100%;object-fit:cover}
+@media(max-width:760px){.logs-event-grid{grid-template-columns:1fr}.dm-preview-wrap,.kick-preview{padding:10px}}
