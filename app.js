@@ -571,10 +571,11 @@ $("save-logs")?.addEventListener("click",async()=>{
 });
 
 function updateKickPreview(){
- const raw=$("kick-message")?.value||"",url=$("kick-channel-url")?.value.trim()||"username",slug=url.replace(/\/$/,"").split("/").pop()||"username";
- const title="Live stream title",link="https://kick.com/"+slug;
- $("kick-preview-text").textContent=raw.replaceAll("{channel}",slug).replaceAll("{title}",title).replaceAll("{url}",link);
- $("kick-preview-title").textContent=title;$("kick-preview-url").textContent="kick.com/"+slug;
+ const raw=$("kick-message")?.value||"",url=$("kick-channel-url")?.value.trim()||"username",slug=url.replace(/\/$/,"").split("/").pop().replace(/^@/,"")||"username";
+ const title="Live stream title",link="https://kick.com/"+slug,vars={channel:slug,title,url:link,viewers:"1,250",category:"Just Chatting",streamer:slug,thumbnail:"https://kick.com",startedat:"Just now"};
+ $("kick-preview-text").textContent=raw.replace(/\{(channel|title|url|viewers|category|streamer|thumbnail|startedat)\}/g,(_,key)=>vars[key]);
+ $("kick-preview-title").textContent=title;$("kick-preview-meta").textContent=vars.category+" · "+vars.viewers+" viewers";$("kick-preview-url").textContent="kick.com/"+slug;
+ const watch=$("kick-preview-watch");if(watch){watch.href=link;}
 }
 $("kick-message")?.addEventListener("input",updateKickPreview);
 $("kick-channel-url")?.addEventListener("input",updateKickPreview);
