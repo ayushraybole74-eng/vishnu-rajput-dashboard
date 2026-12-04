@@ -314,6 +314,25 @@ function updateDynamicImagePreview(){
  const previewName=panel.querySelector(".dynamic-preview-name");if(previewName)previewName.textContent="New Member";
  const previewCount=panel.querySelector(".dynamic-preview-count");if(previewCount)previewCount.textContent="MEMBER #"+(selectedGuild?.memberCount||"1");
 }
+function fillWelcomeEmbedFields(config={}) {
+ const values={
+  "welcome-author":config.author||"",
+  "welcome-author-icon":config.authorIcon||"",
+  "welcome-title":config.title||"",
+  "welcome-color":/^#[0-9a-fA-F]{6}$/.test(config.color||"")?config.color:"#5865F2",
+  "welcome-thumbnail":config.thumbnail||"",
+  "welcome-image":config.image||"",
+  "welcome-footer":config.footer||"",
+  "welcome-footer-icon":config.footerIcon||""
+ };
+ for(const [id,value] of Object.entries(values)){const field=$(id);if(field)field.value=value;}
+ const timestamp=$("welcome-timestamp");if(timestamp)timestamp.checked=config.timestamp!==false;
+ const aliases={"welcome-image":"dynamic-gif-url","welcome-author":"dynamic-embed-author","welcome-author-icon":"dynamic-author-icon","welcome-title":"dynamic-embed-title","welcome-color":"dynamic-embed-color","welcome-thumbnail":"dynamic-thumbnail-url","welcome-footer":"dynamic-footer-text","welcome-footer-icon":"dynamic-footer-icon"};
+ for(const [source,target] of Object.entries(aliases)){const field=$(target);if(field&&values[source]!==undefined)field.value=values[source];}
+ const dynTimestamp=$("dynamic-show-timestamp");if(dynTimestamp)dynTimestamp.checked=timestamp?.checked!==false;
+ const dynEmbed=$("dynamic-send-embed");if(dynEmbed)dynEmbed.checked=$("welcome-embed")?.checked!==false;
+ updateWelcomePreview();
+}
 function updateWelcomePreview(){
  const raw=$("welcome-message").value||"Your welcome message will appear here.";
  const serverName=selectedGuild?.name||"Your Server";
