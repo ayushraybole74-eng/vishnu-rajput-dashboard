@@ -449,3 +449,20 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .kick-preview #kick-preview-url{display:block;color:var(--muted);font-size:12px;margin-top:6px}
 .dm-welcome-card .preview-embed img,.welcome-layout .preview-embed img{max-width:100%;object-fit:cover}
 @media(max-width:760px){.logs-event-grid{grid-template-columns:1fr}.dm-preview-wrap,.kick-preview{padding:10px}}
+
+/* Sapphire-style AutoMod condition editor */
+.automod-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(3,8,18,.76);backdrop-filter:blur(7px)}
+.automod-modal.hidden{display:none}
+.automod-modal-card{width:min(520px,100%);padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.automod-modal-card .module-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.automod-condition-preview{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.automod-condition-preview p{margin:8px 0 0;color:var(--text);line-height:1.55}
+.join-role-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.join-role-option{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer}
+.join-role-option input{accent-color:var(--accent)}
+.join-role-option span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.join-role-option small{margin-left:auto;color:var(--muted);font-size:10px}
+.join-role-preview{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.join-role-selected-preview{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;color:var(--muted)}
+.join-role-chip{padding:5px 9px;border-radius:999px;background:var(--surface-3);color:var(--text);font-size:12px}
+@media(max-width:700px){.join-role-options{grid-template-columns:1fr}.automod-modal-card{padding:15px}}
