@@ -444,3 +444,61 @@ $("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$(
 $("save-autoroles").addEventListener("click",async()=>{if(!selectedGuild)return;$("autoroles-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:$("autoroles-enabled").checked,autoroleIds:[...$("autoroles-roles").selectedOptions].map(o=>o.value)})});$("autoroles-status").textContent="Auto Roles settings saved.";}catch(e){$("autoroles-status").textContent=e.message;}});
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 init();
+
+// Direct editing on previews: tap text to edit it, and drag image layers to position them.
+(function enableVisualWelcomeEditing(){
+ const editableMap=[
+  ["welcome-preview-text","welcome-message","text"],
+  ["welcome-preview-plain","welcome-message","text"],
+  ["welcome-preview-title","welcome-title","text"],
+  ["welcome-preview-author","welcome-author","text"],
+  ["welcome-preview-footer","welcome-footer","text"],
+  ["dynamic-editor-main","dynamic-main-text","text"],
+  ["dynamic-editor-subtitle","dynamic-subtitle","text"],
+  ["dynamic-editor-count","dynamic-count-text","text"]
+ ];
+ editableMap.forEach(([previewId,inputId])=>{
+  const preview=document.getElementById(previewId),field=document.getElementById(inputId);
+  if(!preview||!field)return;
+  preview.setAttribute("contenteditable","true");
+  preview.setAttribute("role","textbox");
+  preview.setAttribute("aria-label","Tap to edit");
+  preview.setAttribute("title","Tap here to edit directly");
+  preview.addEventListener("input",()=>{
+   field.value=preview.innerText;
+   field.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  preview.addEventListener("blur",()=>{
+   if(inputId==="welcome-message")updateWelcomePreview();
+   else if(typeof updateDynamicEditorPreview==="function")updateDynamicEditorPreview();
+  });
+ });
+ const dragMap=[
+  ["dynamic-editor-avatar","dynamic-avatar-x","dynamic-avatar-y"],
+  ["dynamic-editor-text","dynamic-text-x","dynamic-text-y"],
+  ["dynamic-editor-shape","dynamic-shape-x","dynamic-shape-y"]
+ ];
+ dragMap.forEach(([nodeId,xId,yId])=>{
+  const node=document.getElementById(nodeId),stage=document.getElementById("dynamic-editor-preview");
+  if(!node||!stage)return;
+  node.style.touchAction="none";
+  node.style.cursor="grab";
+  let active=false;
+  node.addEventListener("pointerdown",event=>{
+   if(nodeId==="dynamic-editor-shape"&&getComputedStyle(node).display==="none")return;
+   active=true;node.setPointerCapture?.(event.pointerId);node.style.cursor="grabbing";event.preventDefault();
+  });
+  node.addEventListener("pointermove",event=>{
+   if(!active)return;
+   const rect=stage.getBoundingClientRect();
+   const x=Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100));
+   const y=Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100));
+   const xf=document.getElementById(xId),yf=document.getElementById(yId);
+   if(xf)xf.value=String(Math.round(x));if(yf)yf.value=String(Math.round(y));
+   node.style.left=x+"%";node.style.top=y+"%";
+   if(typeof updateDynamicEditorPreview==="function")updateDynamicEditorPreview();
+  });
+  const stop=()=>{if(!active)return;active=false;node.style.cursor="grab";saveWelcomeDraft?.();};
+  node.addEventListener("pointerup",stop);node.addEventListener("pointercancel",stop);
+ });
+})();
