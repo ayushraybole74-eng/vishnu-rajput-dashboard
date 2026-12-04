@@ -525,8 +525,14 @@ init();
   node.addEventListener("pointermove",event=>{
    if(!active)return;
    const rect=stage.getBoundingClientRect();
-   const x=Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100));
-   const y=Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100));
+   let x=Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100));
+   let y=Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100));
+   // Magnetic center snap: when a layer is close to the canvas midpoint, align it exactly.
+   const snapRange=4;
+   const snapX=Math.abs(x-50)<=snapRange,snapY=Math.abs(y-50)<=snapRange;
+   if(snapX)x=50;if(snapY)y=50;
+   stage.classList.toggle("snap-center-x",snapX);
+   stage.classList.toggle("snap-center-y",snapY);
    const xf=document.getElementById(xId),yf=document.getElementById(yId);
    if(xf)xf.value=String(Math.round(x));if(yf)yf.value=String(Math.round(y));
    node.style.left=x+"%";node.style.top=y+"%";
