@@ -234,7 +234,7 @@ async function openGuild(id){
   updateWelcomePreview();return;
  }
  try{
-  const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`),api(`/api/guilds/${id}/channels`),api(`/api/guilds/${id}/roles`)]);
+  const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`,{signal:AbortSignal.timeout(12000)}),api(`/api/guilds/${id}/channels`,{signal:AbortSignal.timeout(22000)}),api(`/api/guilds/${id}/roles`,{signal:AbortSignal.timeout(10000)})]);
   const settings=results[0].status==="fulfilled"?results[0].value:{};
   const channelResult=results[1];
   const channelPayload=channelResult.status==="fulfilled"?channelResult.value:null;
