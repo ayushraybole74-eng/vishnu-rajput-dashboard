@@ -87,15 +87,15 @@ async function api(url, options={}) {
 }
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
- $("welcome-page").classList.toggle("hidden",page!=="welcome");$("dynamicimages-page").classList.toggle("hidden",page!=="dynamicimages");
- $("coming-page").classList.toggle("hidden",["overview","welcome","dynamicimages","goodbye","autoroles","automod","joinroles","botprofile","social","logs"].includes(page));
+ $("welcome-page").classList.toggle("hidden",page!=="welcome");
+ $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social","logs"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
   $("botprofile-page").classList.toggle("hidden",page!=="botprofile");
   $("social-page").classList.toggle("hidden",page!=="social");$("logs-page")?.classList.toggle("hidden",page!=="logs");
- const title=page==="dynamicimages"?"Dynamic Images":page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":moduleInfo[page]?.[0]||"Overview";
+ const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
@@ -116,7 +116,7 @@ document.querySelectorAll(".nav[data-page]").forEach(button=>button.addEventList
  if(!selectedGuild){showServerSelection();return;}
  showPage(page);
 }));
-$("back").addEventListener("click",showServerSelection);$("dynamic-back").addEventListener("click",showServerSelection);
+$("back").addEventListener("click",showServerSelection);
 $("coming-back").addEventListener("click",showServerSelection);
 $("automod-back").addEventListener("click",showServerSelection);
 $("goodbye-back").addEventListener("click",showServerSelection);
@@ -475,7 +475,7 @@ $("save-youtube").addEventListener("click",async()=>{
 });
 
 $("test-youtube")?.addEventListener("click",async()=>{if(!selectedGuild)return;const status=$("youtube-status");status.textContent="Sending preview…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({youtubeEnabled:$("youtube-enabled").checked,youtubeChannelUrl:$("youtube-channel-url").value.trim(),youtubeDestinationId:$("youtube-destination").value,youtubeMessage:$("youtube-message").value})});await api(`/api/guilds/${selectedGuild.id}/test-youtube`,{method:"POST"});status.textContent="YouTube preview sent.";}catch(e){status.textContent=e.message;}});
-$("open-dynamic-editor").addEventListener("click",()=>showPage("dynamicimages"));
+
 $("reset-welcome").addEventListener("click",()=>{
  $("welcome-message").value="Welcome \${usermention} to **\${guildname}**! You are member #\${guildmembercount}.";
  $("welcome-embed").checked=true;
