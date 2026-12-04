@@ -301,7 +301,12 @@ async function openGuild(id){
   $("kick-enabled").checked=!!settings.kickEnabled;$("kick-channel-url").value=settings.kickChannelUrl||"";$("kick-message").value=settings.kickMessage||"🔴 **{channel}** is live on Kick!\\n**{title}**\\n{url}";updateKickPreview();
    joinRoleCatalog=roles;selectedJoinRoleIds=new Set((settings.joinRoleIds||[]).map(String));renderJoinRoleOptions();
   autoRoleCatalog=roles;selectedAutoRoleIds=new Set((settings.autoroleIds||[]).map(String));renderAutoRoleOptions();
-  $("autoroles-enabled").checked=!!settings.autorolesEnabled;
+  $("autoroles-enabled").checked=true;
+  if(!settings.autorolesEnabled){
+   api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:true,autoroleIds:[...selectedAutoRoleIds]})})
+    .then(()=>$("autoroles-status").textContent="Auto Roles is now ON. Choose the roles to assign to new members.")
+    .catch(error=>{$("autoroles-enabled").checked=false;$("autoroles-status").textContent="Could not enable Auto Roles: "+error.message;});
+  }
   $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channelOptions.length?"Loaded "+channelOptions.length+" text channels.":"No text channels were returned by the dashboard API.");updateWelcomePreview();showPage("welcome");
  }catch(error){
   $("save-status").textContent="Controls opened, but server data could not load: "+error.message;
