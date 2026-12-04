@@ -48,7 +48,10 @@ function getGuildSettings(guildId) {
     automodLinks: false,
     automodSpam: false,
     automodMentions: false, automodCaps: false, automodRepeat: false, automodWords: [], automodRules: {}, joinRoleIds: [], joinWaitScreening: true, joinDelayEnabled: false, joinDelaySeconds: 10,
-    goodbyeEnabled: false, goodbyeChannelId: "", goodbyeMessage: "Goodbye {user}. We hope to see you again!", goodbyeEmbed: true,
+    goodbyeEnabled: false, goodbyeChannelId: "", goodbyeMessage: "Goodbye {user}. We hope to see you again!", goodbyeEmbed: true, goodbyeImageConfig: {},
+    dmWelcomeEnabled: false, dmWelcomeMessage: "Welcome to {server}, {user}!", dmWelcomeEmbed: true, dmWelcomeEmbedConfig: {},
+    logsEnabled: false, logsChannelId: "", logsEvents: { roleCreate: true, roleDelete: true, roleUpdate: true, memberJoin: true, memberLeave: true, memberUpdate: true, channelCreate: true, channelDelete: true, messageDelete: true, messageUpdate: true },
+    kickEnabled: false, kickChannelUrl: "", kickDestinationId: "", kickMessage: "📢 {channel} is live on Kick! {url}",
     autorolesEnabled: false, autoroleIds: []
   };
 }
@@ -404,7 +407,36 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "goodbyeEnabled") ? {
       goodbyeEnabled: Boolean(body.goodbyeEnabled), goodbyeChannelId: String(body.goodbyeChannelId || ""),
-      goodbyeMessage: String(body.goodbyeMessage || "").slice(0, 1800), goodbyeEmbed: body.goodbyeEmbed !== false
+      goodbyeMessage: String(body.goodbyeMessage || "").slice(0, 1800), goodbyeEmbed: body.goodbyeEmbed !== false,
+      goodbyeImageConfig: body.goodbyeImageConfig && typeof body.goodbyeImageConfig === "object" ? {
+        image: String(body.goodbyeImageConfig.image || "").slice(0, 500),
+        thumbnail: String(body.goodbyeImageConfig.thumbnail || "").slice(0, 500),
+        color: /^#[0-9a-fA-F]{6}$/.test(body.goodbyeImageConfig.color || "") ? body.goodbyeImageConfig.color : "#5865F2",
+        footer: String(body.goodbyeImageConfig.footer || "").slice(0, 2048),
+        footerIcon: String(body.goodbyeImageConfig.footerIcon || "").slice(0, 500),
+        timestamp: body.goodbyeImageConfig.timestamp !== false
+      } : previous.goodbyeImageConfig || {}
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "dmWelcomeEnabled") ? {
+      dmWelcomeEnabled: Boolean(body.dmWelcomeEnabled),
+      dmWelcomeMessage: String(body.dmWelcomeMessage || "").slice(0, 1800),
+      dmWelcomeEmbed: body.dmWelcomeEmbed !== false,
+      dmWelcomeEmbedConfig: body.dmWelcomeEmbedConfig && typeof body.dmWelcomeEmbedConfig === "object" ? {
+        title: String(body.dmWelcomeEmbedConfig.title || "").slice(0, 256),
+        color: /^#[0-9a-fA-F]{6}$/.test(body.dmWelcomeEmbedConfig.color || "") ? body.dmWelcomeEmbedConfig.color : "#5865F2",
+        image: String(body.dmWelcomeEmbedConfig.image || "").slice(0, 500),
+        thumbnail: String(body.dmWelcomeEmbedConfig.thumbnail || "").slice(0, 500),
+        footer: String(body.dmWelcomeEmbedConfig.footer || "").slice(0, 2048),
+        timestamp: body.dmWelcomeEmbedConfig.timestamp !== false
+      } : previous.dmWelcomeEmbedConfig || {}
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "logsEnabled") ? {
+      logsEnabled: Boolean(body.logsEnabled), logsChannelId: String(body.logsChannelId || ""),
+      logsEvents: body.logsEvents && typeof body.logsEvents === "object" ? Object.fromEntries(["roleCreate","roleDelete","roleUpdate","memberJoin","memberLeave","memberUpdate","channelCreate","channelDelete","messageDelete","messageUpdate"].map(k=>[k,body.logsEvents[k]!==false])) : previous.logsEvents || {}
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body, "kickEnabled") ? {
+      kickEnabled: Boolean(body.kickEnabled), kickChannelUrl: String(body.kickChannelUrl || "").slice(0, 250),
+      kickDestinationId: String(body.kickDestinationId || ""), kickMessage: String(body.kickMessage || "").slice(0, 1500)
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "youtubeEnabled") ? {
       youtubeEnabled: Boolean(body.youtubeEnabled),
