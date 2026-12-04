@@ -52,7 +52,7 @@ function getGuildSettings(guildId) {
     dmWelcomeEnabled: false, dmWelcomeMessage: "Welcome to {server}, {user}!", dmWelcomeEmbed: true, dmWelcomeEmbedConfig: {},
     logsEnabled: false, logsChannelId: "", logsEvents: { roleCreate: true, roleDelete: true, roleUpdate: true, memberJoin: true, memberLeave: true, memberUpdate: true, channelCreate: true, channelDelete: true, messageDelete: true, messageUpdate: true },
     kickEnabled: false, kickChannelUrl: "", kickDestinationId: "", kickMessage: "📢 {channel} is live on Kick! {url}",
-    autorolesEnabled: false, autoroleIds: []
+    autorolesEnabled: true, autoroleIds: []
   };
 }
 function saveGuildSettings(guildId, settings) {
