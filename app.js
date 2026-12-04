@@ -248,8 +248,22 @@ async function openGuild(id){
   $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
   $("welcome-embed").checked=settings.welcomeEmbed!==false;fillWelcomeEmbedFields(settings.welcomeEmbedConfig||{});
    restoreWelcomeDraft(id);updateWelcomePreview();
-  $("automod-enabled").checked=!!settings.automodEnabled;
-  autoRuleState=settings.automodRules||{};renderAutoModRules(autoRuleState);
+  const hasAutoModRules=settings.automodRules&&Object.keys(settings.automodRules).length>0;
+  const recommendedAutoModRules={
+   spam:{enabled:true,conditions:[{label:"5 messages in 8 seconds",threshold:5,action:"delete"}],excludedRoleIds:[]},
+   repeated:{enabled:true,conditions:[{label:"3 repeated messages in 15 seconds",threshold:3,action:"delete"}],excludedRoleIds:[]},
+   mentions:{enabled:true,conditions:[{label:"More than 5 user or role mentions",threshold:5,action:"delete"}],excludedRoleIds:[]},
+   links:{enabled:true,conditions:[{label:"Block URLs and Discord invites",threshold:1,action:"delete"}],excludedRoleIds:[]},
+   caps:{enabled:true,conditions:[{label:"More than 75% capital letters",threshold:75,action:"delete"}],excludedRoleIds:[]}
+  };
+  autoRuleState=hasAutoModRules?settings.automodRules:recommendedAutoModRules;
+  $("automod-enabled").checked=hasAutoModRules?!!settings.automodEnabled:true;
+  renderAutoModRules(autoRuleState);
+  if(!hasAutoModRules){
+   api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({automodEnabled:true,automodRules:autoRuleState})})
+    .then(()=>$("save-status").textContent="Recommended Auto Moderation is enabled for this server.")
+    .catch(error=>console.warn("Could not enable recommended AutoMod defaults:",error.message));
+  }
   $("join-wait-screening").checked=settings.joinWaitScreening!==false;
   $("join-delay-enabled").checked=!!settings.joinDelayEnabled;
   $("join-delay-seconds").value=settings.joinDelaySeconds||10;
