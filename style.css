@@ -385,3 +385,10 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 @media(max-width:600px){.dynamic-editor-grid{grid-template-columns:1fr}.dynamic-editor-preview{min-height:145px}}
 
 .dynamic-gif-preview{display:block;width:100%;max-height:220px;object-fit:contain;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#0b1220}.dynamic-gif-preview.hidden{display:none!important}
+
+/* Direct-manipulation editor affordances */
+[contenteditable="true"]{outline:1px dashed transparent;border-radius:3px;cursor:text}
+[contenteditable="true"]:hover{outline-color:rgba(135,164,255,.75);background:rgba(135,164,255,.07)}
+[contenteditable="true"]:focus{outline:1px solid #829dff;background:rgba(135,164,255,.1)}
+#dynamic-editor-avatar,#dynamic-editor-text,#dynamic-editor-shape{touch-action:none;user-select:none}
+#dynamic-editor-preview{position:relative;cursor:crosshair}
