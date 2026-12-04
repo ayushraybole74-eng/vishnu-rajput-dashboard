@@ -483,17 +483,6 @@ $("reset-welcome").addEventListener("click",()=>{
  updateWelcomePreview();saveWelcomeDraft();
  $("save-status").textContent="Welcome editor reset. Save changes to apply it.";
 });
-$("reset-dynamic-image").addEventListener("click",()=>{
- const defaults={"welcome-dynamic-background":"","dynamic-main-text":"\${userdisplayname}","dynamic-subtitle":"Welcome to \${guildname}","dynamic-count-text":"MEMBER #\${guildmembercount}","dynamic-font-family":"sans-serif","dynamic-font-size":"48","dynamic-text-color":"#ffffff","dynamic-text-align":"center","dynamic-avatar-shape":"circle","dynamic-shape-type":"none","dynamic-shape-color":"#5865f2","dynamic-shape-size":"180","dynamic-shape-x":"15","dynamic-shape-y":"50","dynamic-avatar-size":"164","dynamic-avatar-x":"50","dynamic-avatar-y":"34","dynamic-display-name-size":"48","dynamic-display-name-x":"50","dynamic-display-name-y":"70","dynamic-username-size":"24","dynamic-username-x":"50","dynamic-username-y":"82","dynamic-server-name-size":"30","dynamic-server-name-x":"50","dynamic-server-name-y":"12","dynamic-server-icon-size":"72","dynamic-server-icon-x":"50","dynamic-server-icon-y":"12","dynamic-member-count-size":"22","dynamic-member-count-x":"50","dynamic-member-count-y":"92"};
- for(const [id,value] of Object.entries(defaults)){const el=$(id);if(el)el.value=value;}
- const checks={"dynamic-show-avatar":true,"dynamic-show-display-name":true,"dynamic-show-username":false,"dynamic-show-server-name":false,"dynamic-show-server-icon":false,"dynamic-show-member-count":true};
- for(const [id,value] of Object.entries(checks)){const el=$(id);if(el)el.checked=value;}
- fillWelcomeEmbedFields({author:"",authorIcon:"",title:"",color:"#5865F2",thumbnail:"",image:"",footer:"",footerIcon:"",timestamp:true});
- updateDynamicEditorPreview();updateWelcomePreview();
- $("dynamic-image-status").textContent="Dynamic image editor reset. Save image design to apply it.";
-});
-
-$("save-dynamic-image").addEventListener("click",async()=>{if(!selectedGuild)return;$("dynamic-image-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});$("dynamic-image-status").textContent="Dynamic image design saved.";}catch(e){$("dynamic-image-status").textContent=e.message;}});
 $("save-welcome").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("save-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(currentSettings())});try{localStorage.removeItem("vr-welcome-draft-"+selectedGuild.id);}catch{}$("save-status").textContent="Saved successfully.";}
