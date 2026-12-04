@@ -84,6 +84,21 @@
       <div class="field"><label for="welcome-image">MAIN IMAGE / GIF URL</label><input id="welcome-image" placeholder="https://example.com/welcome.gif"></div>
       <label class="check-row welcome-dynamic-toggle"><input type="checkbox" id="welcome-dynamic-enabled"><span>Generate dynamic welcome image (Sapphire-style)</span></label>
       <div class="field"><label for="welcome-dynamic-background">DYNAMIC IMAGE BACKGROUND URL</label><input id="welcome-dynamic-background" placeholder="https://example.com/background.jpg"><small>Optional custom background image. The bot overlays the joining member's avatar, name and member number.</small></div>
+      <div class="dynamic-simple-controls">
+       <div class="field"><label for="dynamic-font-family">FONT STYLE</label><select id="dynamic-font-family"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Courier New">Courier New</option><option value="Impact">Impact</option></select></div>
+       <div class="field"><label for="dynamic-avatar-size">AVATAR SIZE</label><input id="dynamic-avatar-size" type="range" min="60" max="220" value="132"></div>
+       <div class="field"><label for="dynamic-avatar-x">AVATAR POSITION X</label><input id="dynamic-avatar-x" type="range" min="0" max="100" value="50"></div>
+       <div class="field"><label for="dynamic-avatar-y">AVATAR POSITION Y</label><input id="dynamic-avatar-y" type="range" min="0" max="100" value="24"></div>
+       <div class="field"><label for="dynamic-username-size">USERNAME SIZE</label><input id="dynamic-username-size" type="range" min="12" max="72" value="40"></div>
+       <div class="field"><label for="dynamic-username-x">USERNAME POSITION X</label><input id="dynamic-username-x" type="range" min="0" max="100" value="50"></div>
+       <div class="field"><label for="dynamic-username-y">USERNAME POSITION Y</label><input id="dynamic-username-y" type="range" min="0" max="100" value="51"></div>
+       <div class="field"><label for="dynamic-welcome-size">WELCOME TEXT SIZE</label><input id="dynamic-welcome-size" type="range" min="12" max="64" value="32"></div>
+       <div class="field"><label for="dynamic-welcome-x">WELCOME POSITION X</label><input id="dynamic-welcome-x" type="range" min="0" max="100" value="50"></div>
+       <div class="field"><label for="dynamic-welcome-y">WELCOME POSITION Y</label><input id="dynamic-welcome-y" type="range" min="0" max="100" value="66"></div>
+       <div class="field"><label for="dynamic-member-count-size">MEMBER COUNT SIZE</label><input id="dynamic-member-count-size" type="range" min="10" max="48" value="26"></div>
+       <div class="field"><label for="dynamic-member-count-x">MEMBER COUNT POSITION X</label><input id="dynamic-member-count-x" type="range" min="0" max="100" value="50"></div>
+       <div class="field"><label for="dynamic-member-count-y">MEMBER COUNT POSITION Y</label><input id="dynamic-member-count-y" type="range" min="0" max="100" value="81"></div>
+      </div>
       <div class="field"><label for="welcome-footer">FOOTER TEXT</label><input id="welcome-footer" maxlength="2048" placeholder="${guildname} • Member #${guildmembercount}"></div>
       <div class="field"><label for="welcome-footer-icon">FOOTER ICON URL</label><input id="welcome-footer-icon" placeholder="${guildicon}"></div>
      </div><label class="check-row"><input type="checkbox" id="welcome-timestamp" checked><span>Show timestamp</span></label></section>
