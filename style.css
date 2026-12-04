@@ -394,3 +394,20 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 #dynamic-editor-preview{position:relative;cursor:crosshair}
 
 .dynamic-layer-card{padding:13px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#101a29}.dynamic-layer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.dynamic-layer-head>b{font-size:12px}.dynamic-layer-head .check-row{margin:0}.dynamic-canvas-layer{position:absolute;transform:translate(-50%,-50%);max-width:90%;z-index:2;object-fit:contain;text-shadow:0 2px 8px #000b;cursor:grab;touch-action:none}.dynamic-editor-preview{position:relative;overflow:hidden;isolation:isolate}.dynamic-editor-preview #dynamic-editor-avatar,.dynamic-editor-preview #dynamic-editor-server-icon{aspect-ratio:1;object-fit:cover}.dynamic-editor-preview #dynamic-editor-shape{position:absolute;transform:translate(-50%,-50%);z-index:1;pointer-events:auto;opacity:.65;cursor:grab}.dynamic-editor-preview #dynamic-editor-main,.dynamic-editor-preview #dynamic-editor-subtitle,.dynamic-editor-preview #dynamic-editor-count,.dynamic-editor-preview #dynamic-editor-username{white-space:nowrap}
+
+/* Larger dual live previews for Welcome and Dynamic Image editors */
+.welcome-layout{grid-template-columns:minmax(0,1fr) minmax(420px,.95fr);gap:22px}
+.welcome-layout>.preview-card{width:100%;min-width:0;padding:20px}
+.welcome-layout .discord-preview{gap:13px}
+.welcome-layout .preview-avatar{width:48px;height:48px;flex:0 0 48px}
+.welcome-layout .preview-embed{padding:17px 18px;min-height:155px}
+.welcome-layout .preview-embed-copy p,.welcome-layout .preview-plain{font-size:14px;line-height:1.7}
+.welcome-layout .preview-embed-copy strong{font-size:18px}
+.welcome-layout .preview-embed-thumbnail{width:112px;height:112px;flex-basis:112px}
+.welcome-layout .preview-embed-image{max-height:360px}
+.welcome-layout .dynamic-image-preview{aspect-ratio:1200/420;min-height:260px;margin-top:20px}
+.dynamic-editor-layout>.preview-card{width:100%;min-width:0;padding:20px;position:sticky;top:18px}
+.dynamic-editor-preview{width:100%;aspect-ratio:1200/420;min-height:280px;max-height:520px}
+.dynamic-gif-preview{max-height:320px}
+@media(max-width:1050px){.welcome-layout{grid-template-columns:1fr}.dynamic-editor-layout{grid-template-columns:1fr}.dynamic-editor-layout>.preview-card{position:static}}
+@media(max-width:600px){.welcome-layout .dynamic-image-preview{min-height:190px}.dynamic-editor-preview{min-height:190px}}
