@@ -368,6 +368,9 @@ function fillWelcomeEmbedFields(config={}) {
  };
  for(const [id,value] of Object.entries(values)){const field=$(id);if(field)field.value=value;}
  const timestamp=$("welcome-timestamp");if(timestamp)timestamp.checked=config.timestamp!==false;
+ const dynEnabled=$("welcome-dynamic-enabled");if(dynEnabled)dynEnabled.checked=!!config.dynamicImageEnabled;
+ const dynBg=$("welcome-dynamic-background");if(dynBg)dynBg.value=config.dynamicImageBackground||"";
+ fillDynamicDesign(config.dynamicImageDesign||{});updateDynamicImagePreview();
  updateWelcomePreview();
 }
 function updateWelcomePreview(){
