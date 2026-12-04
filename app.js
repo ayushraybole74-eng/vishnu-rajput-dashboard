@@ -36,21 +36,38 @@ function renderAutoModRules(saved){
  host.querySelectorAll(".manage-rule-roles").forEach(b=>b.addEventListener("click",()=>{const cfg=autoRuleState[b.dataset.rule]||{enabled:true,conditions:[]};const current=(cfg.excludedRoleIds||[]).join(",");const value=prompt("Enter role IDs to exclude, separated by commas:",current);if(value===null)return;cfg.excludedRoleIds=value.split(",").map(x=>x.trim()).filter(Boolean);autoRuleState[b.dataset.rule]=cfg;renderAutoModRules(autoRuleState);}));
 }
 let autoRuleState={};
+let activeAutoRuleKey=null;
 function addRuleCondition(key){
  const defaults={spam:["5 messages in 8 seconds",5],channelSpam:["3 different channels in 10 seconds",3],repeated:["3 repeated messages",3],characters:["Message longer than 1500 characters",1500],mentions:["More than 5 mentions",5],attachments:["More than 4 attachments",4],emojis:["More than 10 emojis",10],lines:["More than 8 lines",8],caps:["More than 75% capital letters",75],words:["blocked-word",1]};
- const [defaultLabel,defaultThreshold]=defaults[key]||["Condition",5];
- const label=prompt(key==="words"?"Enter a blocked word or phrase:":"Condition label:",defaultLabel);
- if(!label)return;
- const threshold=key==="words"?1:Number(prompt(key==="caps"?"Capital letter percentage (1-100):":"Threshold number:",String(defaultThreshold)));
- if(!Number.isFinite(threshold)||threshold<1||(key==="caps"&&threshold>100))return;
- const action=prompt("Action: delete, warn, or timeout","delete");
- if(!action)return;
- const cfg=autoRuleState[key]||{conditions:[],excludedRoleIds:[]};
+ const [label,threshold]=defaults[key]||["Condition",5];
+ activeAutoRuleKey=key;
+ $("automod-modal-title").textContent="Add "+(AUTO_RULES.find(x=>x[0]===key)?.[1]||"")+" condition";
+ $("automod-condition-label").value=label;
+ $("automod-condition-threshold").value=threshold;
+ $("automod-condition-threshold").disabled=key==="words";
+ $("automod-condition-preview-text").textContent=buildAutoConditionPreview();
+ $("automod-condition-modal").classList.remove("hidden");
+}
+function buildAutoConditionPreview(){
+ const key=activeAutoRuleKey,label=$("automod-condition-label")?.value||"this condition",threshold=Number($("automod-condition-threshold")?.value)||1,action=$("automod-condition-action")?.value||"delete";
+ const rule=AUTO_RULES.find(x=>x[0]===key)?.[1]||"Rule";
+ const actionText=action==="timeout"?"timeout the member":action==="warn"?"send the member a warning":"delete the message";
+ return rule+": when "+(key==="words"?"the message contains “"+label+"”":"the threshold reaches "+threshold+" ("+label+")")+", "+actionText+".";
+}
+function closeAutoConditionModal(){$("automod-condition-modal").classList.add("hidden");activeAutoRuleKey=null;}
+["automod-condition-label","automod-condition-threshold","automod-condition-action"].forEach(id=>$(id)?.addEventListener("input",()=>{$("automod-condition-preview-text").textContent=buildAutoConditionPreview();}));
+$("automod-modal-close")?.addEventListener("click",closeAutoConditionModal);
+$("automod-condition-cancel")?.addEventListener("click",closeAutoConditionModal);
+$("automod-condition-save")?.addEventListener("click",()=>{
+ const key=activeAutoRuleKey;if(!key)return;
+ const label=$("automod-condition-label").value.trim(),threshold=key==="words"?1:Number($("automod-condition-threshold").value);
+ if(!label||!Number.isFinite(threshold)||threshold<1||(key==="caps"&&threshold>100)){alert("Enter a valid condition and threshold.");return;}
+ const cfg=autoRuleState[key]||{enabled:true,conditions:[],excludedRoleIds:[]};
  cfg.enabled=true;cfg.conditions=Array.isArray(cfg.conditions)?cfg.conditions:[];
  if(cfg.conditions.length>=10){alert("Maximum 10 conditions per rule.");return;}
- cfg.conditions.push({label:label.slice(0,100),threshold:Math.min(10000,threshold),action:["delete","warn","timeout"].includes(action.toLowerCase())?action.toLowerCase():"delete"});
- autoRuleState[key]=cfg;renderAutoModRules(autoRuleState);
-}
+ cfg.conditions.push({label:label.slice(0,100),threshold:Math.min(10000,threshold),action:$("automod-condition-action").value});
+ autoRuleState[key]=cfg;renderAutoModRules(autoRuleState);closeAutoConditionModal();
+});
 document.querySelectorAll("[data-jtab]").forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll("[data-jtab]").forEach(x=>x.classList.toggle("active",x===b));
  document.querySelectorAll("[data-jpanel]").forEach(p=>p.classList.toggle("hidden",p.dataset.jpanel!==b.dataset.jtab));
