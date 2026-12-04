@@ -205,6 +205,7 @@ async function openGuild(id){
  $("welcome-channel").innerHTML='<option value="">Choose a text channel</option>';
  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
   $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
+  if($("kick-destination"))$("kick-destination").innerHTML=$("welcome-channel").innerHTML;
  $("join-role-select").innerHTML="";
  $("autoroles-roles").innerHTML="";
  if(!selectedGuild.botPresent){
@@ -560,6 +561,19 @@ $("save-dm-welcome")?.addEventListener("click",async()=>{
 $("save-logs")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;$("logs-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents()})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
+});
+
+function updateKickPreview(){
+ const raw=$("kick-message")?.value||"",url=$("kick-channel-url")?.value.trim()||"username",slug=url.replace(/\/$/,"").split("/").pop()||"username";
+ const title="Live stream title",link="https://kick.com/"+slug;
+ $("kick-preview-text").textContent=raw.replaceAll("{channel}",slug).replaceAll("{title}",title).replaceAll("{url}",link);
+ $("kick-preview-title").textContent=title;$("kick-preview-url").textContent="kick.com/"+slug;
+}
+$("kick-message")?.addEventListener("input",updateKickPreview);
+$("kick-channel-url")?.addEventListener("input",updateKickPreview);
+$("save-kick")?.addEventListener("click",async()=>{
+ if(!selectedGuild)return;$("kick-status").textContent="Saving…";
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({kickEnabled:$("kick-enabled").checked,kickChannelUrl:$("kick-channel-url").value.trim(),kickDestinationId:$("kick-destination").value,kickMessage:$("kick-message").value})});$("kick-status").textContent="Kick notifications saved.";}catch(e){$("kick-status").textContent=e.message;}
 });
 
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
