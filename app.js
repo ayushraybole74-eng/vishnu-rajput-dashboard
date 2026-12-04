@@ -14,7 +14,7 @@ const moduleInfo = {
  moderation:["Moderation","Configure moderation actions and staff permissions. The bot-side moderation tools are not active yet."],
  automod:["Auto Moderation","Configure advanced automatic message rules."],
  joinroles:["Join Roles","Configure roles automatically assigned to joining members."],
- logs:["Audit Logs","Choose where member, message, and moderation events should be recorded. Logging support is not active yet."],
+ logs:["Audit Logs","Choose a channel and record important server activity."],
  custom:["Custom Commands","Create custom replies and shortcuts for your server. Command execution support is not active yet."]
 };
 const AUTO_RULES=[["spam","Spam","Take actions when a user sends messages too fast."],["channelSpam","Channel spam","Take actions when a user sends messages across multiple channels too fast."],["repeated","Repeated messages","Take actions when a user sends the same message multiple times."],["characters","Characters","Take actions when a user sends messages with too many characters."],["mentions","Mentions","Take actions when a user mentions too many users in a short time."],["attachments","Attachments","Take actions when a user sends too many attachments in a short time."],["emojis","Emojis","Take actions when a user sends too many emojis in a short time."],["lines","Message lines","Take actions when a user sends too many message lines (large messages) in a short time."],["caps","Capitalization","Take actions when a user's message has too many capitalized letters."],["words","Words","Take actions when a user's message includes certain words."]];
@@ -69,14 +69,14 @@ async function api(url, options={}) {
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");$("dynamicimages-page").classList.toggle("hidden",page!=="dynamicimages");
- $("coming-page").classList.toggle("hidden",["overview","welcome","dynamicimages","goodbye","autoroles","automod","joinroles","botprofile","social"].includes(page));
+ $("coming-page").classList.toggle("hidden",["overview","welcome","dynamicimages","goodbye","autoroles","automod","joinroles","botprofile","social","logs"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
   $("botprofile-page").classList.toggle("hidden",page!=="botprofile");
-  $("social-page").classList.toggle("hidden",page!=="social");
- const title=page==="dynamicimages"?"Dynamic Images":page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"YouTube Notifications":moduleInfo[page]?.[0]||"Overview";
+  $("social-page").classList.toggle("hidden",page!=="social");$("logs-page")?.classList.toggle("hidden",page!=="logs");
+ const title=page==="dynamicimages"?"Dynamic Images":page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
@@ -103,7 +103,7 @@ $("automod-back").addEventListener("click",showServerSelection);
 $("goodbye-back").addEventListener("click",showServerSelection);
 $("autoroles-back").addEventListener("click",showServerSelection);
 $("profile-back").addEventListener("click",showServerSelection);
-$("social-back").addEventListener("click",showServerSelection);
+$("social-back").addEventListener("click",showServerSelection);$("logs-back")?.addEventListener("click",showServerSelection);
 $("refresh").addEventListener("click",loadGuilds);
 $("refresh-servers-select").addEventListener("click",loadGuilds);
 function renderTopGuildMenu(){
@@ -504,8 +504,64 @@ $("save-automod").addEventListener("click",async()=>{
  const settings={automodEnabled:$("automod-enabled").checked,automodRules:autoRuleState};
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(settings)});$("automod-status").textContent="Auto Moderation settings saved.";}catch(e){$("automod-status").textContent=e.message;}
 });
-$("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$("goodbye-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({goodbyeEnabled:$("goodbye-enabled").checked,goodbyeChannelId:$("goodbye-channel").value,goodbyeMessage:$("goodbye-message").value,goodbyeEmbed:$("goodbye-embed").checked})});$("goodbye-status").textContent="Goodbye settings saved.";}catch(e){$("goodbye-status").textContent=e.message;}});
+$("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$("goodbye-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({goodbyeEnabled:$("goodbye-enabled").checked,goodbyeChannelId:$("goodbye-channel").value,goodbyeMessage:$("goodbye-message").value,goodbyeEmbed:$("goodbye-embed").checked,goodbyeImageConfig:{image:$("goodbye-image").value,thumbnail:$("goodbye-thumbnail").value,color:$("goodbye-color").value,footer:$("goodbye-footer").value,footerIcon:$("goodbye-footer-icon").value,timestamp:true}})});$("goodbye-status").textContent="Goodbye settings saved.";}catch(e){$("goodbye-status").textContent=e.message;}});
 $("save-autoroles").addEventListener("click",async()=>{if(!selectedGuild)return;$("autoroles-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:$("autoroles-enabled").checked,autoroleIds:[...$("autoroles-roles").selectedOptions].map(o=>o.value)})});$("autoroles-status").textContent="Auto Roles settings saved.";}catch(e){$("autoroles-status").textContent=e.message;}});
+
+function fillGoodbyeFields(config={}) {
+ const map={"goodbye-image":config.image||"","goodbye-thumbnail":config.thumbnail||"","goodbye-color":config.color||"#5865F2","goodbye-footer":config.footer||"","goodbye-footer-icon":config.footerIcon||""};
+ for(const [id,value] of Object.entries(map)){if($(id))$(id).value=value;}
+ updateGoodbyePreview();
+}
+function updateGoodbyePreview(){
+ const render=s=>String(s||"").replace(/\$\{username\}/g,"NewMember").replace(/\$\{userdisplayname\}/g,"New Member").replace(/\$\{usermention\}/g,"@NewMember").replace(/\$\{guildname\}/g,selectedGuild?.name||"Your Server").replace(/\$\{guildmembercount\}/g,String(selectedGuild?.memberCount||1)).replace(/\{user\}/g,"@NewMember").replace(/\{server\}/g,selectedGuild?.name||"Your Server").replace(/\{count\}/g,String(selectedGuild?.memberCount||1));
+ if($("goodbye-preview-text"))$("goodbye-preview-text").textContent=render($("goodbye-message")?.value);
+ for(const [id,source] of [["goodbye-preview-image","goodbye-image"],["goodbye-preview-thumb","goodbye-thumbnail"]]){const el=$(id);if(!el)continue;const url=render($(source)?.value||""),ok=/^https?:\/\//i.test(url);el.classList.toggle("hidden",!ok);if(ok&&el.src!==url)el.src=url;}
+ if($("goodbye-preview-footer"))$("goodbye-preview-footer").textContent=render($("goodbye-footer")?.value||selectedGuild?.name||"Your Server");
+}
+function fillDMWelcome(settings={}){
+ $("dm-welcome-enabled").checked=!!settings.dmWelcomeEnabled;
+ $("dm-welcome-message").value=settings.dmWelcomeMessage||"Welcome to ${guildname}, ${username}!";
+ const cfg=settings.dmWelcomeEmbedConfig||{};
+ $("dm-welcome-embed").checked=settings.dmWelcomeEmbed!==false;
+ $("dm-welcome-title").value=cfg.title||"";$("dm-welcome-color").value=cfg.color||"#5865F2";
+ $("dm-welcome-image").value=cfg.image||"";$("dm-welcome-thumbnail").value=cfg.thumbnail||"";$("dm-welcome-footer").value=cfg.footer||"";
+ updateDMPreview();
+}
+function updateDMPreview(){
+ const render=s=>String(s||"").replace(/\$\{username\}/g,"NewMember").replace(/\$\{userdisplayname\}/g,"New Member").replace(/\$\{usermention\}/g,"@NewMember").replace(/\$\{guildname\}/g,selectedGuild?.name||"Your Server").replace(/\$\{guildmembercount\}/g,String(selectedGuild?.memberCount||1)).replace(/\{user\}/g,"@NewMember").replace(/\{server\}/g,selectedGuild?.name||"Your Server");
+ $("dm-preview-text").textContent=render($("dm-welcome-message").value);
+ $("dm-preview-title").textContent=render($("dm-welcome-title").value||"Welcome");
+ $("dm-preview-footer").textContent=render($("dm-welcome-footer").value||selectedGuild?.name||"Your Server");
+ for(const [id,source] of [["dm-preview-image","dm-welcome-image"],["dm-preview-thumb","dm-welcome-thumbnail"]]){const el=$(id),url=render($(source).value||""),ok=/^https?:\/\//i.test(url);el.classList.toggle("hidden",!ok);if(ok&&el.src!==url)el.src=url;}
+}
+function fillLogs(settings={}){
+ $("logs-enabled").checked=!!settings.logsEnabled;
+ const events=settings.logsEvents||{};
+ document.querySelectorAll("[data-log-event]").forEach(el=>el.checked=events[el.dataset.logEvent]!==false);
+}
+function readLogEvents(){const out={};document.querySelectorAll("[data-log-event]").forEach(el=>out[el.dataset.logEvent]=el.checked);return out;}
+function renderScopedVariables(hostId,searchId,fieldId,onUpdate){
+ const host=$(hostId);if(!host)return;const q=($(searchId)?.value||"").toLowerCase();
+ host.innerHTML=WELCOME_VARIABLES.filter(([v,d])=>(v+" "+d).toLowerCase().includes(q)).map(([v,d])=>'<button type="button" class="welcome-variable" data-var="'+v.replace(/"/g,"&quot;")+'"><code>'+v+'</code><small>'+d+'</small></button>').join("");
+ host.querySelectorAll("[data-var]").forEach(btn=>btn.addEventListener("click",()=>{const field=$(fieldId),value=btn.dataset.var,start=field.selectionStart??field.value.length,end=field.selectionEnd??field.value.length;field.value=field.value.slice(0,start)+value+field.value.slice(end);field.focus();field.setSelectionRange(start+value.length,start+value.length);onUpdate();}));
+}
+function readLogEvents(){const out={};document.querySelectorAll("[data-log-event]").forEach(el=>out[el.dataset.logEvent]=el.checked);return out;}
+for(const id of ["goodbye-message","goodbye-image","goodbye-thumbnail","goodbye-footer"])$(id)?.addEventListener("input",updateGoodbyePreview);
+for(const id of ["dm-welcome-message","dm-welcome-title","dm-welcome-image","dm-welcome-thumbnail","dm-welcome-footer"])$(id)?.addEventListener("input",updateDMPreview);
+$("dm-welcome-embed")?.addEventListener("change",updateDMPreview);
+$("dm-welcome-variable-search")?.addEventListener("input",()=>renderScopedVariables("dm-welcome-variable-list","dm-welcome-variable-search","dm-welcome-message",updateDMPreview));
+$("goodbye-variable-search")?.addEventListener("input",()=>renderScopedVariables("goodbye-variable-list","goodbye-variable-search","goodbye-message",updateGoodbyePreview));
+renderScopedVariables("dm-welcome-variable-list","dm-welcome-variable-search","dm-welcome-message",updateDMPreview);
+renderScopedVariables("goodbye-variable-list","goodbye-variable-search","goodbye-message",updateGoodbyePreview);
+$("save-dm-welcome")?.addEventListener("click",async()=>{
+ if(!selectedGuild)return;$("dm-welcome-status").textContent="Saving…";
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true}})});$("dm-welcome-status").textContent="DM Welcome settings saved.";}catch(e){$("dm-welcome-status").textContent=e.message;}
+});
+$("save-logs")?.addEventListener("click",async()=>{
+ if(!selectedGuild)return;$("logs-status").textContent="Saving…";
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents()})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
+});
+
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 init();
 
