@@ -197,7 +197,7 @@ async function openGuild(id){
  autoRuleState=base.automodRules||{};renderAutoModRules(autoRuleState);
  $("goodbye-enabled").checked=!!base.goodbyeEnabled;
  $("goodbye-message").value=base.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
- $("goodbye-embed").checked=base.goodbyeEmbed!==false;
+ $("goodbye-embed").checked=base.goodbyeEmbed!==false;fillGoodbyeFields(base.goodbyeImageConfig||{});fillDMWelcome(base);fillLogs(base);
  $("autoroles-enabled").checked=!!base.autorolesEnabled;
  $("join-wait-screening").checked=base.joinWaitScreening!==false;
  $("join-delay-enabled").checked=!!base.joinDelayEnabled;
@@ -256,13 +256,14 @@ async function openGuild(id){
    fillChannelSelect("youtube-destination",settings.youtubeDestinationId);
    $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
    $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
-   $("goodbye-embed").checked=settings.goodbyeEmbed!==false;
-   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);
+   $("goodbye-embed").checked=settings.goodbyeEmbed!==false;fillGoodbyeFields(settings.goodbyeImageConfig||{});fillDMWelcome(settings);fillLogs(settings);
+   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);fillChannelSelect("logs-channel",settings.logsChannelId);fillChannelSelect("kick-destination",settings.kickDestinationId);
    $("youtube-enabled").checked=!!settings.youtubeEnabled;
    $("youtube-channel-url").value=settings.youtubeChannelUrl||"";
    $("youtube-destination").value=settings.youtubeDestinationId||"";
    $("youtube-message").value=settings.youtubeMessage||"📢 **{channel}** uploaded a new video!\n**{video.title}**\n{video.url}";
    updateYouTubePreview();
+  $("kick-enabled").checked=!!settings.kickEnabled;$("kick-channel-url").value=settings.kickChannelUrl||"";$("kick-message").value=settings.kickMessage||"🔴 **{channel}** is live on Kick!\\n**{title}**\\n{url}";updateKickPreview();
   $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
@@ -546,7 +547,7 @@ function renderScopedVariables(hostId,searchId,fieldId,onUpdate){
  host.innerHTML=WELCOME_VARIABLES.filter(([v,d])=>(v+" "+d).toLowerCase().includes(q)).map(([v,d])=>'<button type="button" class="welcome-variable" data-var="'+v.replace(/"/g,"&quot;")+'"><code>'+v+'</code><small>'+d+'</small></button>').join("");
  host.querySelectorAll("[data-var]").forEach(btn=>btn.addEventListener("click",()=>{const field=$(fieldId),value=btn.dataset.var,start=field.selectionStart??field.value.length,end=field.selectionEnd??field.value.length;field.value=field.value.slice(0,start)+value+field.value.slice(end);field.focus();field.setSelectionRange(start+value.length,start+value.length);onUpdate();}));
 }
-function readLogEvents(){const out={};document.querySelectorAll("[data-log-event]").forEach(el=>out[el.dataset.logEvent]=el.checked);return out;}
+
 for(const id of ["goodbye-message","goodbye-image","goodbye-thumbnail","goodbye-footer"])$(id)?.addEventListener("input",updateGoodbyePreview);
 for(const id of ["dm-welcome-message","dm-welcome-title","dm-welcome-image","dm-welcome-thumbnail","dm-welcome-footer"])$(id)?.addEventListener("input",updateDMPreview);
 $("dm-welcome-embed")?.addEventListener("change",updateDMPreview);
