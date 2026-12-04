@@ -485,6 +485,7 @@ init();
   node.style.cursor="grab";
   let active=false;
   node.addEventListener("pointerdown",event=>{
+   if(event.target.closest?.("[contenteditable=true]"))return;
    if(nodeId==="dynamic-editor-shape"&&getComputedStyle(node).display==="none")return;
    active=true;node.setPointerCapture?.(event.pointerId);node.style.cursor="grabbing";event.preventDefault();
   });
