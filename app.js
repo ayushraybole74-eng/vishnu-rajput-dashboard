@@ -315,8 +315,8 @@ function renderCustomLayerEditor(){
  list.innerHTML=customDynamicLayers.length?customDynamicLayers.map(x=>'<button type="button" class="custom-layer-item '+(x.id===selectedCustomLayerId?'active':'')+'" data-layer-id="'+escapeHtml(x.id)+'"><span><b>'+escapeHtml(x.type.toUpperCase())+'</b> · '+escapeHtml((x.content||x.shape||"Shape").slice(0,34))+'</span><small>'+(x.visible?'Visible':'Hidden')+'</small></button>').join(''):'<p class="preview-note">No custom elements yet. Add your first element above.</p>';
  const layer=selectedCustomLayer();editor.classList.toggle("hidden",!layer);if(!layer)return;
  $("custom-layer-content").value=layer.content;$("custom-layer-color").value=layer.color;$("custom-layer-size").value=layer.size;$("custom-layer-x").value=layer.x;$("custom-layer-y").value=layer.y;$("custom-layer-shape").value=layer.shape;
- $("custom-layer-content").placeholder=layer.type==="image"?"Paste a direct image/GIF URL":layer.type==="shape"?"Optional label":"Enter your text";
- $("custom-layer-content").parentElement.querySelector("label").textContent=layer.type==="image"?"IMAGE / GIF URL":layer.type==="shape"?"OPTIONAL LABEL":"TEXT";
+ $("custom-layer-content").placeholder=layer.type==="image"?"Paste a static PNG, JPG or WEBP image URL":layer.type==="shape"?"Optional label":"Enter your text";
+ $("custom-layer-content").parentElement.querySelector("label").textContent=layer.type==="image"?"STATIC IMAGE URL":layer.type==="shape"?"OPTIONAL LABEL":"TEXT";
  $("custom-layer-shape").closest(".field").style.display=layer.type==="shape"?"block":"none";
  $("custom-layer-color").closest(".field").style.display=layer.type==="image"?"none":"block";
  $("custom-layer-toggle").textContent=layer.visible?"Hide layer":"Show layer";
