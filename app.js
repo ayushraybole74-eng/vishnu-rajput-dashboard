@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
 let selectedGuild = null;
 let guilds = [];
+let joinRoleCatalog=[];
+let selectedJoinRoleIds=new Set();
 const moduleInfo = {
  general:["General Settings","Configure dashboard-wide server settings."],
  commands:["Commands","Configure bot commands and their permissions."],
@@ -74,7 +76,7 @@ document.querySelectorAll("[data-jtab]").forEach(b=>b.addEventListener("click",(
 }));
 $("save-joinroles").addEventListener("click",async()=>{
  if(!selectedGuild)return;$("joinroles-status").textContent="Saving…";
- try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({joinRoleIds:[...$("join-role-select").selectedOptions].map(o=>o.value),joinWaitScreening:$("join-wait-screening").checked,joinDelayEnabled:$("join-delay-enabled").checked,joinDelaySeconds:Number($("join-delay-seconds").value)||10})});$("joinroles-status").textContent="Join Roles settings saved.";}catch(e){$("joinroles-status").textContent=e.message;}
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({joinRoleIds:[...selectedJoinRoleIds],joinWaitScreening:$("join-wait-screening").checked,joinDelayEnabled:$("join-delay-enabled").checked,joinDelaySeconds:Number($("join-delay-seconds").value)||10})});$("joinroles-status").textContent="Join Roles settings saved.";}catch(e){$("joinroles-status").textContent=e.message;}
 });
 
 async function api(url, options={}) {
@@ -223,7 +225,7 @@ async function openGuild(id){
  $("goodbye-channel").innerHTML=$("welcome-channel").innerHTML;
   $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
   if($("kick-destination"))$("kick-destination").innerHTML=$("welcome-channel").innerHTML;
- $("join-role-select").innerHTML="";
+ $("join-role-options").innerHTML="<p class=\"preview-note\">Loading server roles…</p>";
  $("autoroles-roles").innerHTML="";
  if(!selectedGuild.botPresent){
   $("save-status").textContent="Bot is not in this server yet. Add Vishnu Rajbot to load channels and roles; the control panel is still visible.";
@@ -281,8 +283,7 @@ async function openGuild(id){
    $("youtube-message").value=settings.youtubeMessage||"📢 **{channel}** uploaded a new video!\n**{video.title}**\n{video.url}";
    updateYouTubePreview();
   $("kick-enabled").checked=!!settings.kickEnabled;$("kick-channel-url").value=settings.kickChannelUrl||"";$("kick-message").value=settings.kickMessage||"🔴 **{channel}** is live on Kick!\\n**{title}**\\n{url}";updateKickPreview();
-  $("join-role-select").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
-  [...$("join-role-select").options].forEach(o=>o.selected=(settings.joinRoleIds||[]).includes(o.value));
+   joinRoleCatalog=roles;selectedJoinRoleIds=new Set((settings.joinRoleIds||[]).map(String));renderJoinRoleOptions();
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
   $("autoroles-roles").innerHTML=roles.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
   [...$("autoroles-roles").options].forEach(o=>o.selected=(settings.autoroleIds||[]).includes(o.value));
@@ -594,6 +595,20 @@ $("save-kick")?.addEventListener("click",async()=>{
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({kickEnabled:$("kick-enabled").checked,kickChannelUrl:$("kick-channel-url").value.trim(),kickDestinationId:$("kick-destination").value,kickMessage:$("kick-message").value})});$("kick-status").textContent="Kick notifications saved.";}catch(e){$("kick-status").textContent=e.message;}
 });
 
+function renderJoinRoleOptions(){
+ const host=$("join-role-options");if(!host)return;
+ const query=($("join-role-search")?.value||"").toLowerCase();
+ const list=joinRoleCatalog.filter(role=>String(role.name||"").toLowerCase().includes(query));
+ host.innerHTML=list.length?list.map(role=>'<label class="join-role-option"><input type="checkbox" data-join-role="'+escapeHtml(role.id)+'" '+(selectedJoinRoleIds.has(String(role.id))?'checked':'')+'><span>'+escapeHtml(role.name)+'</span><small>#'+escapeHtml(role.id)+'</small></label>').join(""):'<p class="preview-note">No matching roles found.</p>';
+ host.querySelectorAll("[data-join-role]").forEach(input=>input.addEventListener("change",()=>{const id=input.dataset.joinRole;if(input.checked)selectedJoinRoleIds.add(id);else selectedJoinRoleIds.delete(id);updateJoinRolePreview();}));
+ updateJoinRolePreview();
+}
+function updateJoinRolePreview(){
+ const host=$("join-role-selected-preview");if(!host)return;
+ const selected=joinRoleCatalog.filter(role=>selectedJoinRoleIds.has(String(role.id)));
+ host.innerHTML=selected.length?selected.map(role=>'<span class="join-role-chip">'+escapeHtml(role.name)+'</span>').join(""):"No roles selected.";
+}
+$("join-role-search")?.addEventListener("input",renderJoinRoleOptions);
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 init();
 
