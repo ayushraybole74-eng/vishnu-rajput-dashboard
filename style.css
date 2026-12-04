@@ -466,3 +466,7 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .join-role-selected-preview{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;color:var(--muted)}
 .join-role-chip{padding:5px 9px;border-radius:999px;background:var(--surface-3);color:var(--text);font-size:12px}
 @media(max-width:700px){.join-role-options{grid-template-columns:1fr}.automod-modal-card{padding:15px}}
+
+/* GIF remains animated behind editable member/server layers in the canvas */
+.dynamic-editor-preview>.dynamic-gif-preview{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;margin:0;object-fit:cover;border:0;border-radius:0;z-index:0;pointer-events:none}
+.dynamic-editor-preview>.dynamic-gif-preview.hidden{display:none!important}
