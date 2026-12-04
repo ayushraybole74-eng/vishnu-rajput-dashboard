@@ -465,3 +465,5 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .join-role-chip{padding:5px 9px;border-radius:999px;background:var(--surface-3);color:var(--text);font-size:12px}
 @media(max-width:700px){.join-role-options{grid-template-columns:1fr}.automod-modal-card{padding:15px}}
 
+
+.kick-thumb-preview{min-height:150px!important;background:linear-gradient(135deg,#173b24,#101a14)!important;color:#53fc18!important;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;letter-spacing:1px}.kick-preview #kick-preview-meta{display:block;color:var(--muted);font-size:12px;margin-top:5px}.kick-watch-preview{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:9px 14px;border-radius:7px;background:#53fc18;color:#102013!important;font-size:12px;font-weight:800;text-decoration:none;width:max-content}
