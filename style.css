@@ -477,3 +477,13 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .dynamic-preview-content{position:relative;width:100%;height:220px;min-height:220px;display:block}
 .dynamic-preview-avatar,.dynamic-preview-name,.dynamic-preview-welcome,.dynamic-preview-count{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;max-width:95%;overflow:hidden;text-overflow:ellipsis}
 .dynamic-preview-avatar{object-fit:cover}
+
+/* Auto Roles: compact, mobile-friendly role picker */
+#autorole-role-options{max-height:320px;overflow:auto;margin-top:10px}
+.auto-role-option{min-height:46px;cursor:pointer}
+.auto-role-option span{font-weight:650}
+.auto-role-option small{font-size:10px;color:var(--muted)}
+#autorole-selected-preview{display:flex;flex-wrap:wrap;gap:7px}
+#autorole-selected-preview .join-role-chip{display:inline-flex;align-items:center;gap:8px}
+#autorole-selected-preview .join-role-chip button{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#344967;color:#fff;line-height:1;cursor:pointer}
+@media(max-width:650px){#autorole-role-options{max-height:260px}.auto-role-option{padding:11px 10px}}
