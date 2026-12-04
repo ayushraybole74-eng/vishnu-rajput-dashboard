@@ -449,6 +449,12 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
       autorolesEnabled: Boolean(body.autorolesEnabled), autoroleIds: Array.isArray(body.autoroleIds) ? body.autoroleIds.map(String).slice(0, 20) : []
     } : {})
   };
+  if (settings.logsEnabled && !settings.logsChannelId) {
+    return res.status(400).json({ error: "Choose a logging channel first." });
+  }
+  if (settings.kickEnabled && (!settings.kickChannelUrl || !settings.kickDestinationId)) {
+    return res.status(400).json({ error: "Enter a Kick channel URL or username and choose a Discord destination channel." });
+  }
   if (settings.youtubeEnabled && (!settings.youtubeChannelId || !settings.youtubeDestinationId)) {
     return res.status(400).json({ error: "Enter a YouTube channel URL with its UC channel ID and choose a Discord destination channel." });
   }
