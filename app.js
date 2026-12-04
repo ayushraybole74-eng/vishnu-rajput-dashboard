@@ -354,7 +354,6 @@ function updateDynamicImagePreview(){
  panel.style.backgroundImage=safeBg
   ? "linear-gradient(90deg,rgba(5,10,25,.58),rgba(5,10,25,.08)),url("+JSON.stringify(safeBg)+")"
   : "linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
- $("dynamic-preview-server-name").textContent=selectedGuild?.name||"Your Server";
  const previewAvatar=panel.querySelector(".dynamic-preview-avatar");if(previewAvatar)previewAvatar.src="https://cdn.discordapp.com/embed/avatars/0.png";
  const previewName=panel.querySelector(".dynamic-preview-name");if(previewName)previewName.textContent="New Member";
  const previewCount=panel.querySelector(".dynamic-preview-count");if(previewCount)previewCount.textContent="MEMBER #"+(selectedGuild?.memberCount||"1");
