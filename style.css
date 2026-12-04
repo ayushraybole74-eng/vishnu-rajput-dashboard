@@ -468,3 +468,12 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 
 
 .kick-thumb-preview{min-height:150px!important;background:linear-gradient(135deg,#173b24,#101a14)!important;color:#53fc18!important;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;letter-spacing:1px}.kick-preview #kick-preview-meta{display:block;color:var(--muted);font-size:12px;margin-top:5px}.kick-watch-preview{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:9px 14px;border-radius:7px;background:#53fc18;color:#102013!important;font-size:12px;font-weight:800;text-decoration:none;width:max-content}
+
+/* Simple dynamic welcome image controls */
+.dynamic-simple-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.025)}
+.dynamic-simple-controls .field{min-width:0;margin:0}
+.dynamic-simple-controls input[type=range]{width:100%;accent-color:#647cff}
+.dynamic-simple-controls select{width:100%;min-height:40px}
+.dynamic-preview-content{position:relative;width:100%;height:100%;min-height:220px;display:block}
+.dynamic-preview-avatar,.dynamic-preview-name,.dynamic-preview-welcome,.dynamic-preview-count{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;max-width:95%;overflow:hidden;text-overflow:ellipsis}
+.dynamic-preview-avatar{object-fit:cover}
