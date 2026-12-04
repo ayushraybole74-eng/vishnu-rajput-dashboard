@@ -347,7 +347,7 @@ function updateDynamicImagePreview(){
  const panel=$("welcome-dynamic-preview");if(!panel)return;
  const enabled=!!$("welcome-dynamic-enabled")?.checked;panel.classList.toggle("hidden",!enabled);if(!enabled)return;
  const val=id=>$(id)?.value, num=(id,def)=>Number(val(id)??def);
- const bg=(val("welcome-dynamic-background")||"").trim(),safeBg=/^https?:\\/\\//i.test(bg)?bg:"";
+ const bg=(val("welcome-dynamic-background")||"").trim(),safeBg=/^https?:\/\//i.test(bg)?bg:"";
  panel.style.backgroundImage=safeBg?"linear-gradient(90deg,rgba(5,10,25,.58),rgba(5,10,25,.08)),url("+JSON.stringify(safeBg)+")":"linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
  const place=(el,x,y)=>{if(!el)return;el.style.position="absolute";el.style.left=num(x,50)+"%";el.style.top=num(y,50)+"%";el.style.transform="translate(-50%,-50%)";};
  const avatar=panel.querySelector(".dynamic-preview-avatar");if(avatar){avatar.src="https://cdn.discordapp.com/embed/avatars/0.png";const z=num("dynamic-avatar-size",132)/1200*100;avatar.style.width=z+"%";avatar.style.height="auto";avatar.style.aspectRatio="1";place(avatar,"dynamic-avatar-x","dynamic-avatar-y");}
