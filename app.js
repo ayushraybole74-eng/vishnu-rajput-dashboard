@@ -398,7 +398,7 @@ function updateDynamicImagePreview(){
 }
 function renderSharedImagePicker(hostId,inputId,previewFn){
  const host=$(hostId);if(!host)return;const cat=host.querySelector("[data-shared-cat].selected")?.dataset.sharedCat||"anime",grid=host.querySelector(".shared-gallery-grid");if(!grid)return;
- const used=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url&&!used.has(x.url)&&used.add(x.url)).slice(0,12);
+ const used=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url&&!used.has(x.url)&&used.add(x.url)).slice(0,24);
  grid.innerHTML=items.map(x=>'<button type="button" class="shared-gallery-image" data-shared-image="'+x.id+'" title="'+escapeHtml(x.name)+'"><img src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy" referrerpolicy="no-referrer"><span>'+escapeHtml(x.name)+'</span></button>').join("");
  grid.querySelectorAll("[data-shared-image]").forEach(btn=>btn.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.sharedImage);$(inputId).value=item?.url||"";previewFn();grid.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===btn));}));
  host.querySelectorAll("[data-shared-cat]").forEach(btn=>btn.onclick=()=>{host.querySelectorAll("[data-shared-cat]").forEach(x=>x.classList.toggle("selected",x===btn));renderSharedImagePicker(hostId,inputId,previewFn);});
@@ -583,10 +583,881 @@ function updateDMPreview(){
 }
 
 let levelRewardRows=[],levelRoleCatalog=[],selectedLevelTemplate="aurora";
-const LEVEL_GALLERY=[{"id":"aurora","name":"Aurora Glow","cat":"gradients","url":"","colors":["#182d5c","#7353bd"]},{"id":"sunset","name":"Sunset","cat":"gradients","url":"","colors":["#8e3e61","#ed9a4d"]},{"id":"midnight","name":"Midnight","cat":"gradients","url":"","colors":["#101827","#34445d"]},{"id":"emerald","name":"Emerald","cat":"gradients","url":"","colors":["#07534e","#30a878"]},{"id":"gradient-5","name":"Ice Blue","cat":"gradients","url":"","colors":["#1c3d5a","#3d83a8"]},{"id":"gradient-6","name":"Rose Gold","cat":"gradients","url":"","colors":["#6c3154","#d18a72"]},{"id":"gradient-7","name":"Ocean","cat":"gradients","url":"","colors":["#0c3e55","#278c9b"]},{"id":"gradient-8","name":"Violet","cat":"gradients","url":"","colors":["#3e286b","#9878c7"]},{"id":"gradient-9","name":"Crimson","cat":"gradients","url":"","colors":["#681d32","#c14b4b"]},{"id":"gradient-10","name":"Teal","cat":"gradients","url":"","colors":["#07534e","#30a878"]},{"id":"gradient-11","name":"Amber","cat":"gradients","url":"","colors":["#77451b","#d49a39"]},{"id":"gradient-12","name":"Storm","cat":"gradients","url":"","colors":["#202a44","#63728c"]},{"id":"gradient-13","name":"Lavender","cat":"gradients","url":"","colors":["#514078","#b7a3dc"]},{"id":"gradient-14","name":"Mint","cat":"gradients","url":"","colors":["#185b50","#6bb89b"]},{"id":"gradient-15","name":"Coral","cat":"gradients","url":"","colors":["#7d3c43","#e28a83"]},{"id":"naruto-01","name":"Naruto 01","cat":"anime","url":"https://images5.alphacoders.com/121/thumb-1920-1210208.png"},{"id":"naruto-02","name":"Naruto 02","cat":"anime","url":"https://images5.alphacoders.com/119/thumb-1920-1195412.jpg"},{"id":"naruto-03","name":"Naruto 03","cat":"anime","url":"https://images5.alphacoders.com/133/thumb-1920-1330063.jpg"},{"id":"naruto-04","name":"Naruto 04","cat":"anime","url":"https://images5.alphacoders.com/121/thumb-1920-1210208.png"},{"id":"naruto-05","name":"Naruto 05","cat":"anime","url":"https://images5.alphacoders.com/119/thumb-1920-1195412.jpg"},{"id":"jjk-01","name":"Jujutsu Kaisen 01","cat":"anime","url":"https://images.alphacoders.com/132/thumb-1920-1329806.jpeg"},{"id":"jjk-02","name":"Jujutsu Kaisen 02","cat":"anime","url":"https://images.alphacoders.com/114/thumb-1920-1144138.jpg"},{"id":"jjk-03","name":"Jujutsu Kaisen 03","cat":"anime","url":"https://images.alphacoders.com/132/thumb-1920-1329806.jpeg"},{"id":"jjk-04","name":"Jujutsu Kaisen 04","cat":"anime","url":"https://images.alphacoders.com/114/thumb-1920-1144138.jpg"},{"id":"jjk-05","name":"Jujutsu Kaisen 05","cat":"anime","url":"https://images.alphacoders.com/132/thumb-1920-1329806.jpeg"},{"id":"opm-01","name":"One Punch Man 01","cat":"anime","url":"https://images3.alphacoders.com/654/thumb-1920-654232.jpg"},{"id":"opm-02","name":"One Punch Man 02","cat":"anime","url":"https://images7.alphacoders.com/741/thumb-1920-741091.jpg"},{"id":"opm-03","name":"One Punch Man 03","cat":"anime","url":"https://images8.alphacoders.com/927/thumb-1920-927091.jpg"},{"id":"opm-04","name":"One Punch Man 04","cat":"anime","url":"https://images3.alphacoders.com/654/thumb-1920-654232.jpg"},{"id":"opm-05","name":"One Punch Man 05","cat":"anime","url":"https://images7.alphacoders.com/741/thumb-1920-741091.jpg"},{"id":"movie-01","name":"Cinema Lights","cat":"movies","url":"https://images.unsplash.com/photo-1489599849927-2ee91c9c9a57?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-02","name":"Film Set","cat":"movies","url":"https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-03","name":"Movie Night","cat":"movies","url":"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-04","name":"Action Scene","cat":"movies","url":"https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-05","name":"Red Carpet","cat":"movies","url":"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-06","name":"Retro Cinema","cat":"movies","url":"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-07","name":"Movie Projector","cat":"movies","url":"https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-08","name":"Studio Mood","cat":"movies","url":"https://images.unsplash.com/photo-1489599849927-2ee91c9c9a57?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-09","name":"Film Frame","cat":"movies","url":"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-10","name":"Blue Screen","cat":"movies","url":"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-11","name":"Spotlight","cat":"movies","url":"https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-12","name":"Cinema Hall","cat":"movies","url":"https://images.unsplash.com/photo-1489599849927-2ee91c9c9a57?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-13","name":"Movie Poster Mood","cat":"movies","url":"https://images.unsplash.com/photo-1440404653325-ab127d49?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-14","name":"Premiere Night","cat":"movies","url":"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"},{"id":"movie-15","name":"Final Scene","cat":"movies","url":"https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85"},{"id":"space-01","name":"Nebula 01","cat":"space","url":"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"},{"id":"space-02","name":"Galaxy 02","cat":"space","url":"https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=85"},{"id":"space-03","name":"Stars 03","cat":"space","url":"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"},{"id":"space-04","name":"Cosmos 04","cat":"space","url":"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85"},{"id":"space-05","name":"Milky Way 05","cat":"space","url":"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"},{"id":"space-06","name":"Deep Space 06","cat":"space","url":"https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1200&q=85"},{"id":"space-07","name":"Planet 07","cat":"space","url":"https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1200&q=85"},{"id":"space-08","name":"Moon 08","cat":"space","url":"https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1200&q=85"},{"id":"space-09","name":"Earth 09","cat":"space","url":"https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=1200&q=85"},{"id":"space-10","name":"Nebula 10","cat":"space","url":"https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1200&q=85"},{"id":"space-11","name":"Galaxy 11","cat":"space","url":"https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=85"},{"id":"space-12","name":"Starfield 12","cat":"space","url":"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"},{"id":"space-13","name":"Cosmic 13","cat":"space","url":"https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=85"},{"id":"space-14","name":"Orbit 14","cat":"space","url":"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"},{"id":"space-15","name":"Starlight 15","cat":"space","url":"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-01","name":"Purple Wave","cat":"discord","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-02","name":"Neon Grid","cat":"discord","url":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-03","name":"Cyber Blue","cat":"discord","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"land-01","name":"Mountain Sunset","cat":"landscapes","url":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"},{"id":"land-02","name":"Forest Stream","cat":"landscapes","url":"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"},{"id":"land-03","name":"Ocean View","cat":"landscapes","url":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"},{"id":"game-01","name":"Mystic Realm","cat":"games","url":"https://images5.alphacoders.com/134/thumb-1920-1341331.jpeg"},{"id":"game-02","name":"Fantasy Valley","cat":"games","url":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},{"id":"game-03","name":"Game World","cat":"games","url":"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-01","name":"Enchanted Forest","cat":"fantasy","url":"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-02","name":"Magic Castle","cat":"fantasy","url":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-03","name":"Dragon Realm","cat":"fantasy","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-01","name":"Sakura Meadow","cat":"cute","url":"https://www.xtrafondos.com/wallpapers/gran-vista-a-paisaje-anime-de-primavera-13854.jpg"},{"id":"cute-02","name":"Pastel Clouds","cat":"cute","url":"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-03","name":"Pink Dream","cat":"cute","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-04","name":"Neon 4","cat":"discord","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-05","name":"Neon 5","cat":"discord","url":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-06","name":"Neon 6","cat":"discord","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-07","name":"Neon 7","cat":"discord","url":"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-08","name":"Neon 8","cat":"discord","url":"https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-09","name":"Neon 9","cat":"discord","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-10","name":"Neon 10","cat":"discord","url":"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-11","name":"Neon 11","cat":"discord","url":"https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-12","name":"Neon 12","cat":"discord","url":"https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-13","name":"Neon 13","cat":"discord","url":"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-14","name":"Neon 14","cat":"discord","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"discord-15","name":"Neon 15","cat":"discord","url":"https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-04","name":"Nature 4","cat":"landscapes","url":"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-05","name":"Nature 5","cat":"landscapes","url":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-06","name":"Nature 6","cat":"landscapes","url":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-07","name":"Nature 7","cat":"landscapes","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-08","name":"Nature 8","cat":"landscapes","url":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-09","name":"Nature 9","cat":"landscapes","url":"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-10","name":"Nature 10","cat":"landscapes","url":"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-11","name":"Nature 11","cat":"landscapes","url":"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-12","name":"Nature 12","cat":"landscapes","url":"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-13","name":"Nature 13","cat":"landscapes","url":"https://images.unsplash.com/photo-1500534623283-312aаде485b7?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-14","name":"Nature 14","cat":"landscapes","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"landscapes-15","name":"Nature 15","cat":"landscapes","url":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"},{"id":"games-04","name":"Game Art 4","cat":"games","url":"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85"},{"id":"games-05","name":"Game Art 5","cat":"games","url":"https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=1200&q=85"},{"id":"games-06","name":"Game Art 6","cat":"games","url":"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85"},{"id":"games-07","name":"Game Art 7","cat":"games","url":"https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=85"},{"id":"games-08","name":"Game Art 8","cat":"games","url":"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85"},{"id":"games-09","name":"Game Art 9","cat":"games","url":"https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85"},{"id":"games-10","name":"Game Art 10","cat":"games","url":"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85"},{"id":"games-11","name":"Game Art 11","cat":"games","url":"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85"},{"id":"games-12","name":"Game Art 12","cat":"games","url":"https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=85"},{"id":"games-13","name":"Game Art 13","cat":"games","url":"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85"},{"id":"games-14","name":"Game Art 14","cat":"games","url":"https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85"},{"id":"games-15","name":"Game Art 15","cat":"games","url":"https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-04","name":"Fantasy 4","cat":"fantasy","url":"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-05","name":"Fantasy 5","cat":"fantasy","url":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-06","name":"Fantasy 6","cat":"fantasy","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-07","name":"Fantasy 7","cat":"fantasy","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-08","name":"Fantasy 8","cat":"fantasy","url":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-09","name":"Fantasy 9","cat":"fantasy","url":"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-10","name":"Fantasy 10","cat":"fantasy","url":"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-11","name":"Fantasy 11","cat":"fantasy","url":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-12","name":"Fantasy 12","cat":"fantasy","url":"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-13","name":"Fantasy 13","cat":"fantasy","url":"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-14","name":"Fantasy 14","cat":"fantasy","url":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},{"id":"fantasy-15","name":"Fantasy 15","cat":"fantasy","url":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-04","name":"Pastel 4","cat":"cute","url":"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-05","name":"Pastel 5","cat":"cute","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-06","name":"Pastel 6","cat":"cute","url":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-07","name":"Pastel 7","cat":"cute","url":"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-08","name":"Pastel 8","cat":"cute","url":"https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-09","name":"Pastel 9","cat":"cute","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-10","name":"Pastel 10","cat":"cute","url":"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-11","name":"Pastel 11","cat":"cute","url":"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-12","name":"Pastel 12","cat":"cute","url":"https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-13","name":"Pastel 13","cat":"cute","url":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-14","name":"Pastel 14","cat":"cute","url":"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"},{"id":"cute-15","name":"Pastel 15","cat":"cute","url":"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"}];
+const LEVEL_GALLERY=[
+  {
+    "id": "aurora",
+    "name": "Aurora Glow",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#182d5c",
+      "#7353bd"
+    ]
+  },
+  {
+    "id": "sunset",
+    "name": "Sunset",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#8e3e61",
+      "#ed9a4d"
+    ]
+  },
+  {
+    "id": "midnight",
+    "name": "Midnight",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#101827",
+      "#34445d"
+    ]
+  },
+  {
+    "id": "emerald",
+    "name": "Emerald",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#07534e",
+      "#30a878"
+    ]
+  },
+  {
+    "id": "gradient-5",
+    "name": "Ice Blue",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#1c3d5a",
+      "#3d83a8"
+    ]
+  },
+  {
+    "id": "gradient-6",
+    "name": "Rose Gold",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#6c3154",
+      "#d18a72"
+    ]
+  },
+  {
+    "id": "gradient-7",
+    "name": "Ocean",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#0c3e55",
+      "#278c9b"
+    ]
+  },
+  {
+    "id": "gradient-8",
+    "name": "Violet",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#3e286b",
+      "#9878c7"
+    ]
+  },
+  {
+    "id": "gradient-9",
+    "name": "Crimson",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#681d32",
+      "#c14b4b"
+    ]
+  },
+  {
+    "id": "gradient-10",
+    "name": "Teal",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#07534e",
+      "#30a878"
+    ]
+  },
+  {
+    "id": "gradient-11",
+    "name": "Amber",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#77451b",
+      "#d49a39"
+    ]
+  },
+  {
+    "id": "gradient-12",
+    "name": "Storm",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#202a44",
+      "#63728c"
+    ]
+  },
+  {
+    "id": "gradient-13",
+    "name": "Lavender",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#514078",
+      "#b7a3dc"
+    ]
+  },
+  {
+    "id": "gradient-14",
+    "name": "Mint",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#185b50",
+      "#6bb89b"
+    ]
+  },
+  {
+    "id": "gradient-15",
+    "name": "Coral",
+    "cat": "gradients",
+    "url": "",
+    "colors": [
+      "#7d3c43",
+      "#e28a83"
+    ]
+  },
+  {
+    "id": "anime-01",
+    "cat": "anime",
+    "name": "Demon Slayer — Tanjiro",
+    "url": "https://images.wallpapersden.com/image/download/demon-slayer-tanjirou-kamado_a2tsa2uUmZqaraWkpJRnamtlrWZpaWU.jpg"
+  },
+  {
+    "id": "anime-02",
+    "cat": "anime",
+    "name": "Demon Slayer — Nezuko",
+    "url": "https://images.wallpapersden.com/image/download/nezuko-demon-slayer_bGllZWqUmZqaraWkpJRmbmdlrWZlbWU.jpg"
+  },
+  {
+    "id": "anime-03",
+    "cat": "anime",
+    "name": "Demon Slayer — Rengoku",
+    "url": "https://images.wallpapersden.com/image/download/kyojuro-rengoku-demon-slayer_a21oaWmUmZqaraWkpJRmbmdlrWZlbWU.jpg"
+  },
+  {
+    "id": "anime-04",
+    "cat": "anime",
+    "name": "Demon Slayer — Shinobu",
+    "url": "https://images.wallpapersden.com/image/download/demon-slayer-shinobu-minimalist_bGtoaG2UmZqaraWkpJRmbmdlrWZlbWU.jpg"
+  },
+  {
+    "id": "anime-05",
+    "cat": "anime",
+    "name": "Demon Slayer — Giyu",
+    "url": "https://images.wallpapersden.com/image/download/giyuu-tomioka-demon-slayer_bGZqZ2uUmZqaraWkpJRmbmdlrWZlbWU.jpg"
+  },
+  {
+    "id": "anime-06",
+    "cat": "anime",
+    "name": "Demon Slayer — Rui",
+    "url": "https://images.wallpapersden.com/image/download/demon-slayer-rui_a21oammUmZqaraWkpJRmbmdlrWZlbWU.jpg"
+  },
+  {
+    "id": "anime-07",
+    "cat": "anime",
+    "name": "Demon Slayer — Team",
+    "url": "https://images.wallpapersden.com/image/download/demon-slayer-team_a2xpbWeUmZqaraWkpJRmbmdlrWZlbWU.jpg"
+  },
+  {
+    "id": "anime-08",
+    "cat": "anime",
+    "name": "Demon Slayer — Akaza",
+    "url": "https://wall.alphacoders.com/big.php?i=1414877"
+  },
+  {
+    "id": "anime-09",
+    "cat": "anime",
+    "name": "Demon Slayer — Castle",
+    "url": "https://wall.alphacoders.com/big.php?i=1362956"
+  },
+  {
+    "id": "anime-10",
+    "cat": "anime",
+    "name": "Demon Slayer — Artwork",
+    "url": "https://wall.alphacoders.com/big.php?i=1362372"
+  },
+  {
+    "id": "anime-11",
+    "cat": "anime",
+    "name": "Naruto — Classic",
+    "url": "https://images5.alphacoders.com/121/thumb-1920-1210208.png"
+  },
+  {
+    "id": "anime-12",
+    "cat": "anime",
+    "name": "Naruto — Shippuden",
+    "url": "https://images5.alphacoders.com/119/thumb-1920-1195412.jpg"
+  },
+  {
+    "id": "anime-13",
+    "cat": "anime",
+    "name": "Naruto — Kaguya",
+    "url": "https://images5.alphacoders.com/133/thumb-1920-1330063.jpg"
+  },
+  {
+    "id": "anime-14",
+    "cat": "anime",
+    "name": "Naruto — Sasuke",
+    "url": "https://wall.alphacoders.com/big.php?i=438282"
+  },
+  {
+    "id": "anime-15",
+    "cat": "anime",
+    "name": "Naruto — Digital Art",
+    "url": "https://wallpapersden.com/art-anime-naruto-wallpaper/1920x1080/"
+  },
+  {
+    "id": "anime-16",
+    "cat": "anime",
+    "name": "Naruto — Hinata",
+    "url": "https://wallpapersden.com/naruto-with-hinata-digital-wallpaper/1920x1080/"
+  },
+  {
+    "id": "anime-17",
+    "cat": "anime",
+    "name": "Attack on Titan — Eren",
+    "url": "https://wall.alphacoders.com/big.php?i=936371"
+  },
+  {
+    "id": "anime-18",
+    "cat": "anime",
+    "name": "Attack on Titan — Levi",
+    "url": "https://wall.alphacoders.com/big.php?i=612515"
+  },
+  {
+    "id": "anime-19",
+    "cat": "anime",
+    "name": "Attack on Titan — Squad",
+    "url": "https://wall.alphacoders.com/big.php?i=728021"
+  },
+  {
+    "id": "anime-20",
+    "cat": "anime",
+    "name": "Attack on Titan — Heroes",
+    "url": "https://wall.alphacoders.com/big.php?i=833010"
+  },
+  {
+    "id": "anime-21",
+    "cat": "anime",
+    "name": "Jujutsu Kaisen — Gojo",
+    "url": "https://images.alphacoders.com/132/thumb-1920-1329806.jpeg"
+  },
+  {
+    "id": "anime-22",
+    "cat": "anime",
+    "name": "Jujutsu Kaisen — Team",
+    "url": "https://images.alphacoders.com/114/thumb-1920-1144138.jpg"
+  },
+  {
+    "id": "anime-23",
+    "cat": "anime",
+    "name": "Jujutsu Kaisen — Yuta",
+    "url": "https://wall.alphacoders.com/big.php?i=1407514"
+  },
+  {
+    "id": "anime-24",
+    "cat": "anime",
+    "name": "Jujutsu Kaisen — Yuji",
+    "url": "https://wall.alphacoders.com/big.php?i=1274000"
+  },
+  {
+    "id": "anime-25",
+    "cat": "anime",
+    "name": "Jujutsu Kaisen — Gojo Night",
+    "url": "https://wall.alphacoders.com/big.php?i=1329802"
+  },
+  {
+    "id": "anime-26",
+    "cat": "anime",
+    "name": "Jujutsu Kaisen — Trio",
+    "url": "https://wall.alphacoders.com/big.php?i=1407515"
+  },
+  {
+    "id": "anime-27",
+    "cat": "anime",
+    "name": "Boruto — Next Generations",
+    "url": "https://wall.alphacoders.com/big.php?i=881621"
+  },
+  {
+    "id": "anime-28",
+    "cat": "anime",
+    "name": "Boruto — Sarada",
+    "url": "https://wall.alphacoders.com/big.php?i=647538"
+  },
+  {
+    "id": "anime-29",
+    "cat": "anime",
+    "name": "Boruto — V2",
+    "url": "https://wall.alphacoders.com/big.php?i=922943"
+  },
+  {
+    "id": "anime-30",
+    "cat": "anime",
+    "name": "Boruto — Hinata",
+    "url": "https://wall.alphacoders.com/big.php?i=793231"
+  },
+  {
+    "id": "movies-01",
+    "cat": "movies",
+    "name": "Cinema Seats",
+    "url": "https://images.unsplash.com/photo-1489599849927-2ee91c9c9a57?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-02",
+    "cat": "movies",
+    "name": "Film Projector",
+    "url": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-03",
+    "cat": "movies",
+    "name": "Movie Night",
+    "url": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-04",
+    "cat": "movies",
+    "name": "Cinema Screen",
+    "url": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-05",
+    "cat": "movies",
+    "name": "Premiere Lights",
+    "url": "https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-06",
+    "cat": "movies",
+    "name": "Movie Camera",
+    "url": "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-07",
+    "cat": "movies",
+    "name": "Film Reel",
+    "url": "https://images.unsplash.com/photo-1440404653325-ab127d49?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-08",
+    "cat": "movies",
+    "name": "Theatre",
+    "url": "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-09",
+    "cat": "movies",
+    "name": "Spotlight",
+    "url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-10",
+    "cat": "movies",
+    "name": "Director Chair",
+    "url": "https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-11",
+    "cat": "movies",
+    "name": "Camera Lens",
+    "url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-12",
+    "cat": "movies",
+    "name": "Red Carpet",
+    "url": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-13",
+    "cat": "movies",
+    "name": "Stage Lights",
+    "url": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-14",
+    "cat": "movies",
+    "name": "Film Studio",
+    "url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-15",
+    "cat": "movies",
+    "name": "Old Cinema",
+    "url": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-16",
+    "cat": "movies",
+    "name": "Screening Room",
+    "url": "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-17",
+    "cat": "movies",
+    "name": "Movie Poster Wall",
+    "url": "https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-18",
+    "cat": "movies",
+    "name": "Cinema Architecture",
+    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-19",
+    "cat": "movies",
+    "name": "Movie Set",
+    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-20",
+    "cat": "movies",
+    "name": "Studio Spotlight",
+    "url": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-21",
+    "cat": "movies",
+    "name": "Film Night",
+    "url": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-01",
+    "cat": "space",
+    "name": "Nebula",
+    "url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-02",
+    "cat": "space",
+    "name": "Galaxy",
+    "url": "https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-03",
+    "cat": "space",
+    "name": "Earth From Space",
+    "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-04",
+    "cat": "space",
+    "name": "Astronaut",
+    "url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-05",
+    "cat": "space",
+    "name": "Milky Way",
+    "url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-06",
+    "cat": "space",
+    "name": "Deep Space",
+    "url": "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-07",
+    "cat": "space",
+    "name": "Planet",
+    "url": "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-08",
+    "cat": "space",
+    "name": "Moon",
+    "url": "https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-09",
+    "cat": "space",
+    "name": "Earth",
+    "url": "https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-10",
+    "cat": "space",
+    "name": "Starfield",
+    "url": "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-11",
+    "cat": "space",
+    "name": "Cosmos",
+    "url": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-12",
+    "cat": "space",
+    "name": "Night Sky",
+    "url": "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-13",
+    "cat": "space",
+    "name": "Stars",
+    "url": "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-14",
+    "cat": "space",
+    "name": "Space Nebula",
+    "url": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "space-15",
+    "cat": "space",
+    "name": "Solar System",
+    "url": "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-01",
+    "cat": "discord",
+    "name": "Purple Neon",
+    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-02",
+    "cat": "discord",
+    "name": "Neon Grid",
+    "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-03",
+    "cat": "discord",
+    "name": "Cyber Blue",
+    "url": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-04",
+    "cat": "discord",
+    "name": "RGB Lights",
+    "url": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-05",
+    "cat": "discord",
+    "name": "Cyber Room",
+    "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-06",
+    "cat": "discord",
+    "name": "Tech Glow",
+    "url": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-07",
+    "cat": "discord",
+    "name": "LED Setup",
+    "url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-08",
+    "cat": "discord",
+    "name": "Gaming Desk",
+    "url": "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-09",
+    "cat": "discord",
+    "name": "Computer Setup",
+    "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "discord-10",
+    "cat": "discord",
+    "name": "RGB Keyboard",
+    "url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-01",
+    "cat": "landscapes",
+    "name": "Mountain Sunset",
+    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-02",
+    "cat": "landscapes",
+    "name": "Forest Stream",
+    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-03",
+    "cat": "landscapes",
+    "name": "Ocean View",
+    "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-04",
+    "cat": "landscapes",
+    "name": "Alpine Lake",
+    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-05",
+    "cat": "landscapes",
+    "name": "Green Valley",
+    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-06",
+    "cat": "landscapes",
+    "name": "Wildlife Hills",
+    "url": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-07",
+    "cat": "landscapes",
+    "name": "Deep Forest",
+    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-08",
+    "cat": "landscapes",
+    "name": "Snow Mountains",
+    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-09",
+    "cat": "landscapes",
+    "name": "Sunrise Meadow",
+    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-10",
+    "cat": "landscapes",
+    "name": "Autumn Woods",
+    "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-11",
+    "cat": "landscapes",
+    "name": "Sakura View",
+    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-12",
+    "cat": "landscapes",
+    "name": "Desert Dunes",
+    "url": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-13",
+    "cat": "landscapes",
+    "name": "Coastal Cliffs",
+    "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-14",
+    "cat": "landscapes",
+    "name": "Waterfall",
+    "url": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-15",
+    "cat": "landscapes",
+    "name": "River Valley",
+    "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "landscapes-16",
+    "cat": "landscapes",
+    "name": "Golden Field",
+    "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-01",
+    "cat": "games",
+    "name": "Gaming Arena",
+    "url": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-02",
+    "cat": "games",
+    "name": "Game Controller",
+    "url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-03",
+    "cat": "games",
+    "name": "Retro Arcade",
+    "url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-04",
+    "cat": "games",
+    "name": "Gaming Setup",
+    "url": "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-05",
+    "cat": "games",
+    "name": "PC Gaming",
+    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-06",
+    "cat": "games",
+    "name": "Console Setup",
+    "url": "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-07",
+    "cat": "games",
+    "name": "Arcade Lights",
+    "url": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-08",
+    "cat": "games",
+    "name": "Gaming Keyboard",
+    "url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-09",
+    "cat": "games",
+    "name": "Controller Closeup",
+    "url": "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "games-10",
+    "cat": "games",
+    "name": "VR Gaming",
+    "url": "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-01",
+    "cat": "fantasy",
+    "name": "Enchanted Forest",
+    "url": "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-02",
+    "cat": "fantasy",
+    "name": "Magic Castle",
+    "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-03",
+    "cat": "fantasy",
+    "name": "Dragon Realm",
+    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-04",
+    "cat": "fantasy",
+    "name": "Mystic Valley",
+    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-05",
+    "cat": "fantasy",
+    "name": "Fantasy Mountain",
+    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-06",
+    "cat": "fantasy",
+    "name": "Moonlit Forest",
+    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-07",
+    "cat": "fantasy",
+    "name": "Magic Sky",
+    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-08",
+    "cat": "fantasy",
+    "name": "Crystal Lake",
+    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-09",
+    "cat": "fantasy",
+    "name": "Golden Kingdom",
+    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-10",
+    "cat": "fantasy",
+    "name": "Fairytale Garden",
+    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-11",
+    "cat": "fantasy",
+    "name": "Fantasy River",
+    "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-12",
+    "cat": "fantasy",
+    "name": "Elven Forest",
+    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "fantasy-13",
+    "cat": "fantasy",
+    "name": "Fantasy Aurora",
+    "url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "cute-01",
+    "cat": "cute",
+    "name": "Sakura Meadow",
+    "url": "https://www.xtrafondos.com/wallpapers/gran-vista-a-paisaje-anime-de-primavera-13854.jpg"
+  },
+  {
+    "id": "cute-02",
+    "cat": "cute",
+    "name": "Pastel Clouds",
+    "url": "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "cute-03",
+    "cat": "cute",
+    "name": "Pink Dream",
+    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "cute-04",
+    "cat": "cute",
+    "name": "Flower Garden",
+    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "cute-05",
+    "cat": "cute",
+    "name": "Soft Sunrise",
+    "url": "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1200&q=85"
+  }
+];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
- const host=$("level-template-grid");if(!host)return;const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients",chosen=selectedLevelTemplate,seen=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&!seen.has(x.url||x.id)&&seen.add(x.url||x.id)).slice(0,12);
+ const host=$("level-template-grid");if(!host)return;const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients",chosen=selectedLevelTemplate,seen=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&!seen.has(x.url||x.id)&&seen.add(x.url||x.id)).slice(0,24);
  $("level-gallery-count").textContent=items.length+" backgrounds";
  host.innerHTML=items.map(x=>{const art=x.url?'<img class="template-art-image" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="template-gradient" style="background:linear-gradient(125deg,'+(x.colors||["#182d5c","#7353bd"]).join(",")+')"></span>';return '<article class="level-template-card"><button class="level-template '+(x.id===chosen?'selected':'')+'" data-template="'+x.id+'" type="button" aria-label="Select '+escapeHtml(x.name)+'"><span class="template-art template-art-only">'+art+'</span><span>'+escapeHtml(x.name)+'</span></button><button class="level-template-test" type="button" data-test-template="'+x.id+'">Test Message</button></article>';}).join("");
  host.querySelectorAll("[data-template]").forEach(el=>el.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.template);selectedLevelTemplate=item?.id||"aurora";host.querySelectorAll("[data-template]").forEach(y=>y.classList.toggle("selected",y===el));$("level-background-image").value=item?.url||"";updateLevelPreview();}));
