@@ -597,3 +597,9 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .shared-gallery-art{aspect-ratio:16/9!important;background:#111827!important}
 .shared-gallery-art img{object-fit:contain!important;object-position:center!important}
 @media(max-width:520px){.shared-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+
+/* Wide 16:9 welcome image preview */
+.dynamic-image-preview{width:100%;aspect-ratio:16/9;min-height:0;padding:0;container-type:inline-size;background-size:cover;background-position:center;}
+.dynamic-image-preview .dynamic-preview-content{position:absolute;inset:0;display:block;width:100%;height:100%;}
+.dynamic-image-preview .dynamic-preview-avatar,.dynamic-image-preview .dynamic-preview-name,.dynamic-image-preview .dynamic-preview-welcome,.dynamic-image-preview .dynamic-preview-count{position:absolute;transform:translate(-50%,-50%);margin:0;white-space:nowrap;}
+.dynamic-image-preview .dynamic-preview-label{display:none}
