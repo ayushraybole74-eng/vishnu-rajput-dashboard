@@ -223,16 +223,13 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
 <div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / LEVELING</div><h2>Leveling</h2><p>Configure levels, XP, rewards and your rank-card design.</p></div><button class="ghost" id="leveling-back" type="button">← All servers</button></div>
 <div class="level-shell">
  <aside class="level-sidebar"><div class="level-module-switch"><div><b>Leveling System</b><small>Enable member progression</small></div><label class="switch"><input type="checkbox" id="leveling-enabled"><span></span></label></div>
- <button class="level-tab active" data-ltab="rank">▣ Rank Card</button><button class="level-tab" data-ltab="levels">✦ Levels</button><button class="level-tab" data-ltab="announcements">▤ Announcements</button><button class="level-tab" data-ltab="roles">♟ Level Up Roles</button><button class="level-tab" data-ltab="behavior">⚙ Behavior</button>
+ <button class="level-tab active" data-ltab="rank">▣ Rank Card</button><button class="level-tab" data-ltab="levels">✦ Levels</button><button class="level-tab" data-ltab="announcements">▤ Announcements</button><button class="level-tab" data-ltab="roles">♟ Level Up Roles</button><button class="level-tab" data-ltab="images">▧ Level Up Images</button><button class="level-tab" data-ltab="behavior">⚙ Behavior</button>
  <div class="level-sidebar-note">Changes are saved per server.</div></aside>
  <div class="level-content">
  <section class="level-panel" data-lpanel="rank">
   <div class="level-section-head"><div><h3>Rank Card Designer</h3><p>Choose a layout and customize its appearance.</p></div></div>
   <div class="level-layout-options"><button type="button" class="level-layout selected" data-layout="classic">Classic</button><button type="button" class="level-layout" data-layout="left">Left</button><button type="button" class="level-layout" data-layout="right">Right</button></div>
   <div class="level-rank-preview"><div class="preview-head"><span>LIVE PREVIEW</span><i>●</i></div><div class="rank-card-live" id="rank-card-live"><img class="rank-card-bg" id="rank-card-bg" alt="" aria-hidden="true"><div class="rank-avatar"><img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sample member avatar"></div><div class="rank-user"><b>New Member</b><small>RANK #04</small><div class="rank-xp-track"><span></span></div><small>1,250 / 7,300 XP</small></div><strong>LEVEL 12</strong></div></div>
-  <div class="level-section-head"><div><h3>Background Gallery</h3><p>Select a background category and style.</p></div></div>
-  <div class="level-gallery-categories"><button class="selected" data-gallery-cat="gradients">Gradients</button><button data-gallery-cat="discord">Discord</button><button data-gallery-cat="landscapes">Landscapes</button><button data-gallery-cat="games">Video Games</button><button data-gallery-cat="movies">Movies</button><button data-gallery-cat="space">Space</button><button data-gallery-cat="fantasy">Fantasy</button><button data-gallery-cat="cute">Cute</button><button data-gallery-cat="anime">Anime</button></div>
-  <div class="level-gallery-meta"><span id="level-gallery-count">12 backgrounds</span><span>Choose a background to preview it on your rank card</span></div><div class="level-template-grid" id="level-template-grid"></div>
   <div class="level-design-grid">
    <div class="field"><label for="level-background-image">YOUR OWN BACKGROUND IMAGE URL</label><input id="level-background-image" placeholder="https://example.com/background.png"></div>
    <div class="field"><label for="level-font">FONT</label><select id="level-font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select></div>
@@ -262,6 +259,14 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
   <div id="level-role-list" class="level-role-list"><p class="preview-note">No level rewards added.</p></div>
   <label class="check-row"><input type="checkbox" id="level-stack-roles" checked><span>Stack Roles — keep previous level roles</span></label>
   <label class="check-row"><input type="checkbox" id="level-remove-down"><span>Remove level roles when a member's level decreases</span></label>
+ </section>
+ <section class="level-panel hidden" data-lpanel="images">
+  <div class="level-section-head"><div><h3>Level Up Images</h3><p>Choose an image for your rank card background.</p></div></div>
+  <div class="level-gallery-categories">
+   <button class="selected" data-gallery-cat="gradients">Gradients</button><button data-gallery-cat="discord">Discord</button><button data-gallery-cat="landscapes">Landscapes</button><button data-gallery-cat="games">Video Games</button><button data-gallery-cat="movies">Movies</button><button data-gallery-cat="space">Space</button><button data-gallery-cat="fantasy">Fantasy</button><button data-gallery-cat="cute">Cute</button><button data-gallery-cat="anime">Anime</button>
+  </div>
+  <div class="level-gallery-meta"><span id="level-gallery-count">24 images</span><span>Tap an image to apply it</span></div>
+  <div class="level-template-grid level-images-grid" id="level-template-grid"></div>
  </section>
  <section class="level-panel hidden" data-lpanel="behavior">
   <div class="level-section-head"><div><h3>Behavior & Exclusions</h3><p>Control where XP is earned and who can receive it.</p></div></div>
