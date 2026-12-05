@@ -262,6 +262,7 @@ async function openGuildInternal(id){
     Array.isArray(channelPayload?.data?.channels)?channelPayload.data.channels:[];
   const roles=results[2].status==="fulfilled"?(Array.isArray(results[2].value)?results[2].value:(Array.isArray(results[2].value.roles)?results[2].value.roles:[])):[];
   levelRoleCatalog=roles.filter(r=>r&&r.id&&r.name);const rolePick=$("level-role-select");if(rolePick)rolePick.innerHTML='<option value="">Choose a role</option>'+levelRoleCatalog.map(r=>'<option value="'+escapeHtml(r.id)+'">'+escapeHtml(r.name)+'</option>').join("");
+  fillLeveling(settings);
   if(channelResult.status==="rejected")console.error("Channel list failed:",channelResult.reason);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
