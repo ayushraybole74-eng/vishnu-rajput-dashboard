@@ -497,3 +497,13 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 /* Image template gallery for Leveling */
 .level-gallery-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin:14px 0 8px}.level-content .level-template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:0}.level-content .level-template{display:flex;flex-direction:column;gap:7px;text-align:left;padding:7px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--text);cursor:pointer;min-width:0}.level-content .level-template.selected{border:2px solid var(--accent);padding:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}.level-content .template-art{height:105px;border-radius:7px;background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:9px;color:#fff;text-shadow:0 1px 4px #000}.level-content .template-art b{font-size:9px;letter-spacing:.08em}.level-content .template-art strong{font-size:14px}.level-content .template-art i{height:5px;border-radius:10px;background:linear-gradient(90deg,#8e8fff 62%,rgba(255,255,255,.4) 62%)}.level-content .level-template>span:last-child{font-size:12px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:800px){.level-content .level-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Reliable image-backed Leveling gallery thumbnails and live rank preview */
+.level-content .template-art{position:relative;isolation:isolate;background-size:cover;background-position:center;}
+.level-content .template-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.level-content .template-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,10,20,.10),rgba(5,10,20,.72));}
+.level-content .template-art>b,.level-content .template-art>strong,.level-content .template-art>i{position:relative;z-index:2;}
+#rank-card-live{position:relative;isolation:isolate;overflow:hidden;}
+#rank-card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+#rank-card-live>.rank-avatar,#rank-card-live>.rank-user,#rank-card-live>strong{position:relative;z-index:1;}
+@media(max-width:650px){.level-gallery-meta{flex-direction:column;gap:4px}}
