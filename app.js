@@ -400,30 +400,33 @@ function updateDynamicImagePreview(){
 function bindGalleryImageFallbacks(root,category){
  if(!root)return;
  const claimedFallbacks=new Set();
- const direct=x=>x.url&&(x.url.includes('images.unsplash.com')||((x.url.includes('alphacoders.com')||x.url.includes('wallpapersden.com')||x.url.includes('xtrafondos.com'))&&/\.(jpg|jpeg|png|webp)(\?|$)/i.test(x.url)));
- const all=LEVEL_GALLERY.filter(x=>x.cat===category&&direct(x));
+ // Keep fallbacks inside the selected category and use real wallpaper/photo hosts.
+ const pool=LEVEL_GALLERY.filter(x=>x.cat===category&&x.url&&x.url.startsWith("https://"));
  root.querySelectorAll('img[data-gallery-image]').forEach(img=>{
   const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);if(!item)return;
-  let tried=new Set([img.src]);
+  const tried=new Set([img.getAttribute('src')||img.src]);
+  let shardAttempts=0;
+  const showImage=()=>{img.style.display='';const art=img.closest('.shared-gallery-art,.level-image-tile');if(art)art.classList.remove('gallery-image-fallback');};
+  img.addEventListener('load',showImage);
   img.addEventListener('error',()=>{
-   // Alpha Coders stores images on numbered CDN shards. Try each shard for
-   // the same wallpaper before showing an unavailable placeholder.
-   const current=img.src;
-   const match=current.match(/^https:\/\/(?:images\d*\.alphacoders\.com)\/(.+)$/i);
-   if(match){
-    const path=match[1];
-    for(let shard=1;shard<=9;shard++){
-     const candidate='https://images'+shard+'.alphacoders.com/'+path;
+   // Alpha Coders uses numbered image CDN hosts. Retry the same original file first.
+   const current=img.getAttribute('src')||img.src;
+   if(current.startsWith("https://images")&&current.includes(".alphacoders.com/")&&shardAttempts<10){
+    const path=current.substring(current.indexOf(".com/")+5);
+    const hosts=[...Array.from({length:9},(_,i)=>'https://images'+(i+1)+'.alphacoders.com/'),'https://images.alphacoders.com/'];
+    while(shardAttempts<hosts.length){
+     const candidate=hosts[shardAttempts++]+path;
      if(!tried.has(candidate)){tried.add(candidate);img.src=candidate;return;}
     }
-    const base='https://images.alphacoders.com/'+path;
-    if(!tried.has(base)){tried.add(base);img.src=base;return;}
    }
-   if(category!=="anime"){
-    const ownIndex=all.findIndex(x=>x.id===item.id);
-    const pool=all.filter(x=>x.id!==item.id).map((x,n)=>({url:x.url,order:(n-ownIndex+all.length)%all.length})).sort((a,b)=>a.order-b.order);
-    const next=pool.find(x=>!claimedFallbacks.has(x.url));
-    if(next){claimedFallbacks.add(next.url);img.src=next.url;img.dataset.resolvedFallback='true';return;}
+   // If the source itself is unavailable, use a different real image from this
+   // same gallery category. Each fallback is claimed once so cards don't repeat.
+   const next=pool.find(x=>x.id!==item.id&&!tried.has(x.url)&&!claimedFallbacks.has(x.url));
+   if(next){
+    claimedFallbacks.add(next.url);tried.add(next.url);
+    img.dataset.resolvedFallback='true';
+    img.src=next.url;
+    return;
    }
    img.style.display='none';
    const art=img.closest('.shared-gallery-art,.level-image-tile');
