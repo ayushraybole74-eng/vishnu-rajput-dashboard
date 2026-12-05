@@ -169,17 +169,24 @@ app.get("/internal/settings", requireBotSecret, (req, res) => {
 });
 app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^\d{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const all=readSettings(),g=all[guildId]||getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};all[guildId]=g;writeSettings(all);res.json({ok:true});});
 
-app.get("/auth/discord", (req, res) => {
-  const state = crypto.randomBytes(24).toString("hex");
-  req.session.oauthState = state;
-  const params = new URLSearchParams({
-    client_id: process.env.DISCORD_CLIENT_ID,
-    redirect_uri: OAUTH_REDIRECT,
-    response_type: "code",
-    scope: "identify guilds",
-    state
-  });
-  res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
+app.get("/auth/discord", async (req, res, next) => {
+  try {
+    const state = crypto.randomBytes(24).toString("hex");
+    req.session.oauthState = state;
+    // Persist state before leaving the dashboard for Discord. This is
+    // important on mobile browsers and when the callback arrives quickly.
+    await new Promise((resolve, reject) => req.session.save(err => err ? reject(err) : resolve()));
+    const params = new URLSearchParams({
+      client_id: process.env.DISCORD_CLIENT_ID,
+      redirect_uri: OAUTH_REDIRECT,
+      response_type: "code",
+      scope: "identify guilds",
+      state
+    });
+    res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.get("/auth/invite", requireLogin, (req, res) => {
@@ -198,8 +205,11 @@ app.get("/auth/invite", requireLogin, (req, res) => {
 app.get("/auth/callback", async (req, res) => {
   try {
     const { code, state } = req.query;
-    if (!code || !state || state !== req.session.oauthState) {
-      return res.status(400).send("Invalid OAuth state. Please go back and login again.");
+    if (!code || !state || !safeEqual(state, req.session.oauthState)) {
+      // A browser refresh can replay the callback after the one-time state
+      // has already been consumed. If login completed, return to the app.
+      if (req.session.user && req.session.accessToken) return res.redirect("/");
+      return res.status(400).send("Login expired or browser session changed. Please return to the dashboard and start Discord login again.");
     }
     delete req.session.oauthState;
     const tokenResponse = await fetch(`${DISCORD_API}/oauth2/token`, {
