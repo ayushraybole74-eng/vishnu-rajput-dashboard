@@ -780,19 +780,19 @@ const LEVEL_GALLERY=[
     "id": "anime-08",
     "cat": "anime",
     "name": "Demon Slayer — Akaza",
-    "url": "https://wall.alphacoders.com/big.php?i=1414877"
+    "url": "https://images3.alphacoders.com/141/thumb-1920-1414877.jpg"
   },
   {
     "id": "anime-09",
     "cat": "anime",
     "name": "Demon Slayer — Castle",
-    "url": "https://wall.alphacoders.com/big.php?i=1362956"
+    "url": "https://images2.alphacoders.com/136/thumb-1920-1362956.jpg"
   },
   {
     "id": "anime-10",
     "cat": "anime",
     "name": "Demon Slayer — Artwork",
-    "url": "https://wall.alphacoders.com/big.php?i=1362372"
+    "url": "https://images3.alphacoders.com/136/thumb-1920-1362372.jpg"
   },
   {
     "id": "anime-11",
@@ -816,7 +816,7 @@ const LEVEL_GALLERY=[
     "id": "anime-14",
     "cat": "anime",
     "name": "Naruto — Sasuke",
-    "url": "https://wall.alphacoders.com/big.php?i=438282"
+    "url": "https://images3.alphacoders.com/438/thumb-1920-438282.jpg"
   },
   {
     "id": "anime-15",
@@ -834,25 +834,25 @@ const LEVEL_GALLERY=[
     "id": "anime-17",
     "cat": "anime",
     "name": "Attack on Titan — Eren",
-    "url": "https://wall.alphacoders.com/big.php?i=936371"
+    "url": "https://images2.alphacoders.com/936/thumb-1920-936371.jpg"
   },
   {
     "id": "anime-18",
     "cat": "anime",
     "name": "Attack on Titan — Levi",
-    "url": "https://wall.alphacoders.com/big.php?i=612515"
+    "url": "https://images.alphacoders.com/612/thumb-1920-612515.jpg"
   },
   {
     "id": "anime-19",
     "cat": "anime",
     "name": "Attack on Titan — Squad",
-    "url": "https://wall.alphacoders.com/big.php?i=728021"
+    "url": "https://images2.alphacoders.com/728/thumb-1920-728021.jpg"
   },
   {
     "id": "anime-20",
     "cat": "anime",
     "name": "Attack on Titan — Heroes",
-    "url": "https://wall.alphacoders.com/big.php?i=833010"
+    "url": "https://images.alphacoders.com/833/thumb-1920-833010.jpg"
   },
   {
     "id": "anime-21",
@@ -870,49 +870,49 @@ const LEVEL_GALLERY=[
     "id": "anime-23",
     "cat": "anime",
     "name": "Jujutsu Kaisen — Yuta",
-    "url": "https://wall.alphacoders.com/big.php?i=1407514"
+    "url": "https://images5.alphacoders.com/140/thumb-1920-1407514.jpg"
   },
   {
     "id": "anime-24",
     "cat": "anime",
     "name": "Jujutsu Kaisen — Yuji",
-    "url": "https://wall.alphacoders.com/big.php?i=1274000"
+    "url": "https://images.alphacoders.com/127/thumb-1920-1274000.jpg"
   },
   {
     "id": "anime-25",
     "cat": "anime",
     "name": "Jujutsu Kaisen — Gojo Night",
-    "url": "https://wall.alphacoders.com/big.php?i=1329802"
+    "url": "https://images3.alphacoders.com/132/thumb-1920-1329802.jpg"
   },
   {
     "id": "anime-26",
     "cat": "anime",
     "name": "Jujutsu Kaisen — Trio",
-    "url": "https://wall.alphacoders.com/big.php?i=1407515"
+    "url": "https://images.alphacoders.com/140/thumb-1920-1407515.jpg"
   },
   {
     "id": "anime-27",
     "cat": "anime",
     "name": "Boruto — Next Generations",
-    "url": "https://wall.alphacoders.com/big.php?i=881621"
+    "url": "https://images2.alphacoders.com/881/thumb-1920-881621.jpg"
   },
   {
     "id": "anime-28",
     "cat": "anime",
     "name": "Boruto — Sarada",
-    "url": "https://wall.alphacoders.com/big.php?i=647538"
+    "url": "https://images4.alphacoders.com/647/thumb-1920-647538.jpg"
   },
   {
     "id": "anime-29",
     "cat": "anime",
     "name": "Boruto — V2",
-    "url": "https://wall.alphacoders.com/big.php?i=922943"
+    "url": "https://images4.alphacoders.com/922/thumb-1920-922943.jpg"
   },
   {
     "id": "anime-30",
     "cat": "anime",
     "name": "Boruto — Hinata",
-    "url": "https://wall.alphacoders.com/big.php?i=793231"
+    "url": "https://images2.alphacoders.com/793/thumb-1920-793231.jpg"
   },
   {
     "id": "movies-01",
@@ -1453,6 +1453,474 @@ const LEVEL_GALLERY=[
     "cat": "cute",
     "name": "Soft Sunrise",
     "url": "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "movies-extra-1",
+    "cat": "movies",
+    "name": "Movie Cinema Film 1",
+    "url": "https://loremflickr.com/1200/360/movie%20cinema%20film?lock=movies-1"
+  },
+  {
+    "id": "movies-extra-2",
+    "cat": "movies",
+    "name": "Movie Cinema Film 2",
+    "url": "https://loremflickr.com/1200/360/movie%20cinema%20film?lock=movies-2"
+  },
+  {
+    "id": "movies-extra-3",
+    "cat": "movies",
+    "name": "Movie Cinema Film 3",
+    "url": "https://loremflickr.com/1200/360/movie%20cinema%20film?lock=movies-3"
+  },
+  {
+    "id": "space-extra-1",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 1",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-1"
+  },
+  {
+    "id": "space-extra-2",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 2",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-2"
+  },
+  {
+    "id": "space-extra-3",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 3",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-3"
+  },
+  {
+    "id": "space-extra-4",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 4",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-4"
+  },
+  {
+    "id": "space-extra-5",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 5",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-5"
+  },
+  {
+    "id": "space-extra-6",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 6",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-6"
+  },
+  {
+    "id": "space-extra-7",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 7",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-7"
+  },
+  {
+    "id": "space-extra-8",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 8",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-8"
+  },
+  {
+    "id": "space-extra-9",
+    "cat": "space",
+    "name": "Space Galaxy Nebula Planets 9",
+    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-9"
+  },
+  {
+    "id": "discord-extra-1",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 1",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-1"
+  },
+  {
+    "id": "discord-extra-2",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 2",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-2"
+  },
+  {
+    "id": "discord-extra-3",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 3",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-3"
+  },
+  {
+    "id": "discord-extra-4",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 4",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-4"
+  },
+  {
+    "id": "discord-extra-5",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 5",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-5"
+  },
+  {
+    "id": "discord-extra-6",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 6",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-6"
+  },
+  {
+    "id": "discord-extra-7",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 7",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-7"
+  },
+  {
+    "id": "discord-extra-8",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 8",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-8"
+  },
+  {
+    "id": "discord-extra-9",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 9",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-9"
+  },
+  {
+    "id": "discord-extra-10",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 10",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-10"
+  },
+  {
+    "id": "discord-extra-11",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 11",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-11"
+  },
+  {
+    "id": "discord-extra-12",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 12",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-12"
+  },
+  {
+    "id": "discord-extra-13",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 13",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-13"
+  },
+  {
+    "id": "discord-extra-14",
+    "cat": "discord",
+    "name": "Neon Cyber Digital 14",
+    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-14"
+  },
+  {
+    "id": "landscapes-extra-1",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 1",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-1"
+  },
+  {
+    "id": "landscapes-extra-2",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 2",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-2"
+  },
+  {
+    "id": "landscapes-extra-3",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 3",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-3"
+  },
+  {
+    "id": "landscapes-extra-4",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 4",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-4"
+  },
+  {
+    "id": "landscapes-extra-5",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 5",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-5"
+  },
+  {
+    "id": "landscapes-extra-6",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 6",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-6"
+  },
+  {
+    "id": "landscapes-extra-7",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 7",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-7"
+  },
+  {
+    "id": "landscapes-extra-8",
+    "cat": "landscapes",
+    "name": "Nature Mountains Forest Ocean 8",
+    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-8"
+  },
+  {
+    "id": "games-extra-1",
+    "cat": "games",
+    "name": "Gaming Video Game Console 1",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-1"
+  },
+  {
+    "id": "games-extra-2",
+    "cat": "games",
+    "name": "Gaming Video Game Console 2",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-2"
+  },
+  {
+    "id": "games-extra-3",
+    "cat": "games",
+    "name": "Gaming Video Game Console 3",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-3"
+  },
+  {
+    "id": "games-extra-4",
+    "cat": "games",
+    "name": "Gaming Video Game Console 4",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-4"
+  },
+  {
+    "id": "games-extra-5",
+    "cat": "games",
+    "name": "Gaming Video Game Console 5",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-5"
+  },
+  {
+    "id": "games-extra-6",
+    "cat": "games",
+    "name": "Gaming Video Game Console 6",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-6"
+  },
+  {
+    "id": "games-extra-7",
+    "cat": "games",
+    "name": "Gaming Video Game Console 7",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-7"
+  },
+  {
+    "id": "games-extra-8",
+    "cat": "games",
+    "name": "Gaming Video Game Console 8",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-8"
+  },
+  {
+    "id": "games-extra-9",
+    "cat": "games",
+    "name": "Gaming Video Game Console 9",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-9"
+  },
+  {
+    "id": "games-extra-10",
+    "cat": "games",
+    "name": "Gaming Video Game Console 10",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-10"
+  },
+  {
+    "id": "games-extra-11",
+    "cat": "games",
+    "name": "Gaming Video Game Console 11",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-11"
+  },
+  {
+    "id": "games-extra-12",
+    "cat": "games",
+    "name": "Gaming Video Game Console 12",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-12"
+  },
+  {
+    "id": "games-extra-13",
+    "cat": "games",
+    "name": "Gaming Video Game Console 13",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-13"
+  },
+  {
+    "id": "games-extra-14",
+    "cat": "games",
+    "name": "Gaming Video Game Console 14",
+    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-14"
+  },
+  {
+    "id": "fantasy-extra-1",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 1",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-1"
+  },
+  {
+    "id": "fantasy-extra-2",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 2",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-2"
+  },
+  {
+    "id": "fantasy-extra-3",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 3",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-3"
+  },
+  {
+    "id": "fantasy-extra-4",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 4",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-4"
+  },
+  {
+    "id": "fantasy-extra-5",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 5",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-5"
+  },
+  {
+    "id": "fantasy-extra-6",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 6",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-6"
+  },
+  {
+    "id": "fantasy-extra-7",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 7",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-7"
+  },
+  {
+    "id": "fantasy-extra-8",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 8",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-8"
+  },
+  {
+    "id": "fantasy-extra-9",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 9",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-9"
+  },
+  {
+    "id": "fantasy-extra-10",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 10",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-10"
+  },
+  {
+    "id": "fantasy-extra-11",
+    "cat": "fantasy",
+    "name": "Fantasy Castle Magical Forest 11",
+    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-11"
+  },
+  {
+    "id": "cute-extra-1",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 1",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-1"
+  },
+  {
+    "id": "cute-extra-2",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 2",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-2"
+  },
+  {
+    "id": "cute-extra-3",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 3",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-3"
+  },
+  {
+    "id": "cute-extra-4",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 4",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-4"
+  },
+  {
+    "id": "cute-extra-5",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 5",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-5"
+  },
+  {
+    "id": "cute-extra-6",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 6",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-6"
+  },
+  {
+    "id": "cute-extra-7",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 7",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-7"
+  },
+  {
+    "id": "cute-extra-8",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 8",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-8"
+  },
+  {
+    "id": "cute-extra-9",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 9",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-9"
+  },
+  {
+    "id": "cute-extra-10",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 10",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-10"
+  },
+  {
+    "id": "cute-extra-11",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 11",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-11"
+  },
+  {
+    "id": "cute-extra-12",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 12",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-12"
+  },
+  {
+    "id": "cute-extra-13",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 13",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-13"
+  },
+  {
+    "id": "cute-extra-14",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 14",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-14"
+  },
+  {
+    "id": "cute-extra-15",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 15",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-15"
+  },
+  {
+    "id": "cute-extra-16",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 16",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-16"
+  },
+  {
+    "id": "cute-extra-17",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 17",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-17"
+  },
+  {
+    "id": "cute-extra-18",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 18",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-18"
+  },
+  {
+    "id": "cute-extra-19",
+    "cat": "cute",
+    "name": "Pastel Flowers Cute Sakura 19",
+    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-19"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
