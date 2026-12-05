@@ -541,3 +541,15 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .level-content .level-template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:800px){.level-content .level-template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.level-content .level-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Level Up Images: standalone image-only gallery with generous spacing */
+.level-images-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px!important;align-items:start}
+.level-image-tile{display:block;position:relative;min-width:0;width:100%;aspect-ratio:16/10;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2);cursor:pointer;transition:border-color .15s,transform .15s}
+.level-image-tile img,.level-image-tile .template-gradient{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.level-image-tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.level-image-tile.selected{border:3px solid var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
+.level-image-tile img{transition:transform .2s}
+.level-image-tile:hover img{transform:scale(1.035)}
+@media(max-width:1100px){.level-images-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.level-images-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px!important}}
+@media(max-width:520px){.level-images-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}}
