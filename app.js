@@ -2107,154 +2107,142 @@ const LEVEL_GALLERY=[
     ]
   },
   {
-    "id": "koya-gallery-01",
+    "id": "koya-gallery-wh-l8v3ey",
     "cat": "landscapes",
     "name": "Koya Background 01",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z8odwg.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-l8v3ey.jpg"
   },
   {
-    "id": "koya-gallery-02",
+    "id": "koya-gallery-wh-3lp2md",
     "cat": "landscapes",
     "name": "Koya Background 02",
-    "url": "https://cdn.koya.gg/gallery/l/wh-285e6x.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-3lp2md.jpg"
   },
   {
-    "id": "koya-gallery-r2g7rm",
+    "id": "koya-gallery-wh-ey7prw",
     "cat": "landscapes",
     "name": "Koya Background 03",
-    "url": "https://cdn.koya.gg/gallery/l/wh-r2g7rm.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-ey7prw.jpg"
   },
   {
-    "id": "koya-gallery-n65epw",
+    "id": "koya-gallery-wh-rd7drw",
     "cat": "landscapes",
     "name": "Koya Background 04",
-    "url": "https://cdn.koya.gg/gallery/l/wh-n65epw.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-rd7drw.jpg"
   },
   {
-    "id": "koya-gallery-72rd8e",
+    "id": "koya-gallery-wh-z8p9rj",
     "cat": "landscapes",
     "name": "Koya Background 05",
-    "url": "https://cdn.koya.gg/gallery/l/wh-72rd8e.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-z8p9rj.jpg"
   },
   {
-    "id": "koya-gallery-dgzj9o",
+    "id": "koya-gallery-wh-z887yw",
     "cat": "landscapes",
     "name": "Koya Background 06",
-    "url": "https://cdn.koya.gg/gallery/l/wh-dgzj9o.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-z887yw.jpg"
   },
   {
-    "id": "koya-gallery-l8vp7y",
+    "id": "koya-gallery-wh-yxgmll",
     "cat": "landscapes",
     "name": "Koya Background 07",
-    "url": "https://cdn.koya.gg/gallery/l/wh-l8vp7y.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-yxgmll.jpg"
   },
   {
-    "id": "koya-gallery-e7kpl8",
+    "id": "koya-gallery-wh-wqery6",
     "cat": "landscapes",
     "name": "Koya Background 08",
-    "url": "https://cdn.koya.gg/gallery/l/wh-e7kpl8.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-wqery6.jpg"
   },
   {
-    "id": "koya-gallery-z8wxyy",
+    "id": "koya-gallery-wh-kx98xd",
     "cat": "landscapes",
     "name": "Koya Background 09",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z8wxyy.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/wh-kx98xd.jpg"
   },
   {
-    "id": "koya-gallery-13mk9v",
+    "id": "koya-gallery-es49qwk",
     "cat": "landscapes",
     "name": "Koya Background 10",
-    "url": "https://cdn.koya.gg/gallery/l/wh-13mk9v.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/es49qwK.png"
   },
   {
-    "id": "koya-gallery-5g22q5",
+    "id": "koya-gallery-ubitug8",
     "cat": "landscapes",
     "name": "Koya Background 11",
-    "url": "https://cdn.koya.gg/gallery/l/wh-5g22q5.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/UBITUg8.png"
   },
   {
-    "id": "koya-gallery-0qo2r4",
+    "id": "koya-gallery-y06fe4t",
     "cat": "landscapes",
     "name": "Koya Background 12",
-    "url": "https://cdn.koya.gg/gallery/l/wh-0qo2r4.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/y06fE4T.png"
   },
   {
-    "id": "koya-gallery-x6pl9v",
+    "id": "koya-gallery-vbopkz4",
     "cat": "landscapes",
     "name": "Koya Background 13",
-    "url": "https://cdn.koya.gg/gallery/l/wh-x6pl9v.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/vbOPkZ4.png"
   },
   {
-    "id": "koya-gallery-dp19wl",
+    "id": "koya-gallery-w26rnnb",
     "cat": "landscapes",
     "name": "Koya Background 14",
-    "url": "https://cdn.koya.gg/gallery/l/wh-dp19wl.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/W26rNNb.png"
   },
   {
-    "id": "koya-gallery-2yxp16",
+    "id": "koya-gallery-tb6taxv",
     "cat": "landscapes",
     "name": "Koya Background 15",
-    "url": "https://cdn.koya.gg/gallery/l/wh-2yxp16.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/Tb6TAxv.png"
   },
   {
-    "id": "koya-gallery-x8z9yo",
+    "id": "koya-gallery-qu8klor",
     "cat": "landscapes",
     "name": "Koya Background 16",
-    "url": "https://cdn.koya.gg/gallery/l/wh-x8z9yo.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/QU8KLOr.png"
   },
   {
-    "id": "koya-gallery-6oxgp6",
+    "id": "koya-gallery-qjxbhmj",
     "cat": "landscapes",
     "name": "Koya Background 17",
-    "url": "https://cdn.koya.gg/gallery/l/wh-6oxgp6.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/QJxbHmj.png"
   },
   {
-    "id": "koya-gallery-967zyk",
+    "id": "koya-gallery-vk12jhq",
     "cat": "landscapes",
     "name": "Koya Background 18",
-    "url": "https://cdn.koya.gg/gallery/l/wh-967zyk.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/vk12Jhq.png"
   },
   {
-    "id": "koya-gallery-k7jmg6",
+    "id": "koya-gallery-jh0brcw",
     "cat": "landscapes",
     "name": "Koya Background 19",
-    "url": "https://cdn.koya.gg/gallery/l/wh-k7jmg6.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/jh0brcw.png"
   },
   {
-    "id": "koya-gallery-r7zm17",
+    "id": "koya-gallery-e7wntbc",
     "cat": "landscapes",
     "name": "Koya Background 20",
-    "url": "https://cdn.koya.gg/gallery/l/wh-r7zm17.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/e7wNTbc.png"
   },
   {
-    "id": "koya-gallery-4lgz32",
+    "id": "koya-gallery-epbvrps",
     "cat": "landscapes",
     "name": "Koya Background 21",
-    "url": "https://cdn.koya.gg/gallery/l/wh-4lgz32.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/epBvRPS.png"
   },
   {
-    "id": "koya-gallery-j3qq15",
+    "id": "koya-gallery-gxyyg2d",
     "cat": "landscapes",
     "name": "Koya Background 22",
-    "url": "https://cdn.koya.gg/gallery/l/wh-j3qq15.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/GXyyG2d.png"
   },
   {
-    "id": "koya-gallery-8ovykj",
+    "id": "koya-gallery-pzb54xg",
     "cat": "landscapes",
     "name": "Koya Background 23",
-    "url": "https://cdn.koya.gg/gallery/l/wh-8ovykj.jpg"
-  },
-  {
-    "id": "koya-gallery-p8gp83",
-    "cat": "landscapes",
-    "name": "Koya Background 24",
-    "url": "https://cdn.koya.gg/gallery/l/wh-p8gp83.jpg"
-  },
-  {
-    "id": "koya-gallery-2yoo1m",
-    "cat": "landscapes",
-    "name": "Koya Background 25",
-    "url": "https://cdn.koya.gg/gallery/l/wh-2yoo1m.jpg"
+    "url": "https://cdn.koya.gg/gallery/l/PZb54xG.png"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
