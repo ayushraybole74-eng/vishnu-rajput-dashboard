@@ -836,38 +836,38 @@ const LEVEL_GALLERY=[
   {
     "id": "anime-11",
     "cat": "anime",
-    "name": "Naruto — Classic",
-    "url": "https://images.alphacoders.com/121/thumb-1920-1210208.png"
+    "name": "Naruto — Naruto & Sasuke Clash",
+    "url": "https://images3.alphacoders.com/122/thumb-1920-1229030.jpg"
   },
   {
     "id": "anime-12",
     "cat": "anime",
-    "name": "Naruto — Shippuden",
-    "url": "https://images.alphacoders.com/119/thumb-1920-1195412.jpg"
+    "name": "Naruto — Sage Mode",
+    "url": "https://images6.alphacoders.com/716/thumb-1920-716722.jpg"
   },
   {
     "id": "anime-13",
     "cat": "anime",
-    "name": "Naruto — Kaguya",
-    "url": "https://images.alphacoders.com/133/thumb-1920-1330063.jpg"
+    "name": "Naruto — Naruto and Sasuke",
+    "url": "https://images4.alphacoders.com/606/thumb-1920-606240.png"
   },
   {
     "id": "anime-14",
     "cat": "anime",
-    "name": "Naruto — Sasuke",
-    "url": "https://images.alphacoders.com/438/thumb-1920-438282.jpg"
+    "name": "Naruto — Epic Showdown",
+    "url": "https://images7.alphacoders.com/473/thumb-1920-473136.jpg"
   },
   {
     "id": "anime-15",
     "cat": "anime",
-    "name": "Naruto — Naruto and Boruto Legacy",
-    "url": "https://images.alphacoders.com/987/thumb-1920-987930.png"
+    "name": "Naruto — Sasuke & Naruto",
+    "url": "https://images6.alphacoders.com/944/thumb-1920-944941.jpg"
   },
   {
     "id": "anime-16",
     "cat": "anime",
-    "name": "Naruto — Legacy Wallpaper",
-    "url": "https://images.alphacoders.com/727/thumb-1920-727006.png"
+    "name": "Naruto — Classic Shippuden",
+    "url": "https://images6.alphacoders.com/121/thumb-1920-1210208.png"
   },
   {
     "id": "anime-17",
@@ -932,26 +932,26 @@ const LEVEL_GALLERY=[
   {
     "id": "anime-27",
     "cat": "anime",
-    "name": "Boruto — Next Generations",
-    "url": "https://images.alphacoders.com/881/thumb-1920-881621.jpg"
+    "name": "Boruto — Boruto, Sarada & Mitsuki",
+    "url": "https://images3.alphacoders.com/727/thumb-1920-727044.png"
   },
   {
     "id": "anime-28",
     "cat": "anime",
-    "name": "Boruto — Sarada",
-    "url": "https://images.alphacoders.com/647/thumb-1920-647538.jpg"
+    "name": "Boruto — Next Generation Team",
+    "url": "https://images6.alphacoders.com/817/thumb-1920-817360.png"
   },
   {
     "id": "anime-29",
     "cat": "anime",
-    "name": "Boruto — V2",
-    "url": "https://images.alphacoders.com/922/thumb-1920-922943.jpg"
+    "name": "Boruto — Team Portrait",
+    "url": "https://images8.alphacoders.com/727/thumb-1920-727042.png"
   },
   {
     "id": "anime-30",
     "cat": "anime",
-    "name": "Boruto — Hinata",
-    "url": "https://images.alphacoders.com/793/thumb-1920-793231.jpg"
+    "name": "Boruto — Sarada, Mitsuki & Boruto",
+    "url": "https://images4.alphacoders.com/945/thumb-1920-945466.png"
   },
   {
     "id": "anime-31",
@@ -986,8 +986,8 @@ const LEVEL_GALLERY=[
   {
     "id": "anime-36",
     "cat": "anime",
-    "name": "Boruto — Naruto Next Generations V3",
-    "url": "https://images.alphacoders.com/985/thumb-1920-985785.png"
+    "name": "Boruto — Team Trio",
+    "url": "https://images6.alphacoders.com/833/833621.jpg"
   },
   {
     "id": "anime-37",
