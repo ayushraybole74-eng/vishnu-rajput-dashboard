@@ -402,6 +402,7 @@ function bindGalleryImageFallbacks(root){
  const claimedFallbacks=new Set();
  const direct=x=>x.url&&(x.url.includes('images.unsplash.com')||((x.url.includes('alphacoders.com')||x.url.includes('wallpapersden.com')||x.url.includes('xtrafondos.com'))&&/\.(jpg|jpeg|png|webp)(\?|$)/i.test(x.url)));
  const all=LEVEL_GALLERY.filter(direct);
+ root.querySelectorAll('img[data-gallery-image]').forEach(img=>{if(img.getAttribute('src'))claimedFallbacks.add(img.getAttribute('src'));});
  root.querySelectorAll('img[data-gallery-image]').forEach(img=>{
   const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);if(!item)return;
   const ownIndex=all.findIndex(x=>x.id===item.id);
