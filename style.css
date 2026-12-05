@@ -507,3 +507,14 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 #rank-card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
 #rank-card-live>.rank-avatar,#rank-card-live>.rank-user,#rank-card-live>strong{position:relative;z-index:1;}
 @media(max-width:650px){.level-gallery-meta{flex-direction:column;gap:4px}}
+
+/* Koya-style gallery cards with per-image Discord test action */
+.level-content .level-template-grid{align-items:stretch;}
+.level-template-card{min-width:0;display:flex;flex-direction:column;gap:7px;padding:8px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);}
+.level-template-card .level-template{width:100%;padding:0;border:0;background:transparent;box-shadow:none!important;}
+.level-template-card .level-template.selected .template-art{outline:2px solid var(--accent);outline-offset:2px;}
+.level-template-card .level-template>span:not(.template-art){display:block;padding:2px 2px 0;font-size:12px;line-height:1.3;}
+.level-template-test{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:color-mix(in srgb,var(--accent) 14%,var(--surface-2));color:var(--text);font-size:11px;font-weight:800;cursor:pointer;}
+.level-template-test:hover{border-color:var(--accent);}
+.level-template-test:disabled{opacity:.55;cursor:wait;}
+@media(max-width:800px){.level-content .level-template-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
