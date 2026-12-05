@@ -52,7 +52,7 @@ function getGuildSettings(guildId) {
     dmWelcomeEnabled: false, dmWelcomeMessage: "Welcome to {server}, {user}!", dmWelcomeEmbed: true, dmWelcomeEmbedConfig: {},
     logsEnabled: false, logsChannelId: "", logsEvents: { roleCreate: true, roleDelete: true, roleUpdate: true, memberJoin: true, memberLeave: true, memberUpdate: true, channelCreate: true, channelDelete: true, messageDelete: true, messageUpdate: true },
     kickEnabled: false, kickChannelUrl: "", kickDestinationId: "", kickMessage: "📢 {channel} is live on Kick! {url}",
-    autorolesEnabled: true, autoroleIds: []
+    autorolesEnabled: true, autoroleIds: [], leveling: {enabled:false,template:"aurora",textColor:"#ffffff",xpColor:"#7c8cff",xpBgColor:"#29334a",bgColor:"#182238",font:"Arial",xpRate:1,cooldown:60,message:"🎉 Congratulations {user}! You reached Level {level}!",channelId:"",roleRewards:[],stackRoles:true}, levelingMembers: {}
   };
 }
 function saveGuildSettings(guildId, settings) {
@@ -167,6 +167,7 @@ app.get("/style.css", (req, res) => {
 app.get("/internal/settings", requireBotSecret, (req, res) => {
   res.json(readSettings());
 });
+app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^\d{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const all=readSettings(),g=all[guildId]||getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};all[guildId]=g;writeSettings(all);res.json({ok:true});});
 
 app.get("/auth/discord", (req, res) => {
   const state = crypto.randomBytes(24).toString("hex");
@@ -448,7 +449,8 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "autorolesEnabled") ? {
       autorolesEnabled: Boolean(body.autorolesEnabled), autoroleIds: Array.isArray(body.autoroleIds) ? body.autoroleIds.map(String).slice(0, 20) : []
-    } : {})
+    } : {}),
+    ...(Object.prototype.hasOwnProperty.call(body,"leveling")?{leveling:(()=>{const x=body.leveling||{};return {enabled:x.enabled===true,template:["aurora","sunset","midnight","emerald"].includes(x.template)?x.template:"aurora",textColor:/^#[0-9a-fA-F]{6}$/.test(x.textColor||"")?x.textColor:"#ffffff",xpColor:/^#[0-9a-fA-F]{6}$/.test(x.xpColor||"")?x.xpColor:"#7c8cff",xpBgColor:/^#[0-9a-fA-F]{6}$/.test(x.xpBgColor||"")?x.xpBgColor:"#29334a",bgColor:/^#[0-9a-fA-F]{6}$/.test(x.bgColor||"")?x.bgColor:"#182238",font:["Arial","Georgia","Verdana","Trebuchet MS"].includes(x.font)?x.font:"Arial",xpRate:Math.max(.25,Math.min(3,Number(x.xpRate)||1)),cooldown:Math.max(5,Math.min(300,Number(x.cooldown)||60)),message:String(x.message||"").slice(0,1500),channelId:String(x.channelId||""),roleRewards:Array.isArray(x.roleRewards)?x.roleRewards.slice(0,50).map(r=>({roleId:String(r.roleId||""),level:Math.max(1,Math.min(5000,Number(r.level)||1))})).filter(r=>r.roleId):[],stackRoles:x.stackRoles!==false};})()}: {})
   };
   if (settings.logsEnabled && !settings.logsChannelId) {
     return res.status(400).json({ error: "Choose a logging channel first." });
