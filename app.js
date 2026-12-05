@@ -19,6 +19,7 @@ const moduleInfo = {
  automod:["Auto Moderation","Configure advanced automatic message rules."],
  joinroles:["Join Roles","Configure roles automatically assigned to joining members."],
  logs:["Audit Logs","Choose a channel and record important server activity."],
+ leveling:["Leveling System","Configure XP, rank cards and level-up role rewards."],
  custom:["Custom Commands","Create custom replies and shortcuts for your server. Command execution support is not active yet."]
 };
 const AUTO_RULES=[["spam","Spam","Take actions when a user sends messages too fast."],["channelSpam","Channel spam","Take actions when a user sends messages across multiple channels too fast."],["repeated","Repeated messages","Take actions when a user sends the same message multiple times."],["characters","Characters","Take actions when a user sends messages with too many characters."],["mentions","Mentions","Take actions when a user mentions too many users in a short time."],["attachments","Attachments","Take actions when a user sends too many attachments in a short time."],["emojis","Emojis","Take actions when a user sends too many emojis in a short time."],["lines","Message lines","Take actions when a user sends too many message lines (large messages) in a short time."],["caps","Capitalization","Take actions when a user's message has too many capitalized letters."],["words","Words","Take actions when a user's message includes certain words."],["links","Links","Block URLs, website links and Discord invite links."]];
@@ -90,14 +91,14 @@ async function api(url, options={}) {
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
- $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social","logs"].includes(page));
+ $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social","logs","leveling"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
   $("botprofile-page").classList.toggle("hidden",page!=="botprofile");
-  $("social-page").classList.toggle("hidden",page!=="social");$("logs-page")?.classList.toggle("hidden",page!=="logs");
- const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":moduleInfo[page]?.[0]||"Overview";
+  $("social-page").classList.toggle("hidden",page!=="social");$("logs-page")?.classList.toggle("hidden",page!=="logs");$("leveling-page")?.classList.toggle("hidden",page!=="leveling");
+ const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":page==="leveling"?"Leveling System":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
@@ -124,7 +125,7 @@ $("automod-back").addEventListener("click",showServerSelection);
 $("goodbye-back").addEventListener("click",showServerSelection);
 $("autoroles-back").addEventListener("click",showServerSelection);
 $("profile-back").addEventListener("click",showServerSelection);
-$("social-back").addEventListener("click",showServerSelection);$("logs-back")?.addEventListener("click",showServerSelection);
+$("social-back").addEventListener("click",showServerSelection);$("logs-back")?.addEventListener("click",showServerSelection);$("leveling-back")?.addEventListener("click",showServerSelection);
 $("refresh").addEventListener("click",loadGuilds);
 $("refresh-servers-select").addEventListener("click",loadGuilds);
 function renderTopGuildMenu(){
@@ -227,7 +228,7 @@ async function openGuildInternal(id){
  autoRuleState=base.automodRules||{};renderAutoModRules(autoRuleState);
  $("goodbye-enabled").checked=!!base.goodbyeEnabled;
  $("goodbye-message").value=base.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
- $("goodbye-embed").checked=base.goodbyeEmbed!==false;fillGoodbyeFields(base.goodbyeImageConfig||{});fillDMWelcome(base);fillLogs(base);
+ $("goodbye-embed").checked=base.goodbyeEmbed!==false;fillGoodbyeFields(base.goodbyeImageConfig||{});fillDMWelcome(base);fillLogs(base);fillLeveling(base);
  $("autoroles-enabled").checked=!!base.autorolesEnabled;
  $("join-wait-screening").checked=base.joinWaitScreening!==false;
  $("join-delay-enabled").checked=!!base.joinDelayEnabled;
@@ -260,6 +261,7 @@ async function openGuildInternal(id){
     Array.isArray(channelPayload?.data)?channelPayload.data:
     Array.isArray(channelPayload?.data?.channels)?channelPayload.data.channels:[];
   const roles=results[2].status==="fulfilled"?(Array.isArray(results[2].value)?results[2].value:(Array.isArray(results[2].value.roles)?results[2].value.roles:[])):[];
+  levelRoleCatalog=roles.filter(r=>r&&r.id&&r.name);const rolePick=$("level-role-select");if(rolePick)rolePick.innerHTML='<option value="">Choose a role</option>'+levelRoleCatalog.map(r=>'<option value="'+escapeHtml(r.id)+'">'+escapeHtml(r.name)+'</option>').join("");
   if(channelResult.status==="rejected")console.error("Channel list failed:",channelResult.reason);
   $("welcome-enabled").checked=!!settings.welcomeEnabled;
   $("welcome-message").value=settings.welcomeMessage||"Welcome {user} to **{server}**! You are member #{count}.";
@@ -309,7 +311,8 @@ async function openGuildInternal(id){
    $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
    $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
    $("goodbye-embed").checked=settings.goodbyeEmbed!==false;fillGoodbyeFields(settings.goodbyeImageConfig||{});fillDMWelcome(settings);fillLogs(settings);
-   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);fillChannelSelect("logs-channel",settings.logsChannelId);fillChannelSelect("kick-destination",settings.kickDestinationId);
+   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);fillChannelSelect("logs-channel",settings.logsChannelId);
+   fillChannelSelect("level-channel",settings.leveling?.channelId||"");fillChannelSelect("kick-destination",settings.kickDestinationId);
    $("youtube-enabled").checked=!!settings.youtubeEnabled;
    $("youtube-channel-url").value=settings.youtubeChannelUrl||"";
    $("youtube-destination").value=settings.youtubeDestinationId||"";
@@ -568,6 +571,20 @@ function updateDMPreview(){
  $("dm-preview-footer").textContent=render($("dm-welcome-footer").value||selectedGuild?.name||"Your Server");
  for(const [id,source] of [["dm-preview-image","dm-welcome-image"],["dm-preview-thumb","dm-welcome-thumbnail"]]){const el=$(id),url=render($(source).value||""),ok=/^https?:\/\//i.test(url);el.classList.toggle("hidden",!ok);if(ok&&el.src!==url)el.src=url;}
 }
+
+let levelRewardRows=[],levelRoleCatalog=[];
+function levelColors(t){return {aurora:["#182d5c","#7353bd"],sunset:["#8e3e61","#ed9a4d"],midnight:["#101827","#34445d"],emerald:["#07534e","#30a878"]}[t]||["#182d5c","#7353bd"];}
+function updateLevelPreview(){const t=document.querySelector("[data-template].selected")?.dataset.template||"aurora",g=levelColors(t),card=$("rank-card-live");if(!card)return;card.style.background="linear-gradient(120deg,"+g[0]+","+g[1]+")";card.style.color=$("level-text-color").value;card.style.fontFamily=$("level-font").value;card.querySelector(".rank-xp-track").style.background=$("level-xp-bg-color").value;card.querySelector(".rank-xp-track span").style.background=$("level-xp-color").value;}
+function renderLevelRewards(){const host=$("level-role-list");if(!host)return;host.innerHTML=levelRewardRows.length?levelRewardRows.map((r,n)=>{const role=levelRoleCatalog.find(x=>String(x.id)===r.roleId);return '<div class="level-role-item"><span><b>'+escapeHtml(role?.name||"Unknown role")+'</b><small>Unlocks at Level '+r.level+'</small></span><button type="button" data-remove-level-role="'+n+'">×</button></div>';}).join(""):'<p class="preview-note">No level rewards added.</p>';host.querySelectorAll("[data-remove-level-role]").forEach(x=>x.addEventListener("click",()=>{levelRewardRows.splice(Number(x.dataset.removeLevelRole),1);renderLevelRewards();}));}
+function fillLeveling(s={}){const x=s.leveling||{};$("leveling-enabled").checked=!!x.enabled;$("level-message").value=x.message||"🎉 Congratulations {user}! You reached **Level {level}**!";$("level-xp-rate").value=x.xpRate||1;$("level-xp-rate-value").textContent="×"+Number($("level-xp-rate").value).toFixed(2);$("level-cooldown").value=x.cooldown||60;$("level-stack-roles").checked=x.stackRoles!==false;$("level-text-color").value=x.textColor||"#ffffff";$("level-xp-color").value=x.xpColor||"#7c8cff";$("level-xp-bg-color").value=x.xpBgColor||"#29334a";$("level-bg-color").value=x.bgColor||"#182238";$("level-font").value=x.font||"Arial";levelRewardRows=Array.isArray(x.roleRewards)?x.roleRewards.map(r=>({roleId:String(r.roleId),level:Number(r.level)})):[];document.querySelectorAll("[data-template]").forEach(z=>z.classList.toggle("selected",z.dataset.template===(x.template||"aurora")));renderLevelRewards();updateLevelPreview();}
+function readLeveling(){return {enabled:$("leveling-enabled").checked,template:document.querySelector("[data-template].selected")?.dataset.template||"aurora",textColor:$("level-text-color").value,xpColor:$("level-xp-color").value,xpBgColor:$("level-xp-bg-color").value,bgColor:$("level-bg-color").value,font:$("level-font").value,message:$("level-message").value,channelId:$("level-channel").value,xpRate:Number($("level-xp-rate").value)||1,cooldown:Number($("level-cooldown").value)||60,roleRewards:levelRewardRows,stackRoles:$("level-stack-roles").checked};}
+document.querySelectorAll("[data-ltab]").forEach(x=>x.addEventListener("click",()=>{document.querySelectorAll("[data-ltab]").forEach(y=>y.classList.toggle("active",x===y));document.querySelectorAll("[data-lpanel]").forEach(y=>y.classList.toggle("hidden",y.dataset.lpanel!==x.dataset.ltab));}));
+document.querySelectorAll("[data-template]").forEach(x=>x.addEventListener("click",()=>{document.querySelectorAll("[data-template]").forEach(y=>y.classList.toggle("selected",x===y));updateLevelPreview();}));
+["level-text-color","level-xp-color","level-xp-bg-color","level-bg-color","level-font"].forEach(x=>$(x)?.addEventListener("input",updateLevelPreview));
+$("level-xp-rate")?.addEventListener("input",()=>$("level-xp-rate-value").textContent="×"+Number($("level-xp-rate").value).toFixed(2));
+$("add-level-role")?.addEventListener("click",()=>{const roleId=$("level-role-select").value,level=Number($("level-role-number").value);if(!roleId||!Number.isInteger(level)||level<1)return alert("Choose a role and valid level.");if(levelRewardRows.some(x=>x.roleId===roleId))return alert("This role is already assigned.");levelRewardRows.push({roleId,level});renderLevelRewards();});
+$("save-leveling")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leveling-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/settings",{method:"PUT",body:JSON.stringify({leveling:readLeveling()})});s.textContent="Leveling settings saved.";}catch(e){s.textContent=e.message;}});
+
 function fillLogs(settings={}){
  $("logs-enabled").checked=!!settings.logsEnabled;
  const events=settings.logsEvents||{};
