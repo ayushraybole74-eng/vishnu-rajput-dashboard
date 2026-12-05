@@ -769,66 +769,6 @@ const LEVEL_GALLERY=[
     ]
   },
   {
-    "id": "anime-01",
-    "cat": "anime",
-    "name": "Demon Slayer — Tanjiro",
-    "url": "https://images.wallpapersden.com/image/download/demon-slayer-tanjirou-kamado_a2tsa2uUmZqaraWkpJRnamtlrWZpaWU.jpg"
-  },
-  {
-    "id": "anime-02",
-    "cat": "anime",
-    "name": "Demon Slayer — Nezuko",
-    "url": "https://images.wallpapersden.com/image/download/nezuko-demon-slayer_bGllZWqUmZqaraWkpJRmbmdlrWZlbWU.jpg"
-  },
-  {
-    "id": "anime-03",
-    "cat": "anime",
-    "name": "Demon Slayer — Rengoku",
-    "url": "https://images.wallpapersden.com/image/download/kyojuro-rengoku-demon-slayer_a21oaWmUmZqaraWkpJRmbmdlrWZlbWU.jpg"
-  },
-  {
-    "id": "anime-04",
-    "cat": "anime",
-    "name": "Demon Slayer — Shinobu",
-    "url": "https://images.wallpapersden.com/image/download/demon-slayer-shinobu-minimalist_bGtoaG2UmZqaraWkpJRmbmdlrWZlbWU.jpg"
-  },
-  {
-    "id": "anime-05",
-    "cat": "anime",
-    "name": "Demon Slayer — Giyu",
-    "url": "https://images.wallpapersden.com/image/download/giyuu-tomioka-demon-slayer_bGZqZ2uUmZqaraWkpJRmbmdlrWZlbWU.jpg"
-  },
-  {
-    "id": "anime-06",
-    "cat": "anime",
-    "name": "Demon Slayer — Rui",
-    "url": "https://images.wallpapersden.com/image/download/demon-slayer-rui_a21oammUmZqaraWkpJRmbmdlrWZlbWU.jpg"
-  },
-  {
-    "id": "anime-07",
-    "cat": "anime",
-    "name": "Demon Slayer — Team",
-    "url": "https://images.wallpapersden.com/image/download/demon-slayer-team_a2xpbWeUmZqaraWkpJRmbmdlrWZlbWU.jpg"
-  },
-  {
-    "id": "anime-08",
-    "cat": "anime",
-    "name": "Demon Slayer — Akaza",
-    "url": "https://images.alphacoders.com/141/thumb-1920-1414877.jpg"
-  },
-  {
-    "id": "anime-09",
-    "cat": "anime",
-    "name": "Demon Slayer — Castle",
-    "url": "https://images.alphacoders.com/136/thumb-1920-1362956.jpg"
-  },
-  {
-    "id": "anime-10",
-    "cat": "anime",
-    "name": "Demon Slayer — Artwork",
-    "url": "https://images.alphacoders.com/136/thumb-1920-1362372.jpg"
-  },
-  {
     "id": "anime-11",
     "cat": "anime",
     "name": "Naruto — Naruto & Sasuke Clash",
@@ -865,66 +805,6 @@ const LEVEL_GALLERY=[
     "url": "https://images6.alphacoders.com/121/thumb-1920-1210208.png"
   },
   {
-    "id": "anime-17",
-    "cat": "anime",
-    "name": "Attack on Titan — Eren",
-    "url": "https://images.alphacoders.com/936/thumb-1920-936371.jpg"
-  },
-  {
-    "id": "anime-18",
-    "cat": "anime",
-    "name": "Attack on Titan — Levi",
-    "url": "https://images.alphacoders.com/612/thumb-1920-612515.jpg"
-  },
-  {
-    "id": "anime-19",
-    "cat": "anime",
-    "name": "Attack on Titan — Squad",
-    "url": "https://images.alphacoders.com/728/thumb-1920-728021.jpg"
-  },
-  {
-    "id": "anime-20",
-    "cat": "anime",
-    "name": "Attack on Titan — Heroes",
-    "url": "https://images.alphacoders.com/833/thumb-1920-833010.jpg"
-  },
-  {
-    "id": "anime-21",
-    "cat": "anime",
-    "name": "Jujutsu Kaisen — Gojo",
-    "url": "https://images.alphacoders.com/132/thumb-1920-1329806.jpeg"
-  },
-  {
-    "id": "anime-22",
-    "cat": "anime",
-    "name": "Jujutsu Kaisen — Team",
-    "url": "https://images.alphacoders.com/114/thumb-1920-1144138.jpg"
-  },
-  {
-    "id": "anime-23",
-    "cat": "anime",
-    "name": "Jujutsu Kaisen — Yuta",
-    "url": "https://images.alphacoders.com/140/thumb-1920-1407514.jpg"
-  },
-  {
-    "id": "anime-24",
-    "cat": "anime",
-    "name": "Jujutsu Kaisen — Yuji",
-    "url": "https://images.alphacoders.com/127/thumb-1920-1274000.jpg"
-  },
-  {
-    "id": "anime-25",
-    "cat": "anime",
-    "name": "Jujutsu Kaisen — Gojo Night",
-    "url": "https://images.alphacoders.com/132/thumb-1920-1329802.jpg"
-  },
-  {
-    "id": "anime-26",
-    "cat": "anime",
-    "name": "Jujutsu Kaisen — Trio",
-    "url": "https://images.alphacoders.com/140/thumb-1920-1407515.jpg"
-  },
-  {
     "id": "anime-27",
     "cat": "anime",
     "name": "Boruto — Boruto, Sarada & Mitsuki",
@@ -949,1072 +829,10 @@ const LEVEL_GALLERY=[
     "url": "https://images4.alphacoders.com/945/thumb-1920-945466.png"
   },
   {
-    "id": "anime-31",
-    "cat": "anime",
-    "name": "One Punch Man — Saitama",
-    "url": "https://images3.alphacoders.com/654/thumb-1920-654232.jpg"
-  },
-  {
-    "id": "anime-32",
-    "cat": "anime",
-    "name": "One Punch Man — Saitama Action",
-    "url": "https://images.alphacoders.com/741/thumb-1920-741091.jpg"
-  },
-  {
-    "id": "anime-33",
-    "cat": "anime",
-    "name": "My Hero Academia — Heroes",
-    "url": "https://images5.alphacoders.com/809/thumb-1920-809101.png"
-  },
-  {
-    "id": "anime-34",
-    "cat": "anime",
-    "name": "Chainsaw Man — Denji",
-    "url": "https://images6.alphacoders.com/134/thumb-1920-1345656.png"
-  },
-  {
-    "id": "anime-35",
-    "cat": "anime",
-    "name": "Bleach — Thousand Year Blood War",
-    "url": "https://images.alphacoders.com/132/thumb-1920-1323303.jpg"
-  },
-  {
     "id": "anime-36",
     "cat": "anime",
     "name": "Boruto — Team Trio",
     "url": "https://images6.alphacoders.com/833/833621.jpg"
-  },
-  {
-    "id": "anime-37",
-    "cat": "anime",
-    "name": "One Piece — Straw Hat Crew",
-    "url": "https://images2.alphacoders.com/851/thumb-1920-851045.jpg"
-  },
-  {
-    "id": "anime-38",
-    "cat": "anime",
-    "name": "One Piece — Monkey D. Luffy",
-    "url": "https://images8.alphacoders.com/141/thumb-1920-1410871.jpg"
-  },
-  {
-    "id": "anime-39",
-    "cat": "anime",
-    "name": "One Piece — Crew Adventure",
-    "url": "https://images.alphacoders.com/851/thumb-1920-851040.jpg"
-  },
-  {
-    "id": "anime-40",
-    "cat": "anime",
-    "name": "One Piece — Luffy Gear 5",
-    "url": "https://images.alphacoders.com/139/thumb-1920-1392304.jpg"
-  },
-  {
-    "id": "movies-01",
-    "cat": "movies",
-    "name": "Cinema Seats",
-    "url": "https://images.unsplash.com/photo-1489599849927-2ee91c9c9a57?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-02",
-    "cat": "movies",
-    "name": "Film Projector",
-    "url": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-03",
-    "cat": "movies",
-    "name": "Movie Night",
-    "url": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-04",
-    "cat": "movies",
-    "name": "Cinema Screen",
-    "url": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-05",
-    "cat": "movies",
-    "name": "Premiere Lights",
-    "url": "https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-06",
-    "cat": "movies",
-    "name": "Movie Camera",
-    "url": "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-07",
-    "cat": "movies",
-    "name": "Film Reel",
-    "url": "https://images.unsplash.com/photo-1440404653325-ab127d49?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-08",
-    "cat": "movies",
-    "name": "Theatre",
-    "url": "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-09",
-    "cat": "movies",
-    "name": "Spotlight",
-    "url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-10",
-    "cat": "movies",
-    "name": "Director Chair",
-    "url": "https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-11",
-    "cat": "movies",
-    "name": "Camera Lens",
-    "url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-12",
-    "cat": "movies",
-    "name": "Red Carpet",
-    "url": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-13",
-    "cat": "movies",
-    "name": "Stage Lights",
-    "url": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-14",
-    "cat": "movies",
-    "name": "Film Studio",
-    "url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-15",
-    "cat": "movies",
-    "name": "Old Cinema",
-    "url": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-16",
-    "cat": "movies",
-    "name": "Screening Room",
-    "url": "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-17",
-    "cat": "movies",
-    "name": "Movie Poster Wall",
-    "url": "https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-18",
-    "cat": "movies",
-    "name": "Cinema Architecture",
-    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-19",
-    "cat": "movies",
-    "name": "Movie Set",
-    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-20",
-    "cat": "movies",
-    "name": "Studio Spotlight",
-    "url": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-21",
-    "cat": "movies",
-    "name": "Film Night",
-    "url": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-01",
-    "cat": "space",
-    "name": "Nebula",
-    "url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-02",
-    "cat": "space",
-    "name": "Galaxy",
-    "url": "https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-03",
-    "cat": "space",
-    "name": "Earth From Space",
-    "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-04",
-    "cat": "space",
-    "name": "Astronaut",
-    "url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-05",
-    "cat": "space",
-    "name": "Milky Way",
-    "url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-06",
-    "cat": "space",
-    "name": "Deep Space",
-    "url": "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-07",
-    "cat": "space",
-    "name": "Planet",
-    "url": "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-08",
-    "cat": "space",
-    "name": "Moon",
-    "url": "https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-09",
-    "cat": "space",
-    "name": "Earth",
-    "url": "https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-10",
-    "cat": "space",
-    "name": "Starfield",
-    "url": "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-11",
-    "cat": "space",
-    "name": "Cosmos",
-    "url": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-12",
-    "cat": "space",
-    "name": "Night Sky",
-    "url": "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-13",
-    "cat": "space",
-    "name": "Stars",
-    "url": "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-14",
-    "cat": "space",
-    "name": "Space Nebula",
-    "url": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "space-15",
-    "cat": "space",
-    "name": "Solar System",
-    "url": "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-01",
-    "cat": "discord",
-    "name": "Purple Neon",
-    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-02",
-    "cat": "discord",
-    "name": "Neon Grid",
-    "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-03",
-    "cat": "discord",
-    "name": "Cyber Blue",
-    "url": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-04",
-    "cat": "discord",
-    "name": "RGB Lights",
-    "url": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-05",
-    "cat": "discord",
-    "name": "Cyber Room",
-    "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-06",
-    "cat": "discord",
-    "name": "Tech Glow",
-    "url": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-07",
-    "cat": "discord",
-    "name": "LED Setup",
-    "url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-08",
-    "cat": "discord",
-    "name": "Gaming Desk",
-    "url": "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-09",
-    "cat": "discord",
-    "name": "Computer Setup",
-    "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "discord-10",
-    "cat": "discord",
-    "name": "RGB Keyboard",
-    "url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-01",
-    "cat": "landscapes",
-    "name": "Mountain Sunset",
-    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-02",
-    "cat": "landscapes",
-    "name": "Forest Stream",
-    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-03",
-    "cat": "landscapes",
-    "name": "Ocean View",
-    "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-04",
-    "cat": "landscapes",
-    "name": "Alpine Lake",
-    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-05",
-    "cat": "landscapes",
-    "name": "Green Valley",
-    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-06",
-    "cat": "landscapes",
-    "name": "Wildlife Hills",
-    "url": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-07",
-    "cat": "landscapes",
-    "name": "Deep Forest",
-    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-08",
-    "cat": "landscapes",
-    "name": "Snow Mountains",
-    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-09",
-    "cat": "landscapes",
-    "name": "Sunrise Meadow",
-    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-10",
-    "cat": "landscapes",
-    "name": "Autumn Woods",
-    "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-11",
-    "cat": "landscapes",
-    "name": "Sakura View",
-    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-12",
-    "cat": "landscapes",
-    "name": "Desert Dunes",
-    "url": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-13",
-    "cat": "landscapes",
-    "name": "Coastal Cliffs",
-    "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-14",
-    "cat": "landscapes",
-    "name": "Waterfall",
-    "url": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-15",
-    "cat": "landscapes",
-    "name": "River Valley",
-    "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "landscapes-16",
-    "cat": "landscapes",
-    "name": "Golden Field",
-    "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-01",
-    "cat": "games",
-    "name": "Gaming Arena",
-    "url": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-02",
-    "cat": "games",
-    "name": "Game Controller",
-    "url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-03",
-    "cat": "games",
-    "name": "Retro Arcade",
-    "url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-04",
-    "cat": "games",
-    "name": "Gaming Setup",
-    "url": "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-05",
-    "cat": "games",
-    "name": "PC Gaming",
-    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-06",
-    "cat": "games",
-    "name": "Console Setup",
-    "url": "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-07",
-    "cat": "games",
-    "name": "Arcade Lights",
-    "url": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-08",
-    "cat": "games",
-    "name": "Gaming Keyboard",
-    "url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-09",
-    "cat": "games",
-    "name": "Controller Closeup",
-    "url": "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "games-10",
-    "cat": "games",
-    "name": "VR Gaming",
-    "url": "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-01",
-    "cat": "fantasy",
-    "name": "Enchanted Forest",
-    "url": "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-02",
-    "cat": "fantasy",
-    "name": "Magic Castle",
-    "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-03",
-    "cat": "fantasy",
-    "name": "Dragon Realm",
-    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-04",
-    "cat": "fantasy",
-    "name": "Mystic Valley",
-    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-05",
-    "cat": "fantasy",
-    "name": "Fantasy Mountain",
-    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-06",
-    "cat": "fantasy",
-    "name": "Moonlit Forest",
-    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-07",
-    "cat": "fantasy",
-    "name": "Magic Sky",
-    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-08",
-    "cat": "fantasy",
-    "name": "Crystal Lake",
-    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-09",
-    "cat": "fantasy",
-    "name": "Golden Kingdom",
-    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-10",
-    "cat": "fantasy",
-    "name": "Fairytale Garden",
-    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-11",
-    "cat": "fantasy",
-    "name": "Fantasy River",
-    "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-12",
-    "cat": "fantasy",
-    "name": "Elven Forest",
-    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "fantasy-13",
-    "cat": "fantasy",
-    "name": "Fantasy Aurora",
-    "url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "cute-01",
-    "cat": "cute",
-    "name": "Sakura Meadow",
-    "url": "https://www.xtrafondos.com/wallpapers/gran-vista-a-paisaje-anime-de-primavera-13854.jpg"
-  },
-  {
-    "id": "cute-02",
-    "cat": "cute",
-    "name": "Pastel Clouds",
-    "url": "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "cute-03",
-    "cat": "cute",
-    "name": "Pink Dream",
-    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "cute-04",
-    "cat": "cute",
-    "name": "Flower Garden",
-    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "cute-05",
-    "cat": "cute",
-    "name": "Soft Sunrise",
-    "url": "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1200&q=85"
-  },
-  {
-    "id": "movies-extra-1",
-    "cat": "movies",
-    "name": "Movie Cinema Film 1",
-    "url": "https://loremflickr.com/1200/360/movie%20cinema%20film?lock=movies-1"
-  },
-  {
-    "id": "movies-extra-2",
-    "cat": "movies",
-    "name": "Movie Cinema Film 2",
-    "url": "https://loremflickr.com/1200/360/movie%20cinema%20film?lock=movies-2"
-  },
-  {
-    "id": "movies-extra-3",
-    "cat": "movies",
-    "name": "Movie Cinema Film 3",
-    "url": "https://loremflickr.com/1200/360/movie%20cinema%20film?lock=movies-3"
-  },
-  {
-    "id": "space-extra-1",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 1",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-1"
-  },
-  {
-    "id": "space-extra-2",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 2",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-2"
-  },
-  {
-    "id": "space-extra-3",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 3",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-3"
-  },
-  {
-    "id": "space-extra-4",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 4",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-4"
-  },
-  {
-    "id": "space-extra-5",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 5",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-5"
-  },
-  {
-    "id": "space-extra-6",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 6",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-6"
-  },
-  {
-    "id": "space-extra-7",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 7",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-7"
-  },
-  {
-    "id": "space-extra-8",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 8",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-8"
-  },
-  {
-    "id": "space-extra-9",
-    "cat": "space",
-    "name": "Space Galaxy Nebula Planets 9",
-    "url": "https://loremflickr.com/1200/360/space%20galaxy%20nebula%20planets?lock=space-9"
-  },
-  {
-    "id": "discord-extra-1",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 1",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-1"
-  },
-  {
-    "id": "discord-extra-2",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 2",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-2"
-  },
-  {
-    "id": "discord-extra-3",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 3",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-3"
-  },
-  {
-    "id": "discord-extra-4",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 4",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-4"
-  },
-  {
-    "id": "discord-extra-5",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 5",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-5"
-  },
-  {
-    "id": "discord-extra-6",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 6",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-6"
-  },
-  {
-    "id": "discord-extra-7",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 7",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-7"
-  },
-  {
-    "id": "discord-extra-8",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 8",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-8"
-  },
-  {
-    "id": "discord-extra-9",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 9",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-9"
-  },
-  {
-    "id": "discord-extra-10",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 10",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-10"
-  },
-  {
-    "id": "discord-extra-11",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 11",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-11"
-  },
-  {
-    "id": "discord-extra-12",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 12",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-12"
-  },
-  {
-    "id": "discord-extra-13",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 13",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-13"
-  },
-  {
-    "id": "discord-extra-14",
-    "cat": "discord",
-    "name": "Neon Cyber Digital 14",
-    "url": "https://loremflickr.com/1200/360/neon%20cyber%20digital?lock=discord-14"
-  },
-  {
-    "id": "landscapes-extra-1",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 1",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-1"
-  },
-  {
-    "id": "landscapes-extra-2",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 2",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-2"
-  },
-  {
-    "id": "landscapes-extra-3",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 3",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-3"
-  },
-  {
-    "id": "landscapes-extra-4",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 4",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-4"
-  },
-  {
-    "id": "landscapes-extra-5",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 5",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-5"
-  },
-  {
-    "id": "landscapes-extra-6",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 6",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-6"
-  },
-  {
-    "id": "landscapes-extra-7",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 7",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-7"
-  },
-  {
-    "id": "landscapes-extra-8",
-    "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 8",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-8"
-  },
-  {
-    "id": "games-extra-1",
-    "cat": "games",
-    "name": "Gaming Video Game Console 1",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-1"
-  },
-  {
-    "id": "games-extra-2",
-    "cat": "games",
-    "name": "Gaming Video Game Console 2",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-2"
-  },
-  {
-    "id": "games-extra-3",
-    "cat": "games",
-    "name": "Gaming Video Game Console 3",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-3"
-  },
-  {
-    "id": "games-extra-4",
-    "cat": "games",
-    "name": "Gaming Video Game Console 4",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-4"
-  },
-  {
-    "id": "games-extra-5",
-    "cat": "games",
-    "name": "Gaming Video Game Console 5",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-5"
-  },
-  {
-    "id": "games-extra-6",
-    "cat": "games",
-    "name": "Gaming Video Game Console 6",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-6"
-  },
-  {
-    "id": "games-extra-7",
-    "cat": "games",
-    "name": "Gaming Video Game Console 7",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-7"
-  },
-  {
-    "id": "games-extra-8",
-    "cat": "games",
-    "name": "Gaming Video Game Console 8",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-8"
-  },
-  {
-    "id": "games-extra-9",
-    "cat": "games",
-    "name": "Gaming Video Game Console 9",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-9"
-  },
-  {
-    "id": "games-extra-10",
-    "cat": "games",
-    "name": "Gaming Video Game Console 10",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-10"
-  },
-  {
-    "id": "games-extra-11",
-    "cat": "games",
-    "name": "Gaming Video Game Console 11",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-11"
-  },
-  {
-    "id": "games-extra-12",
-    "cat": "games",
-    "name": "Gaming Video Game Console 12",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-12"
-  },
-  {
-    "id": "games-extra-13",
-    "cat": "games",
-    "name": "Gaming Video Game Console 13",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-13"
-  },
-  {
-    "id": "games-extra-14",
-    "cat": "games",
-    "name": "Gaming Video Game Console 14",
-    "url": "https://loremflickr.com/1200/360/gaming%20video%20game%20console?lock=games-14"
-  },
-  {
-    "id": "fantasy-extra-1",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 1",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-1"
-  },
-  {
-    "id": "fantasy-extra-2",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 2",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-2"
-  },
-  {
-    "id": "fantasy-extra-3",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 3",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-3"
-  },
-  {
-    "id": "fantasy-extra-4",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 4",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-4"
-  },
-  {
-    "id": "fantasy-extra-5",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 5",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-5"
-  },
-  {
-    "id": "fantasy-extra-6",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 6",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-6"
-  },
-  {
-    "id": "fantasy-extra-7",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 7",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-7"
-  },
-  {
-    "id": "fantasy-extra-8",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 8",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-8"
-  },
-  {
-    "id": "fantasy-extra-9",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 9",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-9"
-  },
-  {
-    "id": "fantasy-extra-10",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 10",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-10"
-  },
-  {
-    "id": "fantasy-extra-11",
-    "cat": "fantasy",
-    "name": "Fantasy Castle Magical Forest 11",
-    "url": "https://loremflickr.com/1200/360/fantasy%20castle%20magical%20forest?lock=fantasy-11"
-  },
-  {
-    "id": "cute-extra-1",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 1",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-1"
-  },
-  {
-    "id": "cute-extra-2",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 2",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-2"
-  },
-  {
-    "id": "cute-extra-3",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 3",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-3"
-  },
-  {
-    "id": "cute-extra-4",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 4",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-4"
-  },
-  {
-    "id": "cute-extra-5",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 5",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-5"
-  },
-  {
-    "id": "cute-extra-6",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 6",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-6"
-  },
-  {
-    "id": "cute-extra-7",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 7",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-7"
-  },
-  {
-    "id": "cute-extra-8",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 8",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-8"
-  },
-  {
-    "id": "cute-extra-9",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 9",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-9"
-  },
-  {
-    "id": "cute-extra-10",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 10",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-10"
-  },
-  {
-    "id": "cute-extra-11",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 11",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-11"
-  },
-  {
-    "id": "cute-extra-12",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 12",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-12"
-  },
-  {
-    "id": "cute-extra-13",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 13",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-13"
-  },
-  {
-    "id": "cute-extra-14",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 14",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-14"
-  },
-  {
-    "id": "cute-extra-15",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 15",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-15"
-  },
-  {
-    "id": "cute-extra-16",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 16",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-16"
-  },
-  {
-    "id": "cute-extra-17",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 17",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-17"
-  },
-  {
-    "id": "cute-extra-18",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 18",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-18"
-  },
-  {
-    "id": "cute-extra-19",
-    "cat": "cute",
-    "name": "Pastel Flowers Cute Sakura 19",
-    "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-19"
   },
   {
     "id": "gradient-16",
@@ -2107,142 +925,196 @@ const LEVEL_GALLERY=[
     ]
   },
   {
-    "id": "koya-gallery-wh-l8v3ey",
-    "cat": "landscapes",
-    "name": "Koya Background 01",
-    "url": "https://cdn.koya.gg/gallery/l/wh-l8v3ey.jpg"
+    "id": "koya-tv-01",
+    "cat": "movies",
+    "name": "Koya TV Background 01",
+    "url": "https://cdn.koya.gg/gallery/l/tv-1505-0.jpg"
   },
   {
-    "id": "koya-gallery-wh-3lp2md",
-    "cat": "landscapes",
-    "name": "Koya Background 02",
-    "url": "https://cdn.koya.gg/gallery/l/wh-3lp2md.jpg"
+    "id": "koya-tv-02",
+    "cat": "movies",
+    "name": "Koya TV Background 02",
+    "url": "https://cdn.koya.gg/gallery/l/tv-919-0.jpg"
   },
   {
-    "id": "koya-gallery-wh-ey7prw",
-    "cat": "landscapes",
-    "name": "Koya Background 03",
-    "url": "https://cdn.koya.gg/gallery/l/wh-ey7prw.jpg"
+    "id": "koya-tv-03",
+    "cat": "movies",
+    "name": "Koya TV Background 03",
+    "url": "https://cdn.koya.gg/gallery/l/tv-919-1.jpg"
   },
   {
-    "id": "koya-gallery-wh-rd7drw",
-    "cat": "landscapes",
-    "name": "Koya Background 04",
-    "url": "https://cdn.koya.gg/gallery/l/wh-rd7drw.jpg"
+    "id": "koya-tv-04",
+    "cat": "movies",
+    "name": "Koya TV Background 04",
+    "url": "https://cdn.koya.gg/gallery/l/tv-41469-0.jpg"
   },
   {
-    "id": "koya-gallery-wh-z8p9rj",
-    "cat": "landscapes",
-    "name": "Koya Background 05",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z8p9rj.jpg"
+    "id": "koya-tv-05",
+    "cat": "movies",
+    "name": "Koya TV Background 05",
+    "url": "https://cdn.koya.gg/gallery/l/tv-41469-1.jpg"
   },
   {
-    "id": "koya-gallery-wh-z887yw",
-    "cat": "landscapes",
-    "name": "Koya Background 06",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z887yw.jpg"
+    "id": "koya-tv-06",
+    "cat": "movies",
+    "name": "Koya TV Background 06",
+    "url": "https://cdn.koya.gg/gallery/l/tv-48450-0.jpg"
   },
   {
-    "id": "koya-gallery-wh-yxgmll",
-    "cat": "landscapes",
-    "name": "Koya Background 07",
-    "url": "https://cdn.koya.gg/gallery/l/wh-yxgmll.jpg"
+    "id": "koya-tv-07",
+    "cat": "movies",
+    "name": "Koya TV Background 07",
+    "url": "https://cdn.koya.gg/gallery/l/tv-48450-1.jpg"
   },
   {
-    "id": "koya-gallery-wh-wqery6",
-    "cat": "landscapes",
-    "name": "Koya Background 08",
-    "url": "https://cdn.koya.gg/gallery/l/wh-wqery6.jpg"
+    "id": "koya-tv-08",
+    "cat": "movies",
+    "name": "Koya TV Background 08",
+    "url": "https://cdn.koya.gg/gallery/l/tv-13615-0.jpg"
   },
   {
-    "id": "koya-gallery-wh-kx98xd",
-    "cat": "landscapes",
-    "name": "Koya Background 09",
-    "url": "https://cdn.koya.gg/gallery/l/wh-kx98xd.jpg"
+    "id": "koya-tv-09",
+    "cat": "movies",
+    "name": "Koya TV Background 09",
+    "url": "https://cdn.koya.gg/gallery/l/tv-59698-0.jpg"
   },
   {
-    "id": "koya-gallery-es49qwk",
-    "cat": "landscapes",
-    "name": "Koya Background 10",
-    "url": "https://cdn.koya.gg/gallery/l/es49qwK.png"
+    "id": "koya-tv-10",
+    "cat": "movies",
+    "name": "Koya TV Background 10",
+    "url": "https://cdn.koya.gg/gallery/l/tv-63451-0.jpg"
   },
   {
-    "id": "koya-gallery-ubitug8",
-    "cat": "landscapes",
-    "name": "Koya Background 11",
-    "url": "https://cdn.koya.gg/gallery/l/UBITUg8.png"
+    "id": "koya-tv-11",
+    "cat": "movies",
+    "name": "Koya TV Background 11",
+    "url": "https://cdn.koya.gg/gallery/l/tv-63451-1.jpg"
   },
   {
-    "id": "koya-gallery-y06fe4t",
-    "cat": "landscapes",
-    "name": "Koya Background 12",
-    "url": "https://cdn.koya.gg/gallery/l/y06fE4T.png"
+    "id": "koya-tv-12",
+    "cat": "movies",
+    "name": "Koya TV Background 12",
+    "url": "https://cdn.koya.gg/gallery/l/tv-40-0.jpg"
   },
   {
-    "id": "koya-gallery-vbopkz4",
-    "cat": "landscapes",
-    "name": "Koya Background 13",
-    "url": "https://cdn.koya.gg/gallery/l/vbOPkZ4.png"
+    "id": "koya-tv-13",
+    "cat": "movies",
+    "name": "Koya TV Background 13",
+    "url": "https://cdn.koya.gg/gallery/l/tv-2071-0.jpg"
   },
   {
-    "id": "koya-gallery-w26rnnb",
-    "cat": "landscapes",
-    "name": "Koya Background 14",
-    "url": "https://cdn.koya.gg/gallery/l/W26rNNb.png"
+    "id": "koya-tv-14",
+    "cat": "movies",
+    "name": "Koya TV Background 14",
+    "url": "https://cdn.koya.gg/gallery/l/tv-1536-0.jpg"
   },
   {
-    "id": "koya-gallery-tb6taxv",
-    "cat": "landscapes",
-    "name": "Koya Background 15",
-    "url": "https://cdn.koya.gg/gallery/l/Tb6TAxv.png"
+    "id": "koya-tv-15",
+    "cat": "movies",
+    "name": "Koya TV Background 15",
+    "url": "https://cdn.koya.gg/gallery/l/tv-2368-0.jpg"
   },
   {
-    "id": "koya-gallery-qu8klor",
-    "cat": "landscapes",
-    "name": "Koya Background 16",
-    "url": "https://cdn.koya.gg/gallery/l/QU8KLOr.png"
+    "id": "koya-tv-16",
+    "cat": "movies",
+    "name": "Koya TV Background 16",
+    "url": "https://cdn.koya.gg/gallery/l/tv-69956-0.jpg"
   },
   {
-    "id": "koya-gallery-qjxbhmj",
-    "cat": "landscapes",
-    "name": "Koya Background 17",
-    "url": "https://cdn.koya.gg/gallery/l/QJxbHmj.png"
+    "id": "koya-tv-17",
+    "cat": "movies",
+    "name": "Koya TV Background 17",
+    "url": "https://cdn.koya.gg/gallery/l/tv-69956-1.jpg"
   },
   {
-    "id": "koya-gallery-vk12jhq",
-    "cat": "landscapes",
-    "name": "Koya Background 18",
-    "url": "https://cdn.koya.gg/gallery/l/vk12Jhq.png"
+    "id": "koya-tv-18",
+    "cat": "movies",
+    "name": "Koya TV Background 18",
+    "url": "https://cdn.koya.gg/gallery/l/tv-1121-0.jpg"
   },
   {
-    "id": "koya-gallery-jh0brcw",
-    "cat": "landscapes",
-    "name": "Koya Background 19",
-    "url": "https://cdn.koya.gg/gallery/l/jh0brcw.png"
+    "id": "koya-tv-19",
+    "cat": "movies",
+    "name": "Koya TV Background 19",
+    "url": "https://cdn.koya.gg/gallery/l/tv-1925-0.jpg"
   },
   {
-    "id": "koya-gallery-e7wntbc",
-    "cat": "landscapes",
-    "name": "Koya Background 20",
-    "url": "https://cdn.koya.gg/gallery/l/e7wNTbc.png"
+    "id": "koya-tv-20",
+    "cat": "movies",
+    "name": "Koya TV Background 20",
+    "url": "https://cdn.koya.gg/gallery/l/tv-1925-1.jpg"
   },
   {
-    "id": "koya-gallery-epbvrps",
-    "cat": "landscapes",
-    "name": "Koya Background 21",
-    "url": "https://cdn.koya.gg/gallery/l/epBvRPS.png"
+    "id": "koya-tv-21",
+    "cat": "movies",
+    "name": "Koya TV Background 21",
+    "url": "https://cdn.koya.gg/gallery/l/tv-1925-2.jpg"
   },
   {
-    "id": "koya-gallery-gxyyg2d",
-    "cat": "landscapes",
-    "name": "Koya Background 22",
-    "url": "https://cdn.koya.gg/gallery/l/GXyyG2d.png"
+    "id": "koya-tv-22",
+    "cat": "movies",
+    "name": "Koya TV Background 22",
+    "url": "https://cdn.koya.gg/gallery/l/tv-5193-0.jpg"
   },
   {
-    "id": "koya-gallery-pzb54xg",
-    "cat": "landscapes",
-    "name": "Koya Background 23",
-    "url": "https://cdn.koya.gg/gallery/l/PZb54xG.png"
+    "id": "koya-tv-23",
+    "cat": "movies",
+    "name": "Koya TV Background 23",
+    "url": "https://cdn.koya.gg/gallery/l/tv-5193-1.jpg"
+  },
+  {
+    "id": "koya-tv-24",
+    "cat": "movies",
+    "name": "Koya TV Background 24",
+    "url": "https://cdn.koya.gg/gallery/l/tv-18260-0.jpg"
+  },
+  {
+    "id": "koya-tv-25",
+    "cat": "movies",
+    "name": "Koya TV Background 25",
+    "url": "https://cdn.koya.gg/gallery/l/tv-4201-0.jpg"
+  },
+  {
+    "id": "koya-tv-26",
+    "cat": "movies",
+    "name": "Koya TV Background 26",
+    "url": "https://cdn.koya.gg/gallery/l/4v5PlEx.png"
+  },
+  {
+    "id": "koya-tv-27",
+    "cat": "movies",
+    "name": "Koya TV Background 27",
+    "url": "https://cdn.koya.gg/gallery/l/QGSWT4q.png"
+  },
+  {
+    "id": "koya-tv-28",
+    "cat": "movies",
+    "name": "Koya TV Background 28",
+    "url": "https://cdn.koya.gg/gallery/l/3xI0aVb.png"
+  },
+  {
+    "id": "koya-tv-29",
+    "cat": "movies",
+    "name": "Koya TV Background 29",
+    "url": "https://cdn.koya.gg/gallery/l/lSXOQjH.png"
+  },
+  {
+    "id": "koya-tv-30",
+    "cat": "movies",
+    "name": "Koya TV Background 30",
+    "url": "https://cdn.koya.gg/gallery/l/sNrWxCp.png"
+  },
+  {
+    "id": "koya-tv-31",
+    "cat": "movies",
+    "name": "Koya TV Background 31",
+    "url": "https://cdn.koya.gg/gallery/l/crlzg5p.png"
+  },
+  {
+    "id": "koya-tv-32",
+    "cat": "movies",
+    "name": "Koya TV Background 32",
+    "url": "https://cdn.koya.gg/gallery/l/6KFaTNc.png"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
