@@ -926,193 +926,193 @@ const LEVEL_GALLERY=[
   },
   {
     "id": "koya-tv-01",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 01",
     "url": "https://cdn.koya.gg/gallery/l/tv-1505-0.jpg"
   },
   {
     "id": "koya-tv-02",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 02",
     "url": "https://cdn.koya.gg/gallery/l/tv-919-0.jpg"
   },
   {
     "id": "koya-tv-03",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 03",
     "url": "https://cdn.koya.gg/gallery/l/tv-919-1.jpg"
   },
   {
     "id": "koya-tv-04",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 04",
     "url": "https://cdn.koya.gg/gallery/l/tv-41469-0.jpg"
   },
   {
     "id": "koya-tv-05",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 05",
     "url": "https://cdn.koya.gg/gallery/l/tv-41469-1.jpg"
   },
   {
     "id": "koya-tv-06",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 06",
     "url": "https://cdn.koya.gg/gallery/l/tv-48450-0.jpg"
   },
   {
     "id": "koya-tv-07",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 07",
     "url": "https://cdn.koya.gg/gallery/l/tv-48450-1.jpg"
   },
   {
     "id": "koya-tv-08",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 08",
     "url": "https://cdn.koya.gg/gallery/l/tv-13615-0.jpg"
   },
   {
     "id": "koya-tv-09",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 09",
     "url": "https://cdn.koya.gg/gallery/l/tv-59698-0.jpg"
   },
   {
     "id": "koya-tv-10",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 10",
     "url": "https://cdn.koya.gg/gallery/l/tv-63451-0.jpg"
   },
   {
     "id": "koya-tv-11",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 11",
     "url": "https://cdn.koya.gg/gallery/l/tv-63451-1.jpg"
   },
   {
     "id": "koya-tv-12",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 12",
     "url": "https://cdn.koya.gg/gallery/l/tv-40-0.jpg"
   },
   {
     "id": "koya-tv-13",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 13",
     "url": "https://cdn.koya.gg/gallery/l/tv-2071-0.jpg"
   },
   {
     "id": "koya-tv-14",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 14",
     "url": "https://cdn.koya.gg/gallery/l/tv-1536-0.jpg"
   },
   {
     "id": "koya-tv-15",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 15",
     "url": "https://cdn.koya.gg/gallery/l/tv-2368-0.jpg"
   },
   {
     "id": "koya-tv-16",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 16",
     "url": "https://cdn.koya.gg/gallery/l/tv-69956-0.jpg"
   },
   {
     "id": "koya-tv-17",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 17",
     "url": "https://cdn.koya.gg/gallery/l/tv-69956-1.jpg"
   },
   {
     "id": "koya-tv-18",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 18",
     "url": "https://cdn.koya.gg/gallery/l/tv-1121-0.jpg"
   },
   {
     "id": "koya-tv-19",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 19",
     "url": "https://cdn.koya.gg/gallery/l/tv-1925-0.jpg"
   },
   {
     "id": "koya-tv-20",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 20",
     "url": "https://cdn.koya.gg/gallery/l/tv-1925-1.jpg"
   },
   {
     "id": "koya-tv-21",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 21",
     "url": "https://cdn.koya.gg/gallery/l/tv-1925-2.jpg"
   },
   {
     "id": "koya-tv-22",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 22",
     "url": "https://cdn.koya.gg/gallery/l/tv-5193-0.jpg"
   },
   {
     "id": "koya-tv-23",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 23",
     "url": "https://cdn.koya.gg/gallery/l/tv-5193-1.jpg"
   },
   {
     "id": "koya-tv-24",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 24",
     "url": "https://cdn.koya.gg/gallery/l/tv-18260-0.jpg"
   },
   {
     "id": "koya-tv-25",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 25",
     "url": "https://cdn.koya.gg/gallery/l/tv-4201-0.jpg"
   },
   {
     "id": "koya-tv-26",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 26",
     "url": "https://cdn.koya.gg/gallery/l/4v5PlEx.png"
   },
   {
     "id": "koya-tv-27",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 27",
     "url": "https://cdn.koya.gg/gallery/l/QGSWT4q.png"
   },
   {
     "id": "koya-tv-28",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 28",
     "url": "https://cdn.koya.gg/gallery/l/3xI0aVb.png"
   },
   {
     "id": "koya-tv-29",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 29",
     "url": "https://cdn.koya.gg/gallery/l/lSXOQjH.png"
   },
   {
     "id": "koya-tv-30",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 30",
     "url": "https://cdn.koya.gg/gallery/l/sNrWxCp.png"
   },
   {
     "id": "koya-tv-31",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 31",
     "url": "https://cdn.koya.gg/gallery/l/crlzg5p.png"
   },
   {
     "id": "koya-tv-32",
-    "cat": "movies",
+    "cat": "anime",
     "name": "Koya TV Background 32",
     "url": "https://cdn.koya.gg/gallery/l/6KFaTNc.png"
   }
