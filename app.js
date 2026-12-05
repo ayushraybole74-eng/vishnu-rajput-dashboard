@@ -237,7 +237,7 @@ async function openGuildInternal(id){
   $("youtube-destination").innerHTML=$("welcome-channel").innerHTML;
   if($("kick-destination"))$("kick-destination").innerHTML=$("welcome-channel").innerHTML;
  $("join-role-options").innerHTML="<p class=\"preview-note\">Loading server roles…</p>";
- $("autoroles-roles").innerHTML="";
+ const autoRoleHost=$("autorole-role-options");if(autoRoleHost)autoRoleHost.innerHTML="<p class=\"preview-note\">Loading server roles…</p>";
  if(!selectedGuild.botPresent){
   $("save-status").textContent="Bot is not in this server yet. Add Vishnu Rajbot to load channels and roles; the control panel is still visible.";
   updateWelcomePreview();return;
