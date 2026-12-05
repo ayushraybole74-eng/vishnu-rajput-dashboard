@@ -234,7 +234,15 @@ async function openGuild(id){
   updateWelcomePreview();return;
  }
  try{
-  const results=await Promise.allSettled([api(`/api/guilds/${id}/settings`,{signal:AbortSignal.timeout(12000)}),api(`/api/guilds/${id}/channels`,{signal:AbortSignal.timeout(22000)}),api(`/api/guilds/${id}/roles`,{signal:AbortSignal.timeout(10000)})]);
+  const requestWithDeadline=(url,ms)=>Promise.race([
+   api(url,{signal:AbortSignal.timeout(ms)}),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error("Request timed out after "+Math.round(ms/1000)+" seconds")),ms+1000))
+  ]);
+  const results=await Promise.allSettled([
+   requestWithDeadline(`/api/guilds/${id}/settings`,12000),
+   requestWithDeadline(`/api/guilds/${id}/channels`,16000),
+   requestWithDeadline(`/api/guilds/${id}/roles`,12000)
+  ]);
   const settings=results[0].status==="fulfilled"?results[0].value:{};
   const channelResult=results[1];
   const channelPayload=channelResult.status==="fulfilled"?channelResult.value:null;
@@ -307,7 +315,7 @@ async function openGuild(id){
     .then(()=>$("autoroles-status").textContent="Auto Roles is now ON. Choose the roles to assign to new members.")
     .catch(error=>{$("autoroles-enabled").checked=false;$("autoroles-status").textContent="Could not enable Auto Roles: "+error.message;});
   }
-  const channelDiagnostic=channelPayload?.diagnostic; $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channelOptions.length?"Loaded "+channelOptions.length+" text channels.":"No text channels returned. "+(channelDiagnostic?"Source: "+channelDiagnostic.source+" · Cache: "+channelDiagnostic.cacheSize+" · Fetch error: "+(channelDiagnostic.fetchError||"none"):"No diagnostic received."));updateWelcomePreview();showPage("welcome");
+  const channelDiagnostic=channelPayload?.diagnostic; const failedRequests=results.map((r,i)=>r.status==="rejected"?["Settings","Channels","Roles"][i]+": "+r.reason.message:null).filter(Boolean); $("save-status").textContent=failedRequests.length?"Some server data failed to load — "+failedRequests.join(" | "):(channelOptions.length?"Loaded "+channelOptions.length+" text channels.":"No text channels returned. "+(channelDiagnostic?"Source: "+channelDiagnostic.source+" · Cache: "+channelDiagnostic.cacheSize+" · Fetch error: "+(channelDiagnostic.fetchError||"none"):"No diagnostic received."));updateWelcomePreview();showPage("welcome");
  }catch(error){
   $("save-status").textContent="Controls opened, but server data could not load: "+error.message;
   updateWelcomePreview();showPage("welcome");console.error("Server controls load failed:",error);
