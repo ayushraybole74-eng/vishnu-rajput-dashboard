@@ -2105,6 +2105,18 @@ const LEVEL_GALLERY=[
       "#232526",
       "#414345"
     ]
+  },
+  {
+    "id": "koya-gallery-01",
+    "cat": "landscapes",
+    "name": "Koya Background 01",
+    "url": "https://cdn.koya.gg/gallery/l/wh-z8odwg.jpg"
+  },
+  {
+    "id": "koya-gallery-02",
+    "cat": "landscapes",
+    "name": "Koya Background 02",
+    "url": "https://cdn.koya.gg/gallery/l/wh-285e6x.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
