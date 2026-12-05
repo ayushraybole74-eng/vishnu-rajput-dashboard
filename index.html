@@ -83,8 +83,8 @@
       <div class="field"><label for="welcome-color">EMBED COLOR</label><input id="welcome-color" type="color" value="#5865F2"></div>
       <div class="field"><label for="welcome-thumbnail">THUMBNAIL URL</label><input id="welcome-thumbnail" placeholder="${useravatar}"></div>
       <div class="field"><label for="welcome-image">MAIN IMAGE / GIF URL</label><input id="welcome-image" placeholder="https://example.com/welcome.gif"></div><section class="shared-image-gallery" id="welcome-image-gallery"><b>BACKGROUND GALLERY</b><div class="shared-gallery-cats"><button type="button" class="selected" data-shared-cat="anime">Anime</button><button type="button" data-shared-cat="games">Games</button><button type="button" data-shared-cat="space">Space</button><button type="button" data-shared-cat="movies">Movies</button><button type="button" data-shared-cat="discord">Discord</button><button type="button" data-shared-cat="landscapes">Landscapes</button><button type="button" data-shared-cat="fantasy">Fantasy</button><button type="button" data-shared-cat="cute">Cute</button></div><div class="shared-gallery-grid"></div></section>
-      <label class="check-row welcome-dynamic-toggle"><input type="checkbox" id="welcome-dynamic-enabled"><span>Generate dynamic welcome image (Sapphire-style)</span></label>
-      <div class="field"><label for="welcome-dynamic-background">DYNAMIC IMAGE BACKGROUND URL</label><input id="welcome-dynamic-background" placeholder="https://example.com/background.jpg"><small>Optional custom background image. The bot overlays the joining member's avatar, name and member number.</small></div>
+      <label class="check-row welcome-dynamic-toggle"><input type="checkbox" id="welcome-dynamic-enabled"><span>Generate Welcome Image (Avatar + Username + Member Count)</span></label>
+      <div class="field"><label for="welcome-dynamic-background">DYNAMIC IMAGE BACKGROUND URL</label><input id="welcome-dynamic-background" placeholder="Use selected gallery image, or paste a custom URL"><small>Choose a background from the image gallery above, or paste a custom image URL. Member details are added automatically.</small></div>
       <div class="dynamic-simple-controls">
        <div class="field"><label for="dynamic-font-family">FONT STYLE</label><select id="dynamic-font-family"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Courier New">Courier New</option><option value="Impact">Impact</option></select></div>
        <label class="check-row"><input type="checkbox" id="dynamic-show-avatar" checked><span>Show user avatar</span></label>
@@ -282,5 +282,5 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
 <footer><span class="footer-mark">VR</span> VISHNU RAJBOT <i>•</i> COMMUNITY CONTROL PANEL</footer>
 </main>
 </div>
-<script src="/app.js?v=68"></script>
+<script src="/app.js?v=69"></script>
 </body></html>
