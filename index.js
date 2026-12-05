@@ -224,7 +224,14 @@ app.get("/auth/callback", async (req, res) => {
       })
     });
     const tokenData = await tokenResponse.json();
-    if (!tokenResponse.ok) throw new Error(tokenData.error_description || "OAuth token exchange failed");
+    if (!tokenResponse.ok) {
+      console.error("Discord OAuth token exchange rejected:", {
+        status: tokenResponse.status,
+        error: tokenData.error || "unknown_error",
+        description: tokenData.error_description || "No error description returned"
+      });
+      throw new Error(`OAuth token exchange failed (${tokenData.error || tokenResponse.status})`);
+    }
     const user = await discordFetch(`${DISCORD_API}/users/@me`, tokenData.access_token);
     req.session.user = {
       id: user.id,
