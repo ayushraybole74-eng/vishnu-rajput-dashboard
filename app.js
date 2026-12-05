@@ -1,5 +1,7 @@
 const $ = id => document.getElementById(id);
 let selectedGuild = null;
+let welcomePreviewAvatarUrl="https://cdn.discordapp.com/embed/avatars/0.png";
+let welcomePreviewUsername="New Member";
 let guilds = [];
 let joinRoleCatalog=[];
 let selectedJoinRoleIds=new Set();
@@ -152,6 +154,7 @@ document.addEventListener("click",event=>{
 async function init(){
  try{
   const data=await api("/api/me");
+  if(data.user){welcomePreviewAvatarUrl=data.user.avatar||"https://cdn.discordapp.com/embed/avatars/0.png";welcomePreviewUsername=data.user.username||"New Member";}
   if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("server-login-button").classList.remove("hidden");$("guild-grid").innerHTML='<div class="empty">Login with Discord to load your servers.</div>';return;}
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
   showServerSelection();
@@ -392,8 +395,8 @@ function updateDynamicImagePreview(){
  panel.style.aspectRatio="16 / 9";panel.style.minHeight="0";panel.style.padding="0";
  panel.style.backgroundImage=safeBg?"linear-gradient(90deg,rgba(5,10,25,.42),rgba(5,10,25,.18)),url("+JSON.stringify(safeBg)+")":"linear-gradient(120deg,#243c63,#4267a6 55%,#17243a)";
  const place=(el,x,y)=>{if(!el)return;el.style.position="absolute";el.style.left=num(x,50)+"%";el.style.top=num(y,50)+"%";el.style.transform="translate(-50%,-50%)";};
- const avatar=panel.querySelector(".dynamic-preview-avatar");if(avatar){const showAvatar=$("dynamic-show-avatar")?.checked!==false;avatar.style.display=showAvatar?"block":"none";if(showAvatar){avatar.src="https://cdn.discordapp.com/embed/avatars/0.png";const z=num("dynamic-avatar-size",132)*1.6/1920*100;avatar.style.width=z+"%";avatar.style.height="auto";avatar.style.aspectRatio="1";place(avatar,"dynamic-avatar-x","dynamic-avatar-y");}}
- const name=panel.querySelector(".dynamic-preview-name");if(name){name.textContent="New Member";name.style.fontFamily=val("dynamic-font-family")||"Arial";name.style.fontSize="clamp(12px,"+(num("dynamic-username-size",40)*1.6/1920*100)+"cqw,42px)";place(name,"dynamic-username-x","dynamic-username-y");}
+ const avatar=panel.querySelector(".dynamic-preview-avatar");if(avatar){const showAvatar=$("dynamic-show-avatar")?.checked!==false;avatar.style.display=showAvatar?"block":"none";if(showAvatar){avatar.src=welcomePreviewAvatarUrl;const z=num("dynamic-avatar-size",132)*1.6/1920*100;avatar.style.width=z+"%";avatar.style.height="auto";avatar.style.aspectRatio="1";place(avatar,"dynamic-avatar-x","dynamic-avatar-y");}}
+ const name=panel.querySelector(".dynamic-preview-name");if(name){name.textContent=welcomePreviewUsername;name.style.fontFamily=val("dynamic-font-family")||"Arial";name.style.fontSize="clamp(12px,"+(num("dynamic-username-size",40)*1.6/1920*100)+"cqw,42px)";place(name,"dynamic-username-x","dynamic-username-y");}
  const welcome=panel.querySelector(".dynamic-preview-welcome");if(welcome){welcome.style.fontFamily=val("dynamic-font-family")||"Arial";welcome.style.fontSize="clamp(10px,"+(num("dynamic-welcome-size",32)*1.6/1920*100)+"cqw,36px)";place(welcome,"dynamic-welcome-x","dynamic-welcome-y");}
  const count=panel.querySelector(".dynamic-preview-count");if(count){count.textContent="MEMBER #"+(selectedGuild?.memberCount||"1");count.style.fontFamily=val("dynamic-font-family")||"Arial";count.style.fontSize="clamp(10px,"+(num("dynamic-member-count-size",26)*1.6/1920*100)+"cqw,30px)";place(count,"dynamic-member-count-x","dynamic-member-count-y");}
 }
