@@ -623,7 +623,7 @@ function renderLevelGallery(){
 function updateLevelPreview(){
  const t=selectedLevelTemplate||"aurora",g=levelColors(t),card=$("rank-card-live");if(!card)return;
  const bg=$("level-background-image").value.trim(),image=$("rank-card-bg");
- if(image){if(bg){image.src=bg;image.style.display="block";}else{image.removeAttribute("src");image.style.display="none";}}
+ if(image){image.onerror=()=>{image.style.display="none";};image.onload=()=>{image.style.display="block";};if(bg){image.style.display="block";image.src=bg;}else{image.removeAttribute("src");image.style.display="none";}}
  card.style.background="linear-gradient(120deg,"+g[0]+","+g[1]+")";
  card.style.color=$("level-text-color").value;card.style.fontFamily=$("level-font").value;
  card.querySelector(".rank-xp-track").style.background=$("level-xp-bg-color").value;
