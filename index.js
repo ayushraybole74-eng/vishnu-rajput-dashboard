@@ -225,12 +225,20 @@ app.get("/auth/callback", async (req, res) => {
     });
     const tokenData = await tokenResponse.json();
     if (!tokenResponse.ok) {
+      const retryAfter = tokenResponse.headers.get("retry-after")
+        || tokenResponse.headers.get("x-ratelimit-reset-after")
+        || null;
       console.error("Discord OAuth token exchange rejected:", {
         status: tokenResponse.status,
         error: tokenData.error || "unknown_error",
-        description: tokenData.error_description || "No error description returned"
+        description: tokenData.error_description || "No error description returned",
+        retryAfter,
+        rateLimitGlobal: tokenResponse.headers.get("x-ratelimit-global") || null
       });
-      throw new Error(`OAuth token exchange failed (${tokenData.error || tokenResponse.status})`);
+      const oauthError = new Error(`OAuth token exchange failed (${tokenData.error || tokenResponse.status})`);
+      oauthError.status = tokenResponse.status;
+      oauthError.retryAfter = retryAfter;
+      throw oauthError;
     }
     const user = await discordFetch(`${DISCORD_API}/users/@me`, tokenData.access_token);
     req.session.user = {
@@ -246,6 +254,10 @@ app.get("/auth/callback", async (req, res) => {
     res.redirect("/");
   } catch (error) {
     console.error("OAuth callback error:", error);
+    if (error.status === 429) {
+      if (error.retryAfter) res.set("Retry-After", String(error.retryAfter));
+      return res.status(429).send("Discord is temporarily rate-limiting login requests. Please wait before trying Discord login again.");
+    }
     res.status(500).send("Discord login failed. Check OAuth settings and redirect URL.");
   }
 });
