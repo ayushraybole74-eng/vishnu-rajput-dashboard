@@ -1921,6 +1921,96 @@ const LEVEL_GALLERY=[
     "cat": "cute",
     "name": "Pastel Flowers Cute Sakura 19",
     "url": "https://loremflickr.com/1200/360/pastel%20flowers%20cute%20sakura?lock=cute-19"
+  },
+  {
+    "id": "gradient-16",
+    "cat": "gradients",
+    "name": "Arctic Blue",
+    "url": "",
+    "colors": [
+      "#0f2027",
+      "#2c5364"
+    ]
+  },
+  {
+    "id": "gradient-17",
+    "cat": "gradients",
+    "name": "Neon Purple",
+    "url": "",
+    "colors": [
+      "#240046",
+      "#9d4edd"
+    ]
+  },
+  {
+    "id": "gradient-18",
+    "cat": "gradients",
+    "name": "Ruby Red",
+    "url": "",
+    "colors": [
+      "#3b0a0a",
+      "#e63946"
+    ]
+  },
+  {
+    "id": "gradient-19",
+    "cat": "gradients",
+    "name": "Golden Hour",
+    "url": "",
+    "colors": [
+      "#614a00",
+      "#f6bd60"
+    ]
+  },
+  {
+    "id": "gradient-20",
+    "cat": "gradients",
+    "name": "Deep Ocean",
+    "url": "",
+    "colors": [
+      "#03045e",
+      "#00b4d8"
+    ]
+  },
+  {
+    "id": "gradient-21",
+    "cat": "gradients",
+    "name": "Lavender Mist",
+    "url": "",
+    "colors": [
+      "#614a82",
+      "#c8b6ff"
+    ]
+  },
+  {
+    "id": "gradient-22",
+    "cat": "gradients",
+    "name": "Forest Night",
+    "url": "",
+    "colors": [
+      "#052e16",
+      "#22c55e"
+    ]
+  },
+  {
+    "id": "gradient-23",
+    "cat": "gradients",
+    "name": "Pink Flame",
+    "url": "",
+    "colors": [
+      "#831843",
+      "#fb7185"
+    ]
+  },
+  {
+    "id": "gradient-24",
+    "cat": "gradients",
+    "name": "Silver Storm",
+    "url": "",
+    "colors": [
+      "#232526",
+      "#414345"
+    ]
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
