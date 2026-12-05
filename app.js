@@ -398,9 +398,10 @@ function updateDynamicImagePreview(){
 }
 function renderSharedImagePicker(hostId,inputId,previewFn){
  const host=$(hostId);if(!host)return;const cat=host.querySelector("[data-shared-cat].selected")?.dataset.sharedCat||"anime",grid=host.querySelector(".shared-gallery-grid");if(!grid)return;
- const items=LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url).slice(0,12);
+ const used=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url&&!used.has(x.url)&&used.add(x.url)).slice(0,12);
  grid.innerHTML=items.map(x=>'<button type="button" class="shared-gallery-image" data-shared-image="'+x.id+'" title="'+escapeHtml(x.name)+'"><img src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy" referrerpolicy="no-referrer"><span>'+escapeHtml(x.name)+'</span></button>').join("");
  grid.querySelectorAll("[data-shared-image]").forEach(btn=>btn.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.sharedImage);$(inputId).value=item?.url||"";previewFn();grid.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===btn));}));
+ host.querySelectorAll("[data-shared-cat]").forEach(btn=>btn.onclick=()=>{host.querySelectorAll("[data-shared-cat]").forEach(x=>x.classList.toggle("selected",x===btn));renderSharedImagePicker(hostId,inputId,previewFn);});
 }
 function fillWelcomeEmbedFields(config={}) {
  renderSharedImagePicker('welcome-image-gallery','welcome-image',updateWelcomePreview);
