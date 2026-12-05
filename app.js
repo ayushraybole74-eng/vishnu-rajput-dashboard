@@ -198,6 +198,15 @@ function renderGuildCards(list){
  host.querySelectorAll(".add-guild").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();const id=button.closest("[data-guild-card]").dataset.guildCard;location.href=`/auth/invite?guild_id=${encodeURIComponent(id)}`;}));
 }
 async function openGuild(id){
+ try{
+  await openGuildInternal(id);
+ }catch(error){
+  const status=document.getElementById("save-status");
+  if(status)status.textContent="Dashboard loading error: "+(error&&error.message?error.message:String(error));
+  console.error("openGuild failed before controls finished:",error);
+ }
+}
+async function openGuildInternal(id){
  selectedGuild=guilds.find(g=>g.id===id);if(!selectedGuild)return;
  if(!selectedGuild.canManage){alert("You can see this server, but you need Manage Server or Administrator permission to configure it.");return;}
  document.body.classList.remove("server-selecting");
