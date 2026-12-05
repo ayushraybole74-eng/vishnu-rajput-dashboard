@@ -223,7 +223,7 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
 <div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / LEVELING</div><h2>Leveling</h2><p>Configure levels, XP, rewards and your rank-card design.</p></div><button class="ghost" id="leveling-back" type="button">← All servers</button></div>
 <div class="level-shell">
  <aside class="level-sidebar"><div class="level-module-switch"><div><b>Leveling System</b><small>Enable member progression</small></div><label class="switch"><input type="checkbox" id="leveling-enabled"><span></span></label></div>
- <button class="level-tab active" data-ltab="rank">▣ Rank Card</button><button class="level-tab" data-ltab="levels">✦ Levels</button><button class="level-tab" data-ltab="announcements">▤ Announcements</button><button class="level-tab" data-ltab="roles">♟ Level Up Roles</button><button class="level-tab" data-ltab="images">▧ Level Up Images</button><button class="level-tab" data-ltab="behavior">⚙ Behavior</button>
+ <button class="level-tab active" data-ltab="rank">▣ Rank Card</button><button class="level-tab" data-ltab="levels">✦ Levels</button><button class="level-tab" data-ltab="images">▧ Level Up Images</button><button class="level-tab" data-ltab="behavior">⚙ Behavior</button>
  <div class="level-sidebar-note">Changes are saved per server.</div></aside>
  <div class="level-content">
  <section class="level-panel" data-lpanel="rank">
@@ -242,23 +242,23 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
    <div class="field"><label for="level-xp-bg-color">XP BAR BACKGROUND</label><input type="color" id="level-xp-bg-color" value="#29334a"></div>
    <div class="field"><label for="level-bg-color">CARD BACKGROUND</label><input type="color" id="level-bg-color" value="#182238"></div>
   </div>
+  <div class="level-inline-settings">
+   <div class="level-section-head"><div><h3>Level-up Announcements</h3><p>Choose where members are notified when they level up.</p></div></div>
+   <div class="field"><label for="level-channel">ANNOUNCEMENT CHANNEL</label><select id="level-channel"><option value="">Use the channel where the member chatted</option></select></div>
+  </div>
+  <div class="level-inline-settings">
+   <div class="level-section-head"><div><h3>Level Up Role Rewards</h3><p>Automatically give roles when members reach a level.</p></div></div>
+   <div class="level-role-add"><div class="field"><label for="level-role-select">SERVER ROLE</label><select id="level-role-select"><option value="">Choose a role</option></select></div><div class="field"><label for="level-role-number">REQUIRED LEVEL</label><input type="number" id="level-role-number" min="1" max="5000" value="5"></div><button class="primary" id="add-level-role" type="button">Add reward</button></div>
+   <div id="level-role-list" class="level-role-list"><p class="preview-note">No level rewards added.</p></div>
+   <label class="check-row"><input type="checkbox" id="level-stack-roles" checked><span>Stack Roles — keep previous level roles</span></label>
+   <label class="check-row"><input type="checkbox" id="level-remove-down"><span>Remove level roles when a member's level decreases</span></label>
+  </div>
  </section>
  <section class="level-panel hidden" data-lpanel="levels">
   <div class="level-section-head"><div><h3>Levels & XP</h3><p>Set how members earn XP and progress through levels.</p></div></div>
   <div class="level-settings-grid"><div class="field"><label for="level-xp-rate">XP RATE <b id="level-xp-rate-value">×1.00</b></label><input type="range" id="level-xp-rate" min="0.25" max="5" step="0.25" value="1"></div><div class="field"><label for="level-cooldown">MESSAGE XP COOLDOWN (SECONDS)</label><input type="number" id="level-cooldown" min="5" max="300" value="60"></div></div>
   <label class="check-row"><input type="checkbox" id="level-voice-xp"><span>Enable Voice XP</span></label><small class="voice-xp-note">Earn XP each minute while active with another member in voice. Muted, deafened and AFK sessions do not count.</small><label class="check-row"><input type="checkbox" id="level-reset-leave" checked><span>Reset member XP when they leave the server</span></label>
   <div class="field"><label for="level-import">IMPORT LEVELS</label><select id="level-import"><option value="">Do not import</option><option value="mee6">MEE6 (CSV import planned)</option></select><small>Level import controls are shown here; CSV import needs a supported export file.</small></div>
- </section>
- <section class="level-panel hidden" data-lpanel="announcements">
-  <div class="level-section-head"><div><h3>Level-up Announcements</h3><p>Choose where members are notified when they level up.</p></div></div>
-  <div class="field"><label for="level-channel">ANNOUNCEMENT CHANNEL</label><select id="level-channel"><option value="">Use the channel where the member chatted</option></select></div>
- </section>
- <section class="level-panel hidden" data-lpanel="roles">
-  <div class="level-section-head"><div><h3>Level Up Role Rewards</h3><p>Automatically give roles when members reach a level.</p></div></div>
-  <div class="level-role-add"><div class="field"><label for="level-role-select">SERVER ROLE</label><select id="level-role-select"><option value="">Choose a role</option></select></div><div class="field"><label for="level-role-number">REQUIRED LEVEL</label><input type="number" id="level-role-number" min="1" max="5000" value="5"></div><button class="primary" id="add-level-role" type="button">Add reward</button></div>
-  <div id="level-role-list" class="level-role-list"><p class="preview-note">No level rewards added.</p></div>
-  <label class="check-row"><input type="checkbox" id="level-stack-roles" checked><span>Stack Roles — keep previous level roles</span></label>
-  <label class="check-row"><input type="checkbox" id="level-remove-down"><span>Remove level roles when a member's level decreases</span></label>
  </section>
  <section class="level-panel hidden" data-lpanel="images">
   <div class="level-section-head"><div><h3>Level Up Images</h3><p>Choose an image for your rank card background.</p></div></div>
