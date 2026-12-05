@@ -802,61 +802,61 @@ const LEVEL_GALLERY=[
     "id": "anime-08",
     "cat": "anime",
     "name": "Demon Slayer — Akaza",
-    "url": "https://images3.alphacoders.com/141/thumb-1920-1414877.jpg"
+    "url": "https://images.alphacoders.com/141/thumb-1920-1414877.jpg"
   },
   {
     "id": "anime-09",
     "cat": "anime",
     "name": "Demon Slayer — Castle",
-    "url": "https://images2.alphacoders.com/136/thumb-1920-1362956.jpg"
+    "url": "https://images.alphacoders.com/136/thumb-1920-1362956.jpg"
   },
   {
     "id": "anime-10",
     "cat": "anime",
     "name": "Demon Slayer — Artwork",
-    "url": "https://images3.alphacoders.com/136/thumb-1920-1362372.jpg"
+    "url": "https://images.alphacoders.com/136/thumb-1920-1362372.jpg"
   },
   {
     "id": "anime-11",
     "cat": "anime",
     "name": "Naruto — Classic",
-    "url": "https://images5.alphacoders.com/121/thumb-1920-1210208.png"
+    "url": "https://images.alphacoders.com/121/thumb-1920-1210208.png"
   },
   {
     "id": "anime-12",
     "cat": "anime",
     "name": "Naruto — Shippuden",
-    "url": "https://images5.alphacoders.com/119/thumb-1920-1195412.jpg"
+    "url": "https://images.alphacoders.com/119/thumb-1920-1195412.jpg"
   },
   {
     "id": "anime-13",
     "cat": "anime",
     "name": "Naruto — Kaguya",
-    "url": "https://images5.alphacoders.com/133/thumb-1920-1330063.jpg"
+    "url": "https://images.alphacoders.com/133/thumb-1920-1330063.jpg"
   },
   {
     "id": "anime-14",
     "cat": "anime",
     "name": "Naruto — Sasuke",
-    "url": "https://images3.alphacoders.com/438/thumb-1920-438282.jpg"
+    "url": "https://images.alphacoders.com/438/thumb-1920-438282.jpg"
   },
   {
     "id": "anime-15",
     "cat": "anime",
     "name": "Naruto — Digital Art",
-    "url": "https://images5.alphacoders.com/121/thumb-1920-1210208.png"
+    "url": "https://images.alphacoders.com/121/thumb-1920-1210208.png"
   },
   {
     "id": "anime-16",
     "cat": "anime",
     "name": "Naruto — Hinata",
-    "url": "https://images5.alphacoders.com/119/thumb-1920-1195412.jpg"
+    "url": "https://images.alphacoders.com/119/thumb-1920-1195412.jpg"
   },
   {
     "id": "anime-17",
     "cat": "anime",
     "name": "Attack on Titan — Eren",
-    "url": "https://images2.alphacoders.com/936/thumb-1920-936371.jpg"
+    "url": "https://images.alphacoders.com/936/thumb-1920-936371.jpg"
   },
   {
     "id": "anime-18",
@@ -868,7 +868,7 @@ const LEVEL_GALLERY=[
     "id": "anime-19",
     "cat": "anime",
     "name": "Attack on Titan — Squad",
-    "url": "https://images2.alphacoders.com/728/thumb-1920-728021.jpg"
+    "url": "https://images.alphacoders.com/728/thumb-1920-728021.jpg"
   },
   {
     "id": "anime-20",
@@ -892,7 +892,7 @@ const LEVEL_GALLERY=[
     "id": "anime-23",
     "cat": "anime",
     "name": "Jujutsu Kaisen — Yuta",
-    "url": "https://images5.alphacoders.com/140/thumb-1920-1407514.jpg"
+    "url": "https://images.alphacoders.com/140/thumb-1920-1407514.jpg"
   },
   {
     "id": "anime-24",
@@ -904,7 +904,7 @@ const LEVEL_GALLERY=[
     "id": "anime-25",
     "cat": "anime",
     "name": "Jujutsu Kaisen — Gojo Night",
-    "url": "https://images3.alphacoders.com/132/thumb-1920-1329802.jpg"
+    "url": "https://images.alphacoders.com/132/thumb-1920-1329802.jpg"
   },
   {
     "id": "anime-26",
@@ -916,25 +916,25 @@ const LEVEL_GALLERY=[
     "id": "anime-27",
     "cat": "anime",
     "name": "Boruto — Next Generations",
-    "url": "https://images2.alphacoders.com/881/thumb-1920-881621.jpg"
+    "url": "https://images.alphacoders.com/881/thumb-1920-881621.jpg"
   },
   {
     "id": "anime-28",
     "cat": "anime",
     "name": "Boruto — Sarada",
-    "url": "https://images4.alphacoders.com/647/thumb-1920-647538.jpg"
+    "url": "https://images.alphacoders.com/647/thumb-1920-647538.jpg"
   },
   {
     "id": "anime-29",
     "cat": "anime",
     "name": "Boruto — V2",
-    "url": "https://images4.alphacoders.com/922/thumb-1920-922943.jpg"
+    "url": "https://images.alphacoders.com/922/thumb-1920-922943.jpg"
   },
   {
     "id": "anime-30",
     "cat": "anime",
     "name": "Boruto — Hinata",
-    "url": "https://images2.alphacoders.com/793/thumb-1920-793231.jpg"
+    "url": "https://images.alphacoders.com/793/thumb-1920-793231.jpg"
   },
   {
     "id": "movies-01",
