@@ -518,3 +518,13 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .level-template-test:hover{border-color:var(--accent);}
 .level-template-test:disabled{opacity:.55;cursor:wait;}
 @media(max-width:800px){.level-content .level-template-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.level-template-card{padding:7px;gap:8px}.level-template-card .level-template{display:grid;gap:7px;padding:0;border:0;background:transparent;box-shadow:none}
+.level-template-card .template-art-only{height:132px;padding:0;border-radius:9px;display:block;position:relative;background:#1b2638;overflow:hidden}
+.level-template-card .template-art-only img,.level-template-card .template-gradient{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.level-template-card .level-template>span:not(.template-art){font-size:12px;font-weight:750;padding:0 2px}
+#rank-card-live{min-height:220px;padding:26px;gap:22px}#rank-card-live .rank-avatar{width:84px;height:84px;overflow:hidden;padding:0}#rank-card-live .rank-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}#rank-card-live .rank-user b{font-size:22px}#rank-card-live .rank-user small{font-size:13px}#rank-card-live .rank-xp-track{height:12px}#rank-card-live>strong{font-size:22px}
+.shared-image-gallery{margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.shared-image-gallery>b{display:block;font-size:12px;margin-bottom:9px}
+.shared-gallery-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.shared-gallery-cats button{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);padding:6px 9px;font-size:11px;cursor:pointer}.shared-gallery-cats button.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+.shared-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.shared-gallery-image{padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-width:0;cursor:pointer;text-align:left}.shared-gallery-image img{display:block;width:100%;height:62px;object-fit:cover;border-radius:5px}.shared-gallery-image span{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 2px 1px}.shared-gallery-image.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+@media(max-width:650px){.shared-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#rank-card-live{padding:14px;gap:12px;min-height:180px}#rank-card-live .rank-avatar{width:62px;height:62px}#rank-card-live .rank-user b{font-size:16px}#rank-card-live>strong{font-size:16px}}
