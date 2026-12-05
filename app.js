@@ -396,10 +396,23 @@ function updateDynamicImagePreview(){
  const welcome=panel.querySelector(".dynamic-preview-welcome");if(welcome){welcome.style.fontFamily=val("dynamic-font-family")||"Arial";welcome.style.fontSize=Math.max(10,num("dynamic-welcome-size",32)*.55)+"px";place(welcome,"dynamic-welcome-x","dynamic-welcome-y");}
  const count=panel.querySelector(".dynamic-preview-count");if(count){count.textContent="MEMBER #"+(selectedGuild?.memberCount||"1");count.style.fontFamily=val("dynamic-font-family")||"Arial";count.style.fontSize=Math.max(10,num("dynamic-member-count-size",26)*.55)+"px";place(count,"dynamic-member-count-x","dynamic-member-count-y");}
 }
+
+function bindGalleryImageFallbacks(root){
+ if(!root)return;
+ root.querySelectorAll("img[data-gallery-image]").forEach(img=>{
+  const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);if(!item)return;
+  const direct=x=>x.url&&(/images\\.unsplash\\.com|images\\d*\\.alphacoders\\.com|images\\.wallpapersden\\.com|www\\.xtrafondos\\.com/.test(x.url))&&/\\.(jpg|jpeg|png|webp)(\\?|$)/i.test(x.url);
+  let pool=LEVEL_GALLERY.filter(x=>x.cat===item.cat&&x.id!==item.id&&direct(x)).map(x=>x.url);
+  if(pool.length<3)pool=pool.concat(LEVEL_GALLERY.filter(x=>x.cat!==item.cat&&direct(x)).map(x=>x.url));
+  pool=[...new Set(pool)];let attempt=0;
+  img.addEventListener("error",()=>{if(attempt<pool.length){img.src=pool[attempt++];return;}img.style.display="none";const art=img.closest(".shared-gallery-art,.level-image-tile");if(art)art.classList.add("gallery-image-fallback");});
+ });
+}
 function renderSharedImagePicker(hostId,inputId,previewFn){
  const host=$(hostId);if(!host)return;const cat=host.querySelector("[data-shared-cat].selected")?.dataset.sharedCat||"anime",grid=host.querySelector(".shared-gallery-grid");if(!grid)return;
  const used=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url&&!used.has(x.url)&&used.add(x.url)).slice(0,60);
  grid.innerHTML=items.map(x=>'<button type="button" class="shared-gallery-image" data-shared-image="'+x.id+'" title="'+escapeHtml(x.name)+'"><span class="shared-gallery-art"><img src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy" referrerpolicy="no-referrer"></span><span class="shared-gallery-label">'+escapeHtml(x.name)+'</span><small class="shared-gallery-select">Select Template</small></button>').join("");
+ bindGalleryImageFallbacks(grid);
  grid.querySelectorAll("[data-shared-image]").forEach(btn=>btn.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.sharedImage);$(inputId).value=item?.url||"";previewFn();grid.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===btn));}));
  host.querySelectorAll("[data-shared-cat]").forEach(btn=>btn.onclick=()=>{host.querySelectorAll("[data-shared-cat]").forEach(x=>x.classList.toggle("selected",x===btn));renderSharedImagePicker(hostId,inputId,previewFn);});
 }
@@ -2019,7 +2032,8 @@ function renderLevelGallery(){
  const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients";
  const seen=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&!seen.has(x.url||x.id)&&seen.add(x.url||x.id)).slice(0,60);
  const count=$("level-gallery-count");if(count)count.textContent=items.length+" images";
- host.innerHTML=items.map(x=>{const art=x.url?'<img class="template-art-image" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="template-gradient" style="background:linear-gradient(125deg,'+(x.colors||["#182d5c","#7353bd"]).join(",")+')"></span>';return '<div class="level-image-option"><button class="level-image-tile '+(x.id===selectedLevelTemplate?'selected':'')+'" data-template="'+x.id+'" type="button" title="'+escapeHtml(x.name)+'" aria-label="Use '+escapeHtml(x.name)+'">'+art+'</button><button class="level-image-test" data-test-template="'+x.id+'" type="button">Test</button></div>';}).join("");
+ host.innerHTML=items.map(x=>{const art=x.url?'<img class="template-art-image" data-gallery-image="'+x.id+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="template-gradient" style="background:linear-gradient(125deg,'+(x.colors||["#182d5c","#7353bd"]).join(",")+')"></span>';return '<div class="level-image-option"><button class="level-image-tile '+(x.id===selectedLevelTemplate?'selected':'')+'" data-template="'+x.id+'" type="button" title="'+escapeHtml(x.name)+'" aria-label="Use '+escapeHtml(x.name)+'">'+art+'</button><button class="level-image-test" data-test-template="'+x.id+'" type="button">Test</button></div>';}).join("");
+ bindGalleryImageFallbacks(host);
  host.querySelectorAll("[data-template]").forEach(el=>el.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.template);selectedLevelTemplate=item?.id||"aurora";host.querySelectorAll("[data-template]").forEach(y=>y.classList.toggle("selected",y===el));$("level-background-image").value=item?.url||"";updateLevelPreview();}));
  host.querySelectorAll("[data-test-template]").forEach(el=>el.addEventListener("click",async()=>{if(!selectedGuild)return;const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.testTemplate),status=$("leveling-status");const old=el.textContent;el.disabled=true;el.textContent="Sending…";if(status)status.textContent="Sending rank-card test…";try{const leveling={...readLeveling(),template:item?.id||selectedLevelTemplate,backgroundImage:item?.url||"",channelId:$("level-channel").value};await api("/api/guilds/"+selectedGuild.id+"/test-level-card",{method:"POST",body:JSON.stringify({leveling})});if(status)status.textContent="Rank-card test sent to the Level Up channel.";}catch(error){if(status)status.textContent=error.message;}finally{el.disabled=false;el.textContent=old;}}));
 }
