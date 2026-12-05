@@ -987,6 +987,30 @@ const LEVEL_GALLERY=[
     "url": "https://images.alphacoders.com/985/thumb-1920-985785.png"
   },
   {
+    "id": "anime-37",
+    "cat": "anime",
+    "name": "One Piece — Straw Hat Crew",
+    "url": "https://images2.alphacoders.com/851/thumb-1920-851045.jpg"
+  },
+  {
+    "id": "anime-38",
+    "cat": "anime",
+    "name": "One Piece — Monkey D. Luffy",
+    "url": "https://images8.alphacoders.com/141/thumb-1920-1410871.jpg"
+  },
+  {
+    "id": "anime-39",
+    "cat": "anime",
+    "name": "One Piece — Crew Adventure",
+    "url": "https://images.alphacoders.com/851/thumb-1920-851040.jpg"
+  },
+  {
+    "id": "anime-40",
+    "cat": "anime",
+    "name": "One Piece — Luffy Gear 5",
+    "url": "https://images.alphacoders.com/139/thumb-1920-1392304.jpg"
+  },
+  {
     "id": "movies-01",
     "cat": "movies",
     "name": "Cinema Seats",
