@@ -808,31 +808,31 @@ const LEVEL_GALLERY=[
     "id": "anime-27",
     "cat": "anime",
     "name": "Boruto — Boruto, Sarada & Mitsuki",
-    "url": "https://images3.alphacoders.com/727/thumb-1920-727044.png"
+    "url": "https://images8.alphacoders.com/727/thumb-1920-727010.png"
   },
   {
     "id": "anime-28",
     "cat": "anime",
     "name": "Boruto — Next Generation Team",
-    "url": "https://images6.alphacoders.com/817/thumb-1920-817360.png"
+    "url": "https://images2.alphacoders.com/810/thumb-1920-810463.png"
   },
   {
     "id": "anime-29",
     "cat": "anime",
     "name": "Boruto — Team Portrait",
-    "url": "https://images8.alphacoders.com/727/thumb-1920-727042.png"
+    "url": "https://images7.alphacoders.com/818/thumb-1920-818922.png"
   },
   {
     "id": "anime-30",
     "cat": "anime",
     "name": "Boruto — Sarada, Mitsuki & Boruto",
-    "url": "https://images4.alphacoders.com/945/thumb-1920-945466.png"
+    "url": "https://images8.alphacoders.com/122/1229414.jpg"
   },
   {
     "id": "anime-36",
     "cat": "anime",
     "name": "Boruto — Team Trio",
-    "url": "https://images6.alphacoders.com/833/833621.jpg"
+    "url": "https://images4.alphacoders.com/810/810333.png"
   },
   {
     "id": "gradient-16",
@@ -1115,6 +1115,18 @@ const LEVEL_GALLERY=[
     "cat": "anime",
     "name": "Koya TV Background 32",
     "url": "https://cdn.koya.gg/gallery/l/6KFaTNc.png"
+  },
+  {
+    "id": "koya-landscape-01",
+    "cat": "landscapes",
+    "name": "Koya Landscape Background 01",
+    "url": "https://cdn.koya.gg/gallery/l/wh-z8odwg.jpg"
+  },
+  {
+    "id": "koya-landscape-02",
+    "cat": "landscapes",
+    "name": "Koya Landscape Background 02",
+    "url": "https://cdn.koya.gg/gallery/l/wh-285e6x.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
