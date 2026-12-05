@@ -579,21 +579,57 @@ const LEVEL_GALLERY=[
 {id:"sunset",name:"Sunset",cat:"gradients",url:"",colors:["#8e3e61","#ed9a4d"]},
 {id:"midnight",name:"Midnight",cat:"gradients",url:"",colors:["#101827","#34445d"]},
 {id:"emerald",name:"Emerald",cat:"gradients",url:"",colors:["#07534e","#30a878"]},
-{id:"discord-wave",name:"Purple Wave",cat:"discord",url:"https://images.unsplash.com/photo-1758843420234-e1b6fb0b4f5b?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=1200"},
-{id:"discord-night",name:"Neon Night",cat:"discord",url:"https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI1LTA3L3NyLWltYWdlLTE2MDYyNS1iZTMtcy0xNTUyLmpwZw.jpg"},
-{id:"mountain-sunset",name:"Mountain Sunset",cat:"landscapes",url:"https://wallpaperbat.com/img/53457768-sunset-mountains-landscape-photo.jpg"},
-{id:"forest-stream",name:"Forest Stream",cat:"landscapes",url:"https://backiee.com/static/wallpapers/3840x2160/391595.jpg"},
+{id:"discord-wave",name:"Purple Wave",cat:"discord",url:"https://images.unsplash.com/photo-1758843420234-e1b6fb0b4f5b?fm=jpg&ixlib=rb-4.1.0&q=80&w=1200"},
+{id:"discord-night",name:"Neon Night",cat:"discord",url:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},
+{id:"mountain-sunset",name:"Mountain Sunset",cat:"landscapes",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"},
+{id:"forest-stream",name:"Forest Stream",cat:"landscapes",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"},
 {id:"game-realm",name:"Mystic Realm",cat:"games",url:"https://images5.alphacoders.com/134/thumb-1920-1341331.jpeg"},
-{id:"game-fantasy",name:"Fantasy World",cat:"games",url:"https://images5.alphacoders.com/134/thumb-1920-1341331.jpeg"},
-{id:"cinema-peak",name:"Dark Cinema",cat:"movies",url:"https://steelpeakproperties.com/assets/mountains-dark-DrXbsN-6.jpg"},
-{id:"galaxy",name:"Galaxy Nebula",cat:"space",url:"https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTA4L3Jhd3BpeGVsb2ZmaWNlMV9waG90b19vZl9hbl9hbWF6aW5nX25lYnVsYV9pbl9kZWVwX3NwYWNlX3dpdGhfdl8zYWIwNGExNC00OWQ5LTRkY2ItOWFiYy0xMWY0MDVlMDBiYWRfMS5qcGc.jpg"},
-{id:"enchanted-forest",name:"Enchanted Forest",cat:"fantasy",url:"https://img.magnific.com/free-photo/utopic-iridescent-forest-landscape_23-2151888948.jpg?q=80&semt=ais_test_b&w=1200"},
-{id:"sakura",name:"Sakura Meadow",cat:"cute",url:"https://likeapic.com/files/5200/pink-sakura-in-meadow-with-green-grass_3840x2160.jpg"},
-{id:"pastel-clouds",name:"Pastel Clouds",cat:"cute",url:"https://worldofprintables.com/wp-content/uploads/2023/06/Soft-Pastel-Wallpaper-1050x588.jpg"}
+{id:"game-fable",name:"Fable Adventure",cat:"games",url:"https://www.gamewallpapers.com/wallpapers_slechte_compressie/01wallpapers/wallpaper_fable_01_1920x1080.jpg"},
+{id:"game-aeternum",name:"New World",cat:"games",url:"https://img.uhdpaper.com/wallpaper/new-world-aeternum-game-185%403%40b-pc-4k.jpg"},
+{id:"game-elden",name:"Fantasy Valley",cat:"games",url:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"},
+{id:"game-arcane",name:"Arcane Realm",cat:"games",url:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},
+{id:"cinema-peak",name:"Dark Cinema",cat:"movies",url:"https://images.unsplash.com/photo-1489599849927-2ee91c9c9a57?auto=format&fit=crop&w=1200&q=85"},
+{id:"galaxy",name:"Galaxy Nebula",cat:"space",url:"https://likeapic.com/files/3188/red-blue-cosmic-nebula_1366x768.jpg"},
+{id:"space-lagoon",name:"Lagoon Nebula",cat:"space",url:"https://img1.wallspic.com/crops/7/7/4/0/8/180477/180477-nebulosa_de_la_laguna-el_telescopio_espacial_hubble-la_nasa-estrella-rata-1920x1080.jpg"},
+{id:"space-stars",name:"Starfield",cat:"space",url:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85"},
+{id:"space-blue",name:"Blue Nebula",cat:"space",url:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"},
+{id:"space-galaxy",name:"Deep Galaxy",cat:"space",url:"https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=85"},
+{id:"enchanted-forest",name:"Enchanted Forest",cat:"fantasy",url:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"},
+{id:"sakura",name:"Sakura Meadow",cat:"cute",url:"https://www.xtrafondos.com/wallpapers/gran-vista-a-paisaje-anime-de-primavera-13854.jpg"},
+{id:"pastel-clouds",name:"Pastel Clouds",cat:"cute",url:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85"},
+{id:"anime-sakura",name:"Anime Spring",cat:"anime",url:"https://www.xtrafondos.com/wallpapers/gran-vista-a-paisaje-anime-de-primavera-13854.jpg"},
+{id:"anime-twilight",name:"Anime Twilight",cat:"anime",url:"https://cdn.theanimegallery.com/theanimegallery/c691db85-1080-4dd6-ab1f-0b99dc6834a3-moving-screensavers.webp"},
+{id:"anime-mountain",name:"Anime Mountain Lake",cat:"anime",url:"https://img.magnific.com/premium-photo/anime-mountain-river-green-meadow-landscape-wallpaper_776894-103082.jpg?q=80&semt=ais_hybrid&w=1200"},
+{id:"anime-bluehour",name:"Anime Blue Hour",cat:"anime",url:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"},
+{id:"anime-dream",name:"Anime Dreamscape",cat:"anime",url:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"}
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
-function renderLevelGallery(){const host=$("level-template-grid");if(!host)return;const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients";const chosen=selectedLevelTemplate;const items=LEVEL_GALLERY.filter(x=>x.cat===cat);$("level-gallery-count").textContent=items.length+" backgrounds";host.innerHTML=items.map(x=>'<button class="level-template '+(x.id===chosen?'selected':'')+'" data-template="'+x.id+'" type="button" aria-label="Select '+x.name+'"><span class="template-art" style="'+(x.url?'background-image:linear-gradient(180deg,rgba(8,12,24,.08),rgba(8,12,24,.62)),url(&quot;'+x.url+'&quot;)':'background-image:linear-gradient(125deg,'+x.colors[0]+','+x.colors[1])+')"><b>RANK 04</b><strong>LEVEL 12</strong><i></i></span><span>'+x.name+'</span></button>').join("");host.querySelectorAll("[data-template]").forEach(el=>el.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.template);selectedLevelTemplate=item?.id||"aurora";document.querySelectorAll("[data-template]").forEach(y=>y.classList.toggle("selected",y===el));$("level-background-image").value=item?.url||"";updateLevelPreview();}));}
-function updateLevelPreview(){const t=selectedLevelTemplate||"aurora",g=levelColors(t),card=$("rank-card-live");if(!card)return;const bg=$("level-background-image").value.trim();card.style.background=bg?"linear-gradient(120deg,rgba(0,0,0,.25),rgba(0,0,0,.25)),url('"+bg.replace(/'/g,"%27")+"') center/cover":"linear-gradient(120deg,"+g[0]+","+g[1]+")";card.style.backgroundColor=$("level-bg-color").value;card.style.color=$("level-text-color").value;card.style.fontFamily=$("level-font").value;card.querySelector(".rank-xp-track").style.background=$("level-xp-bg-color").value;card.querySelector(".rank-xp-track span").style.background=$("level-xp-color").value;card.querySelector(".rank-card-live>strong")?.style.setProperty("color",$("level-rank-color").value);}
+function renderLevelGallery(){
+ const host=$("level-template-grid");if(!host)return;
+ const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients";
+ const chosen=selectedLevelTemplate,items=LEVEL_GALLERY.filter(x=>x.cat===cat);
+ $("level-gallery-count").textContent=items.length+" backgrounds";
+ host.innerHTML=items.map(x=>{
+  const fallback=x.colors?x.colors.join(","):"#263b5d,#111827";
+  const art=x.url?'<img class="template-art-image" src="'+x.url+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':"";
+  return '<button class="level-template '+(x.id===chosen?'selected':'')+'" data-template="'+x.id+'" type="button" aria-label="Select '+x.name+'"><span class="template-art" style="background:linear-gradient(125deg,'+fallback+')">'+art+'<span class="template-shade"></span><b>RANK 04</b><strong>LEVEL 12</strong><i></i></span><span>'+x.name+'</span></button>';
+ }).join("");
+ host.querySelectorAll("[data-template]").forEach(el=>el.addEventListener("click",()=>{
+  const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.template);selectedLevelTemplate=item?.id||"aurora";
+  document.querySelectorAll("[data-template]").forEach(y=>y.classList.toggle("selected",y===el));
+  $("level-background-image").value=item?.url||"";updateLevelPreview();
+ }));
+}
+function updateLevelPreview(){
+ const t=selectedLevelTemplate||"aurora",g=levelColors(t),card=$("rank-card-live");if(!card)return;
+ const bg=$("level-background-image").value.trim(),image=$("rank-card-bg");
+ if(image){if(bg){image.src=bg;image.style.display="block";}else{image.removeAttribute("src");image.style.display="none";}}
+ card.style.background="linear-gradient(120deg,"+g[0]+","+g[1]+")";
+ card.style.color=$("level-text-color").value;card.style.fontFamily=$("level-font").value;
+ card.querySelector(".rank-xp-track").style.background=$("level-xp-bg-color").value;
+ card.querySelector(".rank-xp-track span").style.background=$("level-xp-color").value;
+ card.querySelector(".rank-card-live>strong")?.style.setProperty("color",$("level-rank-color").value);
+}
 
 function renderLevelRewards(){const host=$("level-role-list");if(!host)return;host.innerHTML=levelRewardRows.length?levelRewardRows.map((r,n)=>{const role=levelRoleCatalog.find(x=>String(x.id)===r.roleId);return '<div class="level-role-item"><span><b>'+escapeHtml(role?.name||"Unknown role")+'</b><small>Unlocks at Level '+r.level+'</small></span><button type="button" data-remove-level-role="'+n+'">×</button></div>';}).join(""):'<p class="preview-note">No level rewards added.</p>';host.querySelectorAll("[data-remove-level-role]").forEach(x=>x.addEventListener("click",()=>{levelRewardRows.splice(Number(x.dataset.removeLevelRole),1);renderLevelRewards();}));}
 function setMulti(id,values=[]){const el=$(id);if(!el)return;const set=new Set((values||[]).map(String));[...el.options].forEach(o=>o.selected=set.has(o.value));}
