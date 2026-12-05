@@ -307,7 +307,7 @@ async function openGuild(id){
     .then(()=>$("autoroles-status").textContent="Auto Roles is now ON. Choose the roles to assign to new members.")
     .catch(error=>{$("autoroles-enabled").checked=false;$("autoroles-status").textContent="Could not enable Auto Roles: "+error.message;});
   }
-  $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channelOptions.length?"Loaded "+channelOptions.length+" text channels.":"No text channels were returned by the dashboard API.");updateWelcomePreview();showPage("welcome");
+  const channelDiagnostic=channelPayload?.diagnostic; $("save-status").textContent=channelResult.status==="rejected"?"Channels could not load: "+channelResult.reason.message:(channelOptions.length?"Loaded "+channelOptions.length+" text channels.":"No text channels returned. "+(channelDiagnostic?"Source: "+channelDiagnostic.source+" · Cache: "+channelDiagnostic.cacheSize+" · Fetch error: "+(channelDiagnostic.fetchError||"none"):"No diagnostic received."));updateWelcomePreview();showPage("welcome");
  }catch(error){
   $("save-status").textContent="Controls opened, but server data could not load: "+error.message;
   updateWelcomePreview();showPage("welcome");console.error("Server controls load failed:",error);
