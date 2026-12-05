@@ -582,3 +582,18 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .level-inline-settings .level-role-add{margin-bottom:14px}
 .gallery-image-fallback{background:linear-gradient(135deg,#1c2c50,#6851a6)!important}
 .gallery-image-fallback:after{content:"Preview unavailable";display:grid;place-items:center;min-height:100%;color:#fff;font-size:12px;font-weight:700;opacity:.8}
+
+
+/* Larger Level Up wallpaper cards: show the complete 16:9 image without cropping. */
+.level-images-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+.level-image-tile{aspect-ratio:16/9!important;min-height:0!important;height:auto!important;background:#111827!important}
+.level-image-tile img{object-fit:contain!important;object-position:center!important;transform:none!important}
+.level-image-tile:hover img{transform:none!important}
+@media(max-width:650px){
+ .level-images-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .level-image-tile{aspect-ratio:16/9!important;min-height:0!important}
+}
+.shared-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.shared-gallery-art{aspect-ratio:16/9!important;background:#111827!important}
+.shared-gallery-art img{object-fit:contain!important;object-position:center!important}
+@media(max-width:520px){.shared-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
