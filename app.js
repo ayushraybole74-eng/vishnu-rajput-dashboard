@@ -402,18 +402,32 @@ function bindGalleryImageFallbacks(root,category){
  const claimedFallbacks=new Set();
  const direct=x=>x.url&&(x.url.includes('images.unsplash.com')||((x.url.includes('alphacoders.com')||x.url.includes('wallpapersden.com')||x.url.includes('xtrafondos.com'))&&/\.(jpg|jpeg|png|webp)(\?|$)/i.test(x.url)));
  const all=LEVEL_GALLERY.filter(x=>x.cat===category&&direct(x));
- root.querySelectorAll('img[data-gallery-image]').forEach(img=>{if(img.getAttribute('src'))claimedFallbacks.add(img.getAttribute('src'));});
  root.querySelectorAll('img[data-gallery-image]').forEach(img=>{
   const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);if(!item)return;
-  const ownIndex=all.findIndex(x=>x.id===item.id);
-  const pool=all.filter(x=>x.id!==item.id).map((x,n)=>({url:x.url,order:(n-ownIndex+all.length)%all.length})).sort((a,b)=>a.order-b.order);
-  let attempt=0;
+  let tried=new Set([img.src]);
   img.addEventListener('error',()=>{
-   if(category==="anime"){img.style.display="none";const art=img.closest('.shared-gallery-art,.level-image-tile');if(art)art.classList.add('gallery-image-fallback');return;}
-   let next;
-   while(attempt<pool.length&&!next){const candidate=pool[attempt++].url;if(!claimedFallbacks.has(candidate)){claimedFallbacks.add(candidate);next=candidate;}}
-   if(next){img.src=next;img.dataset.resolvedFallback='true';return;}
-   img.style.display='none';const art=img.closest('.shared-gallery-art,.level-image-tile');if(art)art.classList.add('gallery-image-fallback');
+   // Alpha Coders stores images on numbered CDN shards. Try each shard for
+   // the same wallpaper before showing an unavailable placeholder.
+   const current=img.src;
+   const match=current.match(/^https:\/\/(?:images\d*\.alphacoders\.com)\/(.+)$/i);
+   if(match){
+    const path=match[1];
+    for(let shard=1;shard<=9;shard++){
+     const candidate='https://images'+shard+'.alphacoders.com/'+path;
+     if(!tried.has(candidate)){tried.add(candidate);img.src=candidate;return;}
+    }
+    const base='https://images.alphacoders.com/'+path;
+    if(!tried.has(base)){tried.add(base);img.src=base;return;}
+   }
+   if(category!=="anime"){
+    const ownIndex=all.findIndex(x=>x.id===item.id);
+    const pool=all.filter(x=>x.id!==item.id).map((x,n)=>({url:x.url,order:(n-ownIndex+all.length)%all.length})).sort((a,b)=>a.order-b.order);
+    const next=pool.find(x=>!claimedFallbacks.has(x.url));
+    if(next){claimedFallbacks.add(next.url);img.src=next.url;img.dataset.resolvedFallback='true';return;}
+   }
+   img.style.display='none';
+   const art=img.closest('.shared-gallery-art,.level-image-tile');
+   if(art)art.classList.add('gallery-image-fallback');
   });
  });
 }
@@ -843,14 +857,14 @@ const LEVEL_GALLERY=[
   {
     "id": "anime-15",
     "cat": "anime",
-    "name": "Naruto — Digital Art",
-    "url": "https://images.alphacoders.com/121/thumb-1920-1210208.png"
+    "name": "Naruto — Naruto and Boruto Legacy",
+    "url": "https://images.alphacoders.com/987/thumb-1920-987930.png"
   },
   {
     "id": "anime-16",
     "cat": "anime",
-    "name": "Naruto — Hinata",
-    "url": "https://images.alphacoders.com/119/thumb-1920-1195412.jpg"
+    "name": "Naruto — Legacy Wallpaper",
+    "url": "https://images.alphacoders.com/727/thumb-1920-727006.png"
   },
   {
     "id": "anime-17",
@@ -935,6 +949,42 @@ const LEVEL_GALLERY=[
     "cat": "anime",
     "name": "Boruto — Hinata",
     "url": "https://images.alphacoders.com/793/thumb-1920-793231.jpg"
+  },
+  {
+    "id": "anime-31",
+    "cat": "anime",
+    "name": "One Punch Man — Saitama",
+    "url": "https://images3.alphacoders.com/654/thumb-1920-654232.jpg"
+  },
+  {
+    "id": "anime-32",
+    "cat": "anime",
+    "name": "One Punch Man — Saitama Action",
+    "url": "https://images.alphacoders.com/741/thumb-1920-741091.jpg"
+  },
+  {
+    "id": "anime-33",
+    "cat": "anime",
+    "name": "My Hero Academia — Heroes",
+    "url": "https://images5.alphacoders.com/809/thumb-1920-809101.png"
+  },
+  {
+    "id": "anime-34",
+    "cat": "anime",
+    "name": "Chainsaw Man — Denji",
+    "url": "https://images6.alphacoders.com/134/thumb-1920-1345656.png"
+  },
+  {
+    "id": "anime-35",
+    "cat": "anime",
+    "name": "Bleach — Thousand Year Blood War",
+    "url": "https://images.alphacoders.com/132/thumb-1920-1323303.jpg"
+  },
+  {
+    "id": "anime-36",
+    "cat": "anime",
+    "name": "Boruto — Naruto Next Generations V3",
+    "url": "https://images.alphacoders.com/985/thumb-1920-985785.png"
   },
   {
     "id": "movies-01",
