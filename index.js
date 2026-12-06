@@ -282,7 +282,7 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
       const config = botConfig();
       if (config) {
         const botData = await botRequest(config, "/internal/guilds");
-        botMap = new Map((botData.guilds || []).map(g => [g.id, g]));
+        botMap = new Set((Array.isArray(botData.guilds) ? botData.guilds : []).map(g => String(g.id || "")));
         botServiceAvailable = true;
       } else {
         console.warn("Bot service is not configured; returning Discord server list without bot status.");
@@ -297,7 +297,7 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
       name: g.name,
       icon: g.icon,
       canManage: canManageGuild(g),
-      botPresent: botMap.has(g.id),
+      botPresent: botMap.has(String(g.id)),
       botServiceAvailable,
       settings: getGuildSettings(g.id)
     })));
