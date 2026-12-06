@@ -189,10 +189,11 @@ function renderGuildCards(list){
  const host=$("guild-grid");
  if(!list.length){host.innerHTML='<div class="empty">No servers match your search.</div>';return;}
  host.innerHTML=list.map(g=>{
+   const serverName=String(g.name||"Unknown server");
    const icon=g.icon?`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=96`:"";
    const status=!g.canManage?"NO MANAGE PERMISSION":(g.botPresent?"BOT CONNECTED":"BOT NOT ADDED");
    const action=!g.canManage?'<span class="guild-action muted">No access</span>':('<button class="guild-action manage-guild" type="button">Open Dashboard <span>→</span></button>'+(!g.botPresent?'<button class="guild-action add-guild" type="button">Add Bot <span>↗</span></button>':''));
-   return `<article class="guild-card ${g.canManage?"":"guild-unavailable"}" data-guild-card="${g.id}"><div class="guild-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(g.name.slice(0,2).toUpperCase())}</div><div class="guild-info"><b>${escapeHtml(g.name)}</b><small>${status}</small></div>${action}</article>`;
+   return `<article class="guild-card ${g.canManage?"":"guild-unavailable"}" data-guild-card="${g.id}"><div class="guild-icon">${icon?`<img src="${icon}" alt="">`:escapeHtml(serverName.slice(0,2).toUpperCase())}</div><div class="guild-info"><b>${escapeHtml(serverName)}</b><small>${status}</small></div>${action}</article>`;
   }).join("");
  host.querySelectorAll("[data-guild-card]").forEach(card=>card.addEventListener("click",event=>{
   if(event.target.closest(".add-guild"))return;
