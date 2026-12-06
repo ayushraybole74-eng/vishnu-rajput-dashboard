@@ -722,3 +722,17 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .koya-gallery-item-name{font-size:11px;padding:3px 4px}
 .koya-gallery-item.selected{border-width:2px;padding:5px}
 @media(max-width:650px){.koya-gallery-backdrop{padding:7px}.koya-gallery-dialog{width:calc(100vw - 14px);max-height:92vh}.koya-gallery-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}.koya-gallery-thumb{aspect-ratio:16/9}.video-style-grid{grid-template-columns:1fr}.dynamic-image-preview{border-radius:9px}}
+
+
+/* Stable Koya-inspired Level Up / rank preview */
+.rank-card-live{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.18);background-size:cover;background-position:center}
+.rank-card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1}
+.rank-card-live:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(4,8,18,.42),rgba(4,8,18,.14));pointer-events:none}
+.rank-avatar{position:absolute;z-index:1;left:11%;top:50%;transform:translate(-50%,-50%);width:clamp(48px,12%,88px);height:auto;aspect-ratio:1;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#26364e;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.rank-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.rank-user{position:absolute;z-index:1;left:25%;right:19%;top:50%;transform:translateY(-50%);display:grid;gap:clamp(4px,1.1vw,9px);min-width:0}
+.rank-user b{font-size:clamp(13px,2.7vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-user small{font-size:clamp(8px,1.4vw,12px)}
+.rank-xp-track{height:clamp(6px,1.4vw,10px)}
+.rank-card-live>strong{position:absolute;z-index:1;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(10px,2vw,16px);text-shadow:0 2px 8px rgba(0,0,0,.75)}
+@media(max-width:650px){.rank-card-live{aspect-ratio:16/9}.rank-avatar{left:12%;width:12%}.rank-user{left:25%;right:20%}.rank-card-live>strong{right:4%;font-size:9px}}
