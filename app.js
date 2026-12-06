@@ -1071,508 +1071,112 @@ const LEVEL_GALLERY=[
     ]
   },
   {
-    "id": "koya-tv-01",
-    "cat": "movies",
-    "name": "Koya TV Background 01",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1505-0.jpg"
+    "id": "fantasy-01",
+    "name": "Fantasy — Enchanted Forest",
+    "cat": "fantasy",
+    "url": "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-02",
-    "cat": "movies",
-    "name": "Koya TV Background 02",
-    "url": "https://cdn.koya.gg/gallery/l/tv-919-0.jpg"
+    "id": "fantasy-02",
+    "name": "Fantasy — Misty Mountains",
+    "cat": "fantasy",
+    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-03",
-    "cat": "movies",
-    "name": "Koya TV Background 03",
-    "url": "https://cdn.koya.gg/gallery/l/tv-919-1.jpg"
+    "id": "fantasy-03",
+    "name": "Fantasy — Golden Valley",
+    "cat": "fantasy",
+    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-04",
-    "cat": "movies",
-    "name": "Koya TV Background 04",
-    "url": "https://cdn.koya.gg/gallery/l/tv-41469-0.jpg"
+    "id": "fantasy-04",
+    "name": "Fantasy — Ancient Woods",
+    "cat": "fantasy",
+    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-05",
-    "cat": "movies",
-    "name": "Koya TV Background 05",
-    "url": "https://cdn.koya.gg/gallery/l/tv-41469-1.jpg"
+    "id": "fantasy-05",
+    "name": "Fantasy — Mountain Castle Mood",
+    "cat": "fantasy",
+    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-06",
-    "cat": "movies",
-    "name": "Koya TV Background 06",
-    "url": "https://cdn.koya.gg/gallery/l/tv-48450-0.jpg"
+    "id": "fantasy-06",
+    "name": "Fantasy — Moonlit Lake",
+    "cat": "fantasy",
+    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-07",
-    "cat": "movies",
-    "name": "Koya TV Background 07",
-    "url": "https://cdn.koya.gg/gallery/l/tv-48450-1.jpg"
+    "id": "anime-01",
+    "name": "Anime — Sakura Season",
+    "cat": "anime",
+    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-08",
-    "cat": "movies",
-    "name": "Koya TV Background 08",
-    "url": "https://cdn.koya.gg/gallery/l/tv-13615-0.jpg"
+    "id": "anime-02",
+    "name": "Anime — Neon City Mood",
+    "cat": "anime",
+    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-09",
-    "cat": "movies",
-    "name": "Koya TV Background 09",
-    "url": "https://cdn.koya.gg/gallery/l/tv-59698-0.jpg"
+    "id": "anime-03",
+    "name": "Anime — Dreamy Sunset",
+    "cat": "anime",
+    "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-10",
-    "cat": "movies",
-    "name": "Koya TV Background 10",
-    "url": "https://cdn.koya.gg/gallery/l/tv-63451-0.jpg"
+    "id": "anime-04",
+    "name": "Anime — Cherry Blossom Sky",
+    "cat": "anime",
+    "url": "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-11",
-    "cat": "movies",
-    "name": "Koya TV Background 11",
-    "url": "https://cdn.koya.gg/gallery/l/tv-63451-1.jpg"
+    "id": "anime-05",
+    "name": "Anime — Night Lights",
+    "cat": "anime",
+    "url": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-12",
-    "cat": "movies",
-    "name": "Koya TV Background 12",
-    "url": "https://cdn.koya.gg/gallery/l/tv-40-0.jpg"
+    "id": "anime-06",
+    "name": "Anime — Colorful Horizon",
+    "cat": "anime",
+    "url": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-13",
-    "cat": "movies",
-    "name": "Koya TV Background 13",
-    "url": "https://cdn.koya.gg/gallery/l/tv-2071-0.jpg"
+    "id": "space-01",
+    "name": "Space — Earth From Orbit",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-14",
-    "cat": "movies",
-    "name": "Koya TV Background 14",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1536-0.jpg"
+    "id": "space-02",
+    "name": "Space — Blue Planet",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-15",
-    "cat": "movies",
-    "name": "Koya TV Background 15",
-    "url": "https://cdn.koya.gg/gallery/l/tv-2368-0.jpg"
+    "id": "space-03",
+    "name": "Space — Deep Nebula",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-16",
-    "cat": "movies",
-    "name": "Koya TV Background 16",
-    "url": "https://cdn.koya.gg/gallery/l/tv-69956-0.jpg"
+    "id": "space-04",
+    "name": "Space — Starry Sky",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-17",
-    "cat": "movies",
-    "name": "Koya TV Background 17",
-    "url": "https://cdn.koya.gg/gallery/l/tv-69956-1.jpg"
+    "id": "space-05",
+    "name": "Space — Milky Way",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1920&q=85"
   },
   {
-    "id": "koya-tv-18",
-    "cat": "movies",
-    "name": "Koya TV Background 18",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1121-0.jpg"
-  },
-  {
-    "id": "koya-tv-19",
-    "cat": "movies",
-    "name": "Koya TV Background 19",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1925-0.jpg"
-  },
-  {
-    "id": "koya-tv-20",
-    "cat": "movies",
-    "name": "Koya TV Background 20",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1925-1.jpg"
-  },
-  {
-    "id": "koya-tv-21",
-    "cat": "movies",
-    "name": "Koya TV Background 21",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1925-2.jpg"
-  },
-  {
-    "id": "koya-tv-22",
-    "cat": "movies",
-    "name": "Koya TV Background 22",
-    "url": "https://cdn.koya.gg/gallery/l/tv-5193-0.jpg"
-  },
-  {
-    "id": "koya-tv-23",
-    "cat": "movies",
-    "name": "Koya TV Background 23",
-    "url": "https://cdn.koya.gg/gallery/l/tv-5193-1.jpg"
-  },
-  {
-    "id": "koya-tv-24",
-    "cat": "movies",
-    "name": "Koya TV Background 24",
-    "url": "https://cdn.koya.gg/gallery/l/tv-18260-0.jpg"
-  },
-  {
-    "id": "koya-tv-25",
-    "cat": "movies",
-    "name": "Koya TV Background 25",
-    "url": "https://cdn.koya.gg/gallery/l/tv-4201-0.jpg"
-  },
-  {
-    "id": "koya-tv-26",
-    "cat": "movies",
-    "name": "Koya TV Background 26",
-    "url": "https://cdn.koya.gg/gallery/l/4v5PlEx.png"
-  },
-  {
-    "id": "koya-tv-27",
-    "cat": "movies",
-    "name": "Koya TV Background 27",
-    "url": "https://cdn.koya.gg/gallery/l/QGSWT4q.png"
-  },
-  {
-    "id": "koya-tv-28",
-    "cat": "movies",
-    "name": "Koya TV Background 28",
-    "url": "https://cdn.koya.gg/gallery/l/3xI0aVb.png"
-  },
-  {
-    "id": "koya-tv-29",
-    "cat": "movies",
-    "name": "Koya TV Background 29",
-    "url": "https://cdn.koya.gg/gallery/l/lSXOQjH.png"
-  },
-  {
-    "id": "koya-tv-30",
-    "cat": "movies",
-    "name": "Koya TV Background 30",
-    "url": "https://cdn.koya.gg/gallery/l/sNrWxCp.png"
-  },
-  {
-    "id": "koya-tv-31",
-    "cat": "movies",
-    "name": "Koya TV Background 31",
-    "url": "https://cdn.koya.gg/gallery/l/crlzg5p.png"
-  },
-  {
-    "id": "koya-tv-32",
-    "cat": "movies",
-    "name": "Koya TV Background 32",
-    "url": "https://cdn.koya.gg/gallery/l/6KFaTNc.png"
-  },
-  {
-    "id": "koya-landscape-01",
-    "cat": "landscapes",
-    "name": "Koya Landscape 01",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z8odwg.jpg"
-  },
-  {
-    "id": "koya-landscape-02",
-    "cat": "landscapes",
-    "name": "Koya Landscape 02",
-    "url": "https://cdn.koya.gg/gallery/l/wh-285e6x.jpg"
-  },
-  {
-    "id": "koya-landscape-03",
-    "cat": "landscapes",
-    "name": "Koya Landscape 03",
-    "url": "https://cdn.koya.gg/gallery/l/wh-r2g7rm.jpg"
-  },
-  {
-    "id": "koya-landscape-04",
-    "cat": "landscapes",
-    "name": "Koya Landscape 04",
-    "url": "https://cdn.koya.gg/gallery/l/wh-n65epw.jpg"
-  },
-  {
-    "id": "koya-landscape-05",
-    "cat": "landscapes",
-    "name": "Koya Landscape 05",
-    "url": "https://cdn.koya.gg/gallery/l/wh-72rd8e.jpg"
-  },
-  {
-    "id": "koya-landscape-06",
-    "cat": "landscapes",
-    "name": "Koya Landscape 06",
-    "url": "https://cdn.koya.gg/gallery/l/wh-dgzj9o.jpg"
-  },
-  {
-    "id": "koya-landscape-07",
-    "cat": "landscapes",
-    "name": "Koya Landscape 07",
-    "url": "https://cdn.koya.gg/gallery/l/wh-l8vp7y.jpg"
-  },
-  {
-    "id": "koya-landscape-08",
-    "cat": "landscapes",
-    "name": "Koya Landscape 08",
-    "url": "https://cdn.koya.gg/gallery/l/wh-e7kpl8.jpg"
-  },
-  {
-    "id": "koya-landscape-09",
-    "cat": "landscapes",
-    "name": "Koya Landscape 09",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z8wxyy.jpg"
-  },
-  {
-    "id": "koya-landscape-10",
-    "cat": "landscapes",
-    "name": "Koya Landscape 10",
-    "url": "https://cdn.koya.gg/gallery/l/wh-13mk9v.jpg"
-  },
-  {
-    "id": "koya-landscape-11",
-    "cat": "landscapes",
-    "name": "Koya Landscape 11",
-    "url": "https://cdn.koya.gg/gallery/l/wh-5g22q5.jpg"
-  },
-  {
-    "id": "koya-landscape-12",
-    "cat": "landscapes",
-    "name": "Koya Landscape 12",
-    "url": "https://cdn.koya.gg/gallery/l/wh-0qo2r4.jpg"
-  },
-  {
-    "id": "koya-landscape-13",
-    "cat": "landscapes",
-    "name": "Koya Landscape 13",
-    "url": "https://cdn.koya.gg/gallery/l/wh-x6pl9v.jpg"
-  },
-  {
-    "id": "koya-landscape-14",
-    "cat": "landscapes",
-    "name": "Koya Landscape 14",
-    "url": "https://cdn.koya.gg/gallery/l/wh-dp19wl.jpg"
-  },
-  {
-    "id": "koya-landscape-15",
-    "cat": "landscapes",
-    "name": "Koya Landscape 15",
-    "url": "https://cdn.koya.gg/gallery/l/wh-2yxp16.jpg"
-  },
-  {
-    "id": "koya-landscape-16",
-    "cat": "landscapes",
-    "name": "Koya Landscape 16",
-    "url": "https://cdn.koya.gg/gallery/l/wh-x8z9yo.jpg"
-  },
-  {
-    "id": "koya-landscape-17",
-    "cat": "landscapes",
-    "name": "Koya Landscape 17",
-    "url": "https://cdn.koya.gg/gallery/l/wh-6oxgp6.jpg"
-  },
-  {
-    "id": "koya-landscape-18",
-    "cat": "landscapes",
-    "name": "Koya Landscape 18",
-    "url": "https://cdn.koya.gg/gallery/l/wh-967zyk.jpg"
-  },
-  {
-    "id": "koya-landscape-19",
-    "cat": "landscapes",
-    "name": "Koya Landscape 19",
-    "url": "https://cdn.koya.gg/gallery/l/wh-k7jmg6.jpg"
-  },
-  {
-    "id": "koya-landscape-20",
-    "cat": "landscapes",
-    "name": "Koya Landscape 20",
-    "url": "https://cdn.koya.gg/gallery/l/wh-r7zm17.jpg"
-  },
-  {
-    "id": "koya-landscape-21",
-    "cat": "landscapes",
-    "name": "Koya Landscape 21",
-    "url": "https://cdn.koya.gg/gallery/l/wh-4lgz32.jpg"
-  },
-  {
-    "id": "koya-landscape-22",
-    "cat": "landscapes",
-    "name": "Koya Landscape 22",
-    "url": "https://cdn.koya.gg/gallery/l/wh-j3qq15.jpg"
-  },
-  {
-    "id": "koya-landscape-23",
-    "cat": "landscapes",
-    "name": "Koya Landscape 23",
-    "url": "https://cdn.koya.gg/gallery/l/wh-8ovykj.jpg"
-  },
-  {
-    "id": "koya-landscape-24",
-    "cat": "landscapes",
-    "name": "Koya Landscape 24",
-    "url": "https://cdn.koya.gg/gallery/l/wh-p8gp83.jpg"
-  },
-  {
-    "id": "koya-landscape-25",
-    "cat": "landscapes",
-    "name": "Koya Landscape 25",
-    "url": "https://cdn.koya.gg/gallery/l/wh-2yoo1m.jpg"
-  },
-  {
-    "id": "koya-landscape-26",
-    "cat": "landscapes",
-    "name": "Koya Landscape 26",
-    "url": "https://cdn.koya.gg/gallery/l/wh-l8v3ey.jpg"
-  },
-  {
-    "id": "koya-landscape-27",
-    "cat": "landscapes",
-    "name": "Koya Landscape 27",
-    "url": "https://cdn.koya.gg/gallery/l/wh-3lp2md.jpg"
-  },
-  {
-    "id": "koya-landscape-28",
-    "cat": "landscapes",
-    "name": "Koya Landscape 28",
-    "url": "https://cdn.koya.gg/gallery/l/wh-ey7prw.jpg"
-  },
-  {
-    "id": "koya-landscape-29",
-    "cat": "landscapes",
-    "name": "Koya Landscape 29",
-    "url": "https://cdn.koya.gg/gallery/l/wh-rd7drw.jpg"
-  },
-  {
-    "id": "koya-landscape-30",
-    "cat": "landscapes",
-    "name": "Koya Landscape 30",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z8p9rj.jpg"
-  },
-  {
-    "id": "koya-landscape-31",
-    "cat": "landscapes",
-    "name": "Koya Landscape 31",
-    "url": "https://cdn.koya.gg/gallery/l/wh-z887yw.jpg"
-  },
-  {
-    "id": "koya-landscape-32",
-    "cat": "landscapes",
-    "name": "Koya Landscape 32",
-    "url": "https://cdn.koya.gg/gallery/l/wh-yxgmll.jpg"
-  },
-  {
-    "id": "koya-landscape-33",
-    "cat": "landscapes",
-    "name": "Koya Landscape 33",
-    "url": "https://cdn.koya.gg/gallery/l/wh-wqery6.jpg"
-  },
-  {
-    "id": "koya-landscape-34",
-    "cat": "landscapes",
-    "name": "Koya Landscape 34",
-    "url": "https://cdn.koya.gg/gallery/l/wh-kx98xd.jpg"
-  },
-  {
-    "id": "koya-landscape-35",
-    "cat": "landscapes",
-    "name": "Koya Landscape 35",
-    "url": "https://cdn.koya.gg/gallery/l/es49qwK.png"
-  },
-  {
-    "id": "koya-landscape-36",
-    "cat": "landscapes",
-    "name": "Koya Landscape 36",
-    "url": "https://cdn.koya.gg/gallery/l/UBITUg8.png"
-  },
-  {
-    "id": "koya-landscape-37",
-    "cat": "landscapes",
-    "name": "Koya Landscape 37",
-    "url": "https://cdn.koya.gg/gallery/l/y06fE4T.png"
-  },
-  {
-    "id": "koya-landscape-38",
-    "cat": "landscapes",
-    "name": "Koya Landscape 38",
-    "url": "https://cdn.koya.gg/gallery/l/vbOPkZ4.png"
-  },
-  {
-    "id": "koya-landscape-39",
-    "cat": "landscapes",
-    "name": "Koya Landscape 39",
-    "url": "https://cdn.koya.gg/gallery/l/W26rNNb.png"
-  },
-  {
-    "id": "koya-landscape-40",
-    "cat": "landscapes",
-    "name": "Koya Landscape 40",
-    "url": "https://cdn.koya.gg/gallery/l/Tb6TAxv.png"
-  },
-  {
-    "id": "koya-landscape-41",
-    "cat": "landscapes",
-    "name": "Koya Landscape 41",
-    "url": "https://cdn.koya.gg/gallery/l/QU8KLOr.png"
-  },
-  {
-    "id": "koya-landscape-42",
-    "cat": "landscapes",
-    "name": "Koya Landscape 42",
-    "url": "https://cdn.koya.gg/gallery/l/QJxbHmj.png"
-  },
-  {
-    "id": "koya-landscape-43",
-    "cat": "landscapes",
-    "name": "Koya Landscape 43",
-    "url": "https://cdn.koya.gg/gallery/l/vk12Jhq.png"
-  },
-  {
-    "id": "koya-landscape-44",
-    "cat": "landscapes",
-    "name": "Koya Landscape 44",
-    "url": "https://cdn.koya.gg/gallery/l/jh0brcw.png"
-  },
-  {
-    "id": "koya-landscape-45",
-    "cat": "landscapes",
-    "name": "Koya Landscape 45",
-    "url": "https://cdn.koya.gg/gallery/l/e7wNTbc.png"
-  },
-  {
-    "id": "koya-landscape-46",
-    "cat": "landscapes",
-    "name": "Koya Landscape 46",
-    "url": "https://cdn.koya.gg/gallery/l/epBvRPS.png"
-  },
-  {
-    "id": "koya-landscape-47",
-    "cat": "landscapes",
-    "name": "Koya Landscape 47",
-    "url": "https://cdn.koya.gg/gallery/l/GXyyG2d.png"
-  },
-  {
-    "id": "koya-landscape-48",
-    "cat": "landscapes",
-    "name": "Koya Landscape 48",
-    "url": "https://cdn.koya.gg/gallery/l/PZb54xG.png"
-  },
-  {
-    "id": "koya-gradient-blurple",
-    "cat": "gradients",
-    "name": "Koya — Blurple Gradient",
-    "url": "https://cdn.koya.gg/gallery/l/gradient-blurple.png"
-  },
-  {
-    "id": "koya-wh-vmoj8p",
-    "cat": "landscapes",
-    "name": "Koya Landscape — Vmoj8p",
-    "url": "https://cdn.koya.gg/gallery/l/wh-vmoj8p.webp"
-  },
-  {
-    "id": "koya-st-1245620",
-    "cat": "uncategorized",
-    "name": "Koya Background — ST 1245620",
-    "url": "https://cdn.koya.gg/gallery/l/st-1245620-0.webp"
-  },
-  {
-    "id": "koya-egwxhte",
-    "cat": "uncategorized",
-    "name": "Koya Background — Egwxhte",
-    "url": "https://cdn.koya.gg/gallery/l/Egwxhte.webp"
+    "id": "space-06",
+    "name": "Space — Cosmic Horizon",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920&q=85"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
