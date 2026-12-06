@@ -710,6 +710,18 @@ function readGoodbyeDesign(){const v=readVisualStyle("goodbye-style");const x=id
 function fillGoodbyeFields(config={}){renderSharedImagePicker('goodbye-image-gallery','goodbye-dynamic-background',updateGoodbyeImagePreview);const map={"goodbye-image":config.image||"","goodbye-thumbnail":config.thumbnail||"","goodbye-color":config.color||"#5865F2","goodbye-footer":config.footer||"","goodbye-footer-icon":config.footerIcon||"","goodbye-dynamic-background":config.dynamicImageBackground||""};for(const [id,value] of Object.entries(map))if($(id))$(id).value=value;$("goodbye-dynamic-enabled").checked=!!config.dynamicImageEnabled;const d=config.dynamicImageDesign||{};for(const [id,key] of [["goodbye-show-avatar","showAvatar"],["goodbye-show-username","showUsername"],["goodbye-show-welcome-text","showWelcomeText"],["goodbye-show-member-count","showMemberCount"]])$(id).checked=d[key]!==false;for(const [id,key] of [["goodbye-align-avatar","avatarX"],["goodbye-align-username","usernameX"],["goodbye-align-welcome","welcomeX"],["goodbye-align-member-count","memberCountX"]]){const x=Number(d[key]??50);$(id).value=x<36?"left":x>64?"right":"center";}fillVisualStyle("goodbye-style",d);renderSharedImagePicker("goodbye-image-gallery","goodbye-dynamic-background",updateGoodbyeImagePreview);updateGoodbyePreview();updateGoodbyeImagePreview();}
 
 document.querySelectorAll(".video-style-editor input,.video-style-editor select").forEach(el=>el.addEventListener("input",()=>{const prefix=el.id.startsWith("welcome-style-")?"welcome-style":"goodbye-style",out=$(prefix+"-overlay-opacity-value");if(out&&el.id.endsWith("overlay-opacity"))out.textContent=el.value+"%";if(prefix==="welcome-style")updateDynamicImagePreview();else updateGoodbyeImagePreview();}));
+document.querySelectorAll("[data-koya-layout-for]").forEach(group=>{
+ const select=$(group.dataset.koyaLayoutFor);if(!select)return;
+ const sync=()=>group.querySelectorAll("[data-koya-layout]").forEach(button=>button.classList.toggle("active",button.dataset.koyaLayout===select.value));
+ group.querySelectorAll("[data-koya-layout]").forEach(button=>button.addEventListener("click",()=>{
+  select.value=button.dataset.koyaLayout;
+  select.dispatchEvent(new Event("input",{bubbles:true}));
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+  sync();
+ }));
+ select.addEventListener("change",sync);sync();
+});
+
 function updateGoodbyePreview(){
  const render=s=>String(s||"").replace(/\$\{username\}/g,"NewMember").replace(/\$\{userdisplayname\}/g,"New Member").replace(/\$\{usermention\}/g,"@NewMember").replace(/\$\{guildname\}/g,selectedGuild?.name||"Your Server").replace(/\$\{guildmembercount\}/g,String(selectedGuild?.memberCount||1)).replace(/\{user\}/g,"@NewMember").replace(/\{server\}/g,selectedGuild?.name||"Your Server").replace(/\{count\}/g,String(selectedGuild?.memberCount||1));
  if($("goodbye-preview-text"))$("goodbye-preview-text").textContent=render($("goodbye-message")?.value);
