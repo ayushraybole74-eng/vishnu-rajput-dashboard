@@ -1603,8 +1603,7 @@ $("test-dm-welcome")?.addEventListener("click",async()=>{
 const status=$("dm-welcome-status");status.textContent="Saving settings and sending DM…";
 try{
  const payload={dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true}};
- await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(payload)});
- await api(`/api/guilds/${selectedGuild.id}/test-dm-welcome`,{method:"POST"});
+ await api(`/api/guilds/${selectedGuild.id}/test-dm-welcome`,{method:"POST",body:JSON.stringify({settings:payload})});
  status.textContent="Test DM sent to your signed-in Discord account.";
 }catch(e){status.textContent=e.message;}
 });
