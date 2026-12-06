@@ -416,7 +416,7 @@ function renderKoyaStyleImagePreview(prefix,kind){
  const panel=$(prefix+"-dynamic-preview");if(!panel)return;
  const enabled=!!$(prefix+"-dynamic-enabled")?.checked;
  panel.classList.toggle("hidden",!enabled);if(!enabled)return;
- const bg=($(prefix+"-dynamic-background")?.value||"").trim(),safeBg=/^https?:\\/\\//i.test(bg);
+ const bg=($(prefix+"-dynamic-background")?.value||"").trim(),safeBg=/^https?:\/\//i.test(bg);
  const d=kind==="welcome"?readDynamicDesign():readGoodbyeDesign();
  const opacity=Math.max(0,Math.min(100,Number(d.overlayOpacity??42)))/100,overlay=d.overlayColor||"#080c1c";
  panel.style.aspectRatio="16 / 9";panel.style.minHeight="0";panel.style.width="100%";panel.style.padding="0";
