@@ -774,3 +774,39 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
  #rank-card-live[data-layout="right"] .rank-avatar{left:82%;width:13%}
  #rank-card-live[data-layout="right"] .rank-user{left:6%;right:23%}
 }
+
+/* Koya-style dynamic welcome/goodbye canvas: all layers position against the full 16:9 image. */
+.dynamic-image-preview{
+ position:relative;
+ display:block;
+ width:100%;
+ min-height:0;
+ aspect-ratio:16 / 9;
+ padding:0;
+ overflow:hidden;
+ border-radius:14px;
+ background-size:cover;
+ background-position:center;
+ isolation:isolate;
+}
+.dynamic-preview-content{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ margin:0!important;
+ padding:0!important;
+ display:block!important;
+ pointer-events:none;
+}
+.dynamic-preview-content > .dynamic-preview-avatar,
+.dynamic-preview-content > .dynamic-preview-name,
+.dynamic-preview-content > .dynamic-preview-welcome,
+.dynamic-preview-content > .dynamic-preview-count{
+ box-sizing:border-box;
+}
+.dynamic-preview-label{z-index:3;pointer-events:none}
+@media(max-width:640px){
+ .dynamic-image-preview{border-radius:10px}
+ .dynamic-preview-label{font-size:8px;right:8px;bottom:7px}
+}
