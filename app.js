@@ -737,7 +737,7 @@ function fillDMWelcome(settings={}){
  const cfg=settings.dmWelcomeEmbedConfig||{};
  $("dm-welcome-embed").checked=settings.dmWelcomeEmbed!==false;
  $("dm-welcome-title").value=cfg.title||"";$("dm-welcome-color").value=cfg.color||"#5865F2";
- $("dm-welcome-image").value=cfg.image||"";$("dm-welcome-thumbnail").value=cfg.thumbnail||"";$("dm-welcome-footer").value=cfg.footer||"";
+ $("dm-welcome-image").value=cfg.image||"";$("dm-welcome-thumbnail").value=cfg.thumbnail||"";$("dm-welcome-footer").value=cfg.footer||"";const d=cfg.dynamicImageDesign||{};$("dm-welcome-dynamic-enabled").checked=cfg.dynamicImageEnabled===true;$("dm-welcome-dynamic-background").value=cfg.dynamicImageBackground||"";$("dm-welcome-layout").value=d.layout||"classic";$("dm-welcome-font").value=d.fontFamily||"gg sans";$("dm-welcome-heading").value=d.headingText||"WELCOME TO THE SERVER";$("dm-welcome-show-avatar").checked=d.showAvatar!==false;$("dm-welcome-show-username").checked=d.showUsername!==false;$("dm-welcome-show-heading").checked=d.showWelcomeText!==false;$("dm-welcome-show-count").checked=d.showMemberCount!==false;
  updateDMPreview();
 }
 function updateDMPreview(){
@@ -1596,13 +1596,13 @@ renderScopedVariables("dm-welcome-variable-list","dm-welcome-variable-search","d
 renderScopedVariables("goodbye-variable-list","goodbye-variable-search","goodbye-message",updateGoodbyePreview);
 $("save-dm-welcome")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;$("dm-welcome-status").textContent="Saving…";
- try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true}})});$("dm-welcome-status").textContent="DM Welcome settings saved.";}catch(e){$("dm-welcome-status").textContent=e.message;}
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true,dynamicImageEnabled:$("dm-welcome-dynamic-enabled").checked,dynamicImageBackground:$("dm-welcome-dynamic-background").value,dynamicImageDesign:{layout:$("dm-welcome-layout").value,fontFamily:$("dm-welcome-font").value,headingText:$("dm-welcome-heading").value,showAvatar:$("dm-welcome-show-avatar").checked,showUsername:$("dm-welcome-show-username").checked,showWelcomeText:$("dm-welcome-show-heading").checked,showMemberCount:$("dm-welcome-show-count").checked}}})});$("dm-welcome-status").textContent="DM Welcome settings saved.";}catch(e){$("dm-welcome-status").textContent=e.message;}
 });
 $("test-dm-welcome")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;
 const status=$("dm-welcome-status");status.textContent="Saving settings and sending DM…";
 try{
- const payload={dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true}};
+ const payload={dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true,dynamicImageEnabled:$("dm-welcome-dynamic-enabled").checked,dynamicImageBackground:$("dm-welcome-dynamic-background").value,dynamicImageDesign:{layout:$("dm-welcome-layout").value,fontFamily:$("dm-welcome-font").value,headingText:$("dm-welcome-heading").value,showAvatar:$("dm-welcome-show-avatar").checked,showUsername:$("dm-welcome-show-username").checked,showWelcomeText:$("dm-welcome-show-heading").checked,showMemberCount:$("dm-welcome-show-count").checked}}};
  await api(`/api/guilds/${selectedGuild.id}/test-dm-welcome`,{method:"POST",body:JSON.stringify({settings:payload})});
  status.textContent="Test DM sent to your signed-in Discord account.";
 }catch(e){status.textContent=e.message;}
