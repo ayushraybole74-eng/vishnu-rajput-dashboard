@@ -515,10 +515,10 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
  const firstCat="all";
  const categoryTabs=["all",...cats];
  const backdrop=document.createElement("div");backdrop.className="koya-gallery-backdrop";
- backdrop.innerHTML='<section class="koya-gallery-dialog" role="dialog" aria-modal="true" aria-label="'+escapeHtml(title)+'"><header class="koya-gallery-header"><div><b>'+escapeHtml(title)+'</b><small>Choose a background image</small></div><button type="button" class="koya-gallery-close" aria-label="Close image gallery">×</button></header><nav class="koya-gallery-categories" aria-label="Image categories"></nav><div class="koya-gallery-tools"><input class="koya-gallery-search" type="search" placeholder="Search images…"><span class="koya-gallery-count"></span></div><div class="koya-gallery-results"></div></section>';
+ backdrop.innerHTML='<section class="koya-gallery-dialog" role="dialog" aria-modal="true" aria-label="'+escapeHtml(title)+'"><header class="koya-gallery-header"><div><b>'+escapeHtml(title)+'</b><small>Choose a background image</small></div><button type="button" class="koya-gallery-close" aria-label="Close image gallery">×</button></header><nav class="koya-gallery-categories" aria-label="Image categories"></nav><nav class="koya-gallery-subcategories" aria-label="City image filters" hidden></nav><div class="koya-gallery-tools"><input class="koya-gallery-search" type="search" placeholder="Search images…"><span class="koya-gallery-count"></span></div><div class="koya-gallery-results"></div></section>';
  document.body.appendChild(backdrop);
- const dialog=backdrop.querySelector(".koya-gallery-dialog"),nav=backdrop.querySelector(".koya-gallery-categories"),grid=backdrop.querySelector(".koya-gallery-results"),search=backdrop.querySelector(".koya-gallery-search"),count=backdrop.querySelector(".koya-gallery-count");
- let activeCat=firstCat;
+ const dialog=backdrop.querySelector(".koya-gallery-dialog"),nav=backdrop.querySelector(".koya-gallery-categories"),subnav=backdrop.querySelector(".koya-gallery-subcategories"),grid=backdrop.querySelector(".koya-gallery-results"),search=backdrop.querySelector(".koya-gallery-search"),count=backdrop.querySelector(".koya-gallery-count");
+ let activeCat=firstCat,activeSubcat="all";
  const close=()=>{document.removeEventListener("keydown",onKey);backdrop.remove();};
  const onKey=e=>{if(e.key==="Escape")close();};
  document.addEventListener("keydown",onKey);
@@ -529,9 +529,17 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
   const label=cat==="all"?"All images":(GALLERY_CATEGORY_LABELS[cat]||cat);
   return '<button type="button" data-koya-cat="'+cat+'">'+escapeHtml(label)+' <span>'+total+'</span></button>';
  }).join("");
+ const renderSubcategories=()=>{
+  const cityItems=LEVEL_GALLERY.filter(x=>x.cat==="city-night"&&x.url);
+  subnav.hidden=activeCat!=="city-night";
+  if(subnav.hidden){subnav.innerHTML="";activeSubcat="all";return;}
+  const options=[["all","All city"],["day","Day city"],["night","Night city"]];
+  subnav.innerHTML=options.map(([key,label])=>{const total=key==="all"?cityItems.length:cityItems.filter(x=>x.subcat===key).length;return '<button type="button" data-koya-subcat="'+key+'">'+label+' <span>'+total+'</span></button>';}).join("");
+  subnav.querySelectorAll("[data-koya-subcat]").forEach(btn=>{btn.classList.toggle("selected",btn.dataset.koyaSubcat===activeSubcat);btn.addEventListener("click",()=>{activeSubcat=btn.dataset.koyaSubcat;renderSubcategories();render();});});
+ };
  const render=()=>{
   const query=(search.value||"").trim().toLowerCase(),seen=new Set();
-  const items=LEVEL_GALLERY.filter(x=>(activeCat==="all"||x.cat===activeCat)&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url+" "+(GALLERY_CATEGORY_LABELS[x.cat]||x.cat)).toLowerCase().includes(query)));
+  const items=LEVEL_GALLERY.filter(x=>(activeCat==="all"||x.cat===activeCat)&&(activeCat!=="city-night"||activeSubcat==="all"||x.subcat===activeSubcat)&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url+" "+(GALLERY_CATEGORY_LABELS[x.cat]||x.cat)).toLowerCase().includes(query)));
   count.textContent=items.length+" images"+(query?" found":"");
   grid.innerHTML=items.map(x=>'<button type="button" class="koya-gallery-item'+(input.value.trim()===x.url?' selected':'')+'" data-koya-image="'+escapeHtml(x.id)+'" title="'+escapeHtml(x.name)+'"><span class="koya-gallery-thumb"><img data-gallery-image="'+escapeHtml(x.id)+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy"></span><span class="koya-gallery-item-name">'+escapeHtml(x.name)+'</span></button>').join("")||'<p class="koya-gallery-empty">No images found in this category.</p>';
   bindGalleryImageFallbacks(grid,activeCat);
@@ -548,8 +556,9 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
    close();
   }));
  };
- nav.querySelectorAll("[data-koya-cat]").forEach(btn=>btn.addEventListener("click",()=>{activeCat=btn.dataset.koyaCat;nav.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===btn));search.value="";render();}));
+ nav.querySelectorAll("[data-koya-cat]").forEach(btn=>btn.addEventListener("click",()=>{activeCat=btn.dataset.koyaCat;activeSubcat="all";nav.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===btn));search.value="";renderSubcategories();render();}));
  nav.querySelector('[data-koya-cat="'+activeCat+'"]')?.classList.add("selected");
+ renderSubcategories();
  search.addEventListener("input",render);
  render();
 }
