@@ -509,8 +509,10 @@ const GALLERY_CATEGORY_LABELS={gradients:"Gradients",discord:"Discord",landscape
 function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,title="Choose an image"}={}){
  const old=document.querySelector(".koya-gallery-backdrop");if(old)old.remove();
  const input=$(inputId);if(!input)return;
- const cats=["anime","landscapes","city-night","space","games","movies","fantasy","cute","seasons","discord","gradients"].filter((cat,i,all)=>LEVEL_GALLERY.some(x=>x.cat===cat)&&all.indexOf(cat)===i);
- const firstCat=cats.includes("anime")?"anime":(cats[0]||"gradients");
+ const categoryOrder=["anime","space","fantasy","cute","seasons","city-night","games","movies","discord","landscapes","gradients","uncategorized"];
+ const cats=categoryOrder.filter(cat=>LEVEL_GALLERY.some(x=>x.cat===cat));
+ const firstCat="all";
+ const categoryTabs=["all",...cats];
  const backdrop=document.createElement("div");backdrop.className="koya-gallery-backdrop";
  backdrop.innerHTML='<section class="koya-gallery-dialog" role="dialog" aria-modal="true" aria-label="'+escapeHtml(title)+'"><header class="koya-gallery-header"><div><b>'+escapeHtml(title)+'</b><small>Choose a background image</small></div><button type="button" class="koya-gallery-close" aria-label="Close image gallery">×</button></header><div class="koya-gallery-tools"><input class="koya-gallery-search" type="search" placeholder="Search images…"><span class="koya-gallery-count"></span></div><nav class="koya-gallery-categories" aria-label="Image categories"></nav><div class="koya-gallery-results"></div></section>';
  document.body.appendChild(backdrop);
@@ -521,13 +523,23 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
  document.addEventListener("keydown",onKey);
  backdrop.addEventListener("click",e=>{if(e.target===backdrop)close();});
  backdrop.querySelector(".koya-gallery-close").addEventListener("click",close);
- nav.innerHTML=cats.map(cat=>'<button type="button" data-koya-cat="'+cat+'">'+escapeHtml(GALLERY_CATEGORY_LABELS[cat]||cat)+'</button>').join("");
+ nav.innerHTML=categoryTabs.map(cat=>{
+  const total=cat==="all"?LEVEL_GALLERY.filter(x=>x.url).length:LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url).length;
+  const label=cat==="all"?"All images":(GALLERY_CATEGORY_LABELS[cat]||cat);
+  return '<button type="button" data-koya-cat="'+cat+'">'+escapeHtml(label)+' <span>'+total+'</span></button>';
+ }).join("");
  const render=()=>{
   const query=(search.value||"").trim().toLowerCase(),seen=new Set();
-  const items=LEVEL_GALLERY.filter(x=>x.cat===activeCat&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url).toLowerCase().includes(query)));
-  count.textContent=items.length+" images";
+  const items=LEVEL_GALLERY.filter(x=>(activeCat==="all"||x.cat===activeCat)&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url+" "+(GALLERY_CATEGORY_LABELS[x.cat]||x.cat)).toLowerCase().includes(query)));
+  count.textContent=items.length+" images"+(query?" found":"");
   grid.innerHTML=items.map(x=>'<button type="button" class="koya-gallery-item'+(input.value.trim()===x.url?' selected':'')+'" data-koya-image="'+escapeHtml(x.id)+'" title="'+escapeHtml(x.name)+'"><span class="koya-gallery-thumb"><img data-gallery-image="'+escapeHtml(x.id)+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy"></span><span class="koya-gallery-item-name">'+escapeHtml(x.name)+'</span></button>').join("")||'<p class="koya-gallery-empty">No images found in this category.</p>';
-  bindGalleryImageFallbacks(grid,activeCat);
+  // "All images" spans categories, so keep each image's own category fallback pool.
+  if(activeCat==="all"){
+   grid.querySelectorAll('img[data-gallery-image]').forEach(img=>{
+    const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);
+    if(item)bindGalleryImageFallbacks(img.parentElement?.parentElement||grid,item.cat);
+   });
+  }else bindGalleryImageFallbacks(grid,activeCat);
   grid.querySelectorAll("[data-koya-image]").forEach(btn=>btn.addEventListener("click",()=>{
    const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.koyaImage);if(!item)return;
    const image=btn.querySelector("img"),url=image?.getAttribute("src")||item.url;
