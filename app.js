@@ -1118,285 +1118,291 @@ const LEVEL_GALLERY=[
     "url": "https://cdn.koya.gg/gallery/l/6KFaTNc.png"
   },
   {
-    "id": "landscapes-01",
+    "id": "koya-landscape-01",
     "cat": "landscapes",
-    "name": "Mountain Sunset",
-    "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 01",
+    "url": "https://cdn.koya.gg/gallery/l/wh-z8odwg.jpg"
   },
   {
-    "id": "landscapes-02",
+    "id": "koya-landscape-02",
     "cat": "landscapes",
-    "name": "Forest Stream",
-    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 02",
+    "url": "https://cdn.koya.gg/gallery/l/wh-285e6x.jpg"
   },
   {
-    "id": "landscapes-03",
+    "id": "koya-landscape-03",
     "cat": "landscapes",
-    "name": "Ocean View",
-    "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 03",
+    "url": "https://cdn.koya.gg/gallery/l/wh-r2g7rm.jpg"
   },
   {
-    "id": "landscapes-04",
+    "id": "koya-landscape-04",
     "cat": "landscapes",
-    "name": "Alpine Lake",
-    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 04",
+    "url": "https://cdn.koya.gg/gallery/l/wh-n65epw.jpg"
   },
   {
-    "id": "landscapes-05",
+    "id": "koya-landscape-05",
     "cat": "landscapes",
-    "name": "Green Valley",
-    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 05",
+    "url": "https://cdn.koya.gg/gallery/l/wh-72rd8e.jpg"
   },
   {
-    "id": "landscapes-06",
+    "id": "koya-landscape-06",
     "cat": "landscapes",
-    "name": "Wildlife Hills",
-    "url": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 06",
+    "url": "https://cdn.koya.gg/gallery/l/wh-dgzj9o.jpg"
   },
   {
-    "id": "landscapes-07",
+    "id": "koya-landscape-07",
     "cat": "landscapes",
-    "name": "Deep Forest",
-    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 07",
+    "url": "https://cdn.koya.gg/gallery/l/wh-l8vp7y.jpg"
   },
   {
-    "id": "landscapes-08",
+    "id": "koya-landscape-08",
     "cat": "landscapes",
-    "name": "Snow Mountains",
-    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 08",
+    "url": "https://cdn.koya.gg/gallery/l/wh-e7kpl8.jpg"
   },
   {
-    "id": "landscapes-09",
+    "id": "koya-landscape-09",
     "cat": "landscapes",
-    "name": "Sunrise Meadow",
-    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 09",
+    "url": "https://cdn.koya.gg/gallery/l/wh-z8wxyy.jpg"
   },
   {
-    "id": "landscapes-10",
+    "id": "koya-landscape-10",
     "cat": "landscapes",
-    "name": "Autumn Woods",
-    "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 10",
+    "url": "https://cdn.koya.gg/gallery/l/wh-13mk9v.jpg"
   },
   {
-    "id": "landscapes-11",
+    "id": "koya-landscape-11",
     "cat": "landscapes",
-    "name": "Sakura View",
-    "url": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 11",
+    "url": "https://cdn.koya.gg/gallery/l/wh-5g22q5.jpg"
   },
   {
-    "id": "landscapes-12",
+    "id": "koya-landscape-12",
     "cat": "landscapes",
-    "name": "Desert Dunes",
-    "url": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 12",
+    "url": "https://cdn.koya.gg/gallery/l/wh-0qo2r4.jpg"
   },
   {
-    "id": "landscapes-13",
+    "id": "koya-landscape-13",
     "cat": "landscapes",
-    "name": "Coastal Cliffs",
-    "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 13",
+    "url": "https://cdn.koya.gg/gallery/l/wh-x6pl9v.jpg"
   },
   {
-    "id": "landscapes-14",
+    "id": "koya-landscape-14",
     "cat": "landscapes",
-    "name": "Waterfall",
-    "url": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 14",
+    "url": "https://cdn.koya.gg/gallery/l/wh-dp19wl.jpg"
   },
   {
-    "id": "landscapes-15",
+    "id": "koya-landscape-15",
     "cat": "landscapes",
-    "name": "River Valley",
-    "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 15",
+    "url": "https://cdn.koya.gg/gallery/l/wh-2yxp16.jpg"
   },
   {
-    "id": "landscapes-16",
+    "id": "koya-landscape-16",
     "cat": "landscapes",
-    "name": "Golden Field",
-    "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+    "name": "Koya Landscape 16",
+    "url": "https://cdn.koya.gg/gallery/l/wh-x8z9yo.jpg"
   },
   {
-    "id": "landscapes-extra-1",
+    "id": "koya-landscape-17",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 1",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-1"
+    "name": "Koya Landscape 17",
+    "url": "https://cdn.koya.gg/gallery/l/wh-6oxgp6.jpg"
   },
   {
-    "id": "landscapes-extra-2",
+    "id": "koya-landscape-18",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 2",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-2"
+    "name": "Koya Landscape 18",
+    "url": "https://cdn.koya.gg/gallery/l/wh-967zyk.jpg"
   },
   {
-    "id": "landscapes-extra-3",
+    "id": "koya-landscape-19",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 3",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-3"
+    "name": "Koya Landscape 19",
+    "url": "https://cdn.koya.gg/gallery/l/wh-k7jmg6.jpg"
   },
   {
-    "id": "landscapes-extra-4",
+    "id": "koya-landscape-20",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 4",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-4"
+    "name": "Koya Landscape 20",
+    "url": "https://cdn.koya.gg/gallery/l/wh-r7zm17.jpg"
   },
   {
-    "id": "landscapes-extra-5",
+    "id": "koya-landscape-21",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 5",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-5"
+    "name": "Koya Landscape 21",
+    "url": "https://cdn.koya.gg/gallery/l/wh-4lgz32.jpg"
   },
   {
-    "id": "landscapes-extra-6",
+    "id": "koya-landscape-22",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 6",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-6"
+    "name": "Koya Landscape 22",
+    "url": "https://cdn.koya.gg/gallery/l/wh-j3qq15.jpg"
   },
   {
-    "id": "landscapes-extra-7",
+    "id": "koya-landscape-23",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 7",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-7"
+    "name": "Koya Landscape 23",
+    "url": "https://cdn.koya.gg/gallery/l/wh-8ovykj.jpg"
   },
   {
-    "id": "landscapes-extra-8",
+    "id": "koya-landscape-24",
     "cat": "landscapes",
-    "name": "Nature Mountains Forest Ocean 8",
-    "url": "https://loremflickr.com/1200/360/nature%20mountains%20forest%20ocean?lock=landscapes-8"
+    "name": "Koya Landscape 24",
+    "url": "https://cdn.koya.gg/gallery/l/wh-p8gp83.jpg"
   },
   {
-    "id": "koya-gallery-wh-l8v3ey",
+    "id": "koya-landscape-25",
     "cat": "landscapes",
-    "name": "Koya Background 01",
+    "name": "Koya Landscape 25",
+    "url": "https://cdn.koya.gg/gallery/l/wh-2yoo1m.jpg"
+  },
+  {
+    "id": "koya-landscape-26",
+    "cat": "landscapes",
+    "name": "Koya Landscape 26",
     "url": "https://cdn.koya.gg/gallery/l/wh-l8v3ey.jpg"
   },
   {
-    "id": "koya-gallery-wh-3lp2md",
+    "id": "koya-landscape-27",
     "cat": "landscapes",
-    "name": "Koya Background 02",
+    "name": "Koya Landscape 27",
     "url": "https://cdn.koya.gg/gallery/l/wh-3lp2md.jpg"
   },
   {
-    "id": "koya-gallery-wh-ey7prw",
+    "id": "koya-landscape-28",
     "cat": "landscapes",
-    "name": "Koya Background 03",
+    "name": "Koya Landscape 28",
     "url": "https://cdn.koya.gg/gallery/l/wh-ey7prw.jpg"
   },
   {
-    "id": "koya-gallery-wh-rd7drw",
+    "id": "koya-landscape-29",
     "cat": "landscapes",
-    "name": "Koya Background 04",
+    "name": "Koya Landscape 29",
     "url": "https://cdn.koya.gg/gallery/l/wh-rd7drw.jpg"
   },
   {
-    "id": "koya-gallery-wh-z8p9rj",
+    "id": "koya-landscape-30",
     "cat": "landscapes",
-    "name": "Koya Background 05",
+    "name": "Koya Landscape 30",
     "url": "https://cdn.koya.gg/gallery/l/wh-z8p9rj.jpg"
   },
   {
-    "id": "koya-gallery-wh-z887yw",
+    "id": "koya-landscape-31",
     "cat": "landscapes",
-    "name": "Koya Background 06",
+    "name": "Koya Landscape 31",
     "url": "https://cdn.koya.gg/gallery/l/wh-z887yw.jpg"
   },
   {
-    "id": "koya-gallery-wh-yxgmll",
+    "id": "koya-landscape-32",
     "cat": "landscapes",
-    "name": "Koya Background 07",
+    "name": "Koya Landscape 32",
     "url": "https://cdn.koya.gg/gallery/l/wh-yxgmll.jpg"
   },
   {
-    "id": "koya-gallery-wh-wqery6",
+    "id": "koya-landscape-33",
     "cat": "landscapes",
-    "name": "Koya Background 08",
+    "name": "Koya Landscape 33",
     "url": "https://cdn.koya.gg/gallery/l/wh-wqery6.jpg"
   },
   {
-    "id": "koya-gallery-wh-kx98xd",
+    "id": "koya-landscape-34",
     "cat": "landscapes",
-    "name": "Koya Background 09",
+    "name": "Koya Landscape 34",
     "url": "https://cdn.koya.gg/gallery/l/wh-kx98xd.jpg"
   },
   {
-    "id": "koya-gallery-es49qwk",
+    "id": "koya-landscape-35",
     "cat": "landscapes",
-    "name": "Koya Background 10",
+    "name": "Koya Landscape 35",
     "url": "https://cdn.koya.gg/gallery/l/es49qwK.png"
   },
   {
-    "id": "koya-gallery-ubitug8",
+    "id": "koya-landscape-36",
     "cat": "landscapes",
-    "name": "Koya Background 11",
+    "name": "Koya Landscape 36",
     "url": "https://cdn.koya.gg/gallery/l/UBITUg8.png"
   },
   {
-    "id": "koya-gallery-y06fe4t",
+    "id": "koya-landscape-37",
     "cat": "landscapes",
-    "name": "Koya Background 12",
+    "name": "Koya Landscape 37",
     "url": "https://cdn.koya.gg/gallery/l/y06fE4T.png"
   },
   {
-    "id": "koya-gallery-vbopkz4",
+    "id": "koya-landscape-38",
     "cat": "landscapes",
-    "name": "Koya Background 13",
+    "name": "Koya Landscape 38",
     "url": "https://cdn.koya.gg/gallery/l/vbOPkZ4.png"
   },
   {
-    "id": "koya-gallery-w26rnnb",
+    "id": "koya-landscape-39",
     "cat": "landscapes",
-    "name": "Koya Background 14",
+    "name": "Koya Landscape 39",
     "url": "https://cdn.koya.gg/gallery/l/W26rNNb.png"
   },
   {
-    "id": "koya-gallery-tb6taxv",
+    "id": "koya-landscape-40",
     "cat": "landscapes",
-    "name": "Koya Background 15",
+    "name": "Koya Landscape 40",
     "url": "https://cdn.koya.gg/gallery/l/Tb6TAxv.png"
   },
   {
-    "id": "koya-gallery-qu8klor",
+    "id": "koya-landscape-41",
     "cat": "landscapes",
-    "name": "Koya Background 16",
+    "name": "Koya Landscape 41",
     "url": "https://cdn.koya.gg/gallery/l/QU8KLOr.png"
   },
   {
-    "id": "koya-gallery-qjxbhmj",
+    "id": "koya-landscape-42",
     "cat": "landscapes",
-    "name": "Koya Background 17",
+    "name": "Koya Landscape 42",
     "url": "https://cdn.koya.gg/gallery/l/QJxbHmj.png"
   },
   {
-    "id": "koya-gallery-vk12jhq",
+    "id": "koya-landscape-43",
     "cat": "landscapes",
-    "name": "Koya Background 18",
+    "name": "Koya Landscape 43",
     "url": "https://cdn.koya.gg/gallery/l/vk12Jhq.png"
   },
   {
-    "id": "koya-gallery-jh0brcw",
+    "id": "koya-landscape-44",
     "cat": "landscapes",
-    "name": "Koya Background 19",
+    "name": "Koya Landscape 44",
     "url": "https://cdn.koya.gg/gallery/l/jh0brcw.png"
   },
   {
-    "id": "koya-gallery-e7wntbc",
+    "id": "koya-landscape-45",
     "cat": "landscapes",
-    "name": "Koya Background 20",
+    "name": "Koya Landscape 45",
     "url": "https://cdn.koya.gg/gallery/l/e7wNTbc.png"
   },
   {
-    "id": "koya-gallery-epbvrps",
+    "id": "koya-landscape-46",
     "cat": "landscapes",
-    "name": "Koya Background 21",
+    "name": "Koya Landscape 46",
     "url": "https://cdn.koya.gg/gallery/l/epBvRPS.png"
   },
   {
-    "id": "koya-gallery-gxyyg2d",
+    "id": "koya-landscape-47",
     "cat": "landscapes",
-    "name": "Koya Background 22",
+    "name": "Koya Landscape 47",
     "url": "https://cdn.koya.gg/gallery/l/GXyyG2d.png"
   },
   {
-    "id": "koya-gallery-pzb54xg",
+    "id": "koya-landscape-48",
     "cat": "landscapes",
-    "name": "Koya Background 23",
+    "name": "Koya Landscape 48",
     "url": "https://cdn.koya.gg/gallery/l/PZb54xG.png"
   }
 ];
