@@ -539,7 +539,7 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
  };
  const render=()=>{
   const query=(search.value||"").trim().toLowerCase(),seen=new Set();
-  const items=LEVEL_GALLERY.filter(x=>(activeCat==="all"||x.cat===activeCat)&&(activeCat!=="city-night"||activeSubcat==="all"||x.subcat===activeSubcat)&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url+" "+(GALLERY_CATEGORY_LABELS[x.cat]||x.cat)).toLowerCase().includes(query)));
+  const items=LEVEL_GALLERY.filter(x=>(activeCat==="all"||x.cat===activeCat)&&(activeCat!=="city-night"||activeSubcat==="all"||x.subcat===activeSubcat)&&x.url&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url+" "+(GALLERY_CATEGORY_LABELS[x.cat]||x.cat)).toLowerCase().includes(query)));
   count.textContent=items.length+" images"+(query?" found":"");
   grid.innerHTML=items.map(x=>'<button type="button" class="koya-gallery-item'+(input.value.trim()===x.url?' selected':'')+'" data-koya-image="'+escapeHtml(x.id)+'" title="'+escapeHtml(x.name)+'"><span class="koya-gallery-thumb"><img data-gallery-image="'+escapeHtml(x.id)+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy"></span><span class="koya-gallery-item-name">'+escapeHtml(x.name)+'</span></button>').join("")||'<p class="koya-gallery-empty">No images found in this category.</p>';
   bindGalleryImageFallbacks(grid,activeCat);
