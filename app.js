@@ -1598,6 +1598,16 @@ $("save-dm-welcome")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;$("dm-welcome-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true}})});$("dm-welcome-status").textContent="DM Welcome settings saved.";}catch(e){$("dm-welcome-status").textContent=e.message;}
 });
+$("test-dm-welcome")?.addEventListener("click",async()=>{
+ if(!selectedGuild)return;
+const status=$("dm-welcome-status");status.textContent="Saving settings and sending DM…";
+try{
+ const payload={dmWelcomeEnabled:$("dm-welcome-enabled").checked,dmWelcomeMessage:$("dm-welcome-message").value,dmWelcomeEmbed:$("dm-welcome-embed").checked,dmWelcomeEmbedConfig:{title:$("dm-welcome-title").value,color:$("dm-welcome-color").value,image:$("dm-welcome-image").value,thumbnail:$("dm-welcome-thumbnail").value,footer:$("dm-welcome-footer").value,timestamp:true}};
+ await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(payload)});
+ await api(`/api/guilds/${selectedGuild.id}/test-dm-welcome`,{method:"POST"});
+ status.textContent="Test DM sent to your signed-in Discord account.";
+}catch(e){status.textContent=e.message;}
+});
 $("save-logs")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;$("logs-status").textContent="Saving…";
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents()})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
