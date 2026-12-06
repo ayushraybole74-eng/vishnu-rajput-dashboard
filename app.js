@@ -431,13 +431,56 @@ function bindGalleryImageFallbacks(root,category){
   });
  });
 }
+const GALLERY_CATEGORY_LABELS={gradients:"Gradients",discord:"Discord",landscapes:"Landscapes",anime:"Anime",games:"Video games",movies:"Movies & series","city-night":"City & night",city:"City & night",space:"Space",fantasy:"Fantasy",cute:"Cute",seasons:"Seasons"};
+function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,title="Choose an image"}={}){
+ const old=document.querySelector(".koya-gallery-backdrop");if(old)old.remove();
+ const input=$(inputId);if(!input)return;
+ const cats=["gradients","discord","landscapes","anime","games","movies","city-night","city","space","fantasy","cute","seasons"].filter((cat,i,all)=>LEVEL_GALLERY.some(x=>x.cat===cat)&&all.indexOf(cat)===i);
+ const firstCat=cats[0]||"gradients";
+ const backdrop=document.createElement("div");backdrop.className="koya-gallery-backdrop";
+ backdrop.innerHTML='<section class="koya-gallery-dialog" role="dialog" aria-modal="true" aria-label="'+escapeHtml(title)+'"><header class="koya-gallery-header"><div><b>'+escapeHtml(title)+'</b><small>Choose a background image</small></div><button type="button" class="koya-gallery-close" aria-label="Close image gallery">×</button></header><div class="koya-gallery-tools"><input class="koya-gallery-search" type="search" placeholder="Search images…"><span class="koya-gallery-count"></span></div><nav class="koya-gallery-categories" aria-label="Image categories"></nav><div class="koya-gallery-results"></div></section>';
+ document.body.appendChild(backdrop);
+ const dialog=backdrop.querySelector(".koya-gallery-dialog"),nav=backdrop.querySelector(".koya-gallery-categories"),grid=backdrop.querySelector(".koya-gallery-results"),search=backdrop.querySelector(".koya-gallery-search"),count=backdrop.querySelector(".koya-gallery-count");
+ let activeCat=firstCat;
+ const close=()=>{document.removeEventListener("keydown",onKey);backdrop.remove();};
+ const onKey=e=>{if(e.key==="Escape")close();};
+ document.addEventListener("keydown",onKey);
+ backdrop.addEventListener("click",e=>{if(e.target===backdrop)close();});
+ backdrop.querySelector(".koya-gallery-close").addEventListener("click",close);
+ nav.innerHTML=cats.map(cat=>'<button type="button" data-koya-cat="'+cat+'">'+escapeHtml(GALLERY_CATEGORY_LABELS[cat]||cat)+'</button>').join("");
+ const render=()=>{
+  const query=(search.value||"").trim().toLowerCase(),seen=new Set();
+  const items=LEVEL_GALLERY.filter(x=>x.cat===activeCat&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url).toLowerCase().includes(query)));
+  count.textContent=items.length+" images";
+  grid.innerHTML=items.map(x=>'<button type="button" class="koya-gallery-item'+(input.value.trim()===x.url?' selected':'')+'" data-koya-image="'+escapeHtml(x.id)+'" title="'+escapeHtml(x.name)+'"><span class="koya-gallery-thumb"><img data-gallery-image="'+escapeHtml(x.id)+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy"></span><span class="koya-gallery-item-name">'+escapeHtml(x.name)+'</span></button>').join("")||'<p class="koya-gallery-empty">No images found in this category.</p>';
+  bindGalleryImageFallbacks(grid,activeCat);
+  grid.querySelectorAll("[data-koya-image]").forEach(btn=>btn.addEventListener("click",()=>{
+   const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.koyaImage);if(!item)return;
+   const image=btn.querySelector("img"),url=image?.getAttribute("src")||item.url;
+   input.value=url;
+   if(inputId==="welcome-image"&&$("welcome-dynamic-background"))$("welcome-dynamic-background").value=url;
+   if(inputId==="goodbye-image"&&$("goodbye-dynamic-background"))$("goodbye-dynamic-background").value=url;
+   if(typeof onSelect==="function")onSelect(item,url);
+   if(typeof previewFn==="function")previewFn();
+   updateDynamicImagePreview();updateGoodbyeImagePreview();
+   const launcher=document.querySelector('[data-koya-picker-for="'+inputId+'"]');
+   if(launcher){launcher.dataset.selectedUrl=url;const preview=launcher.querySelector(".koya-gallery-launcher-preview");if(preview)preview.innerHTML='<img src="'+url+'" alt="Selected background">';}
+   close();
+  }));
+ };
+ nav.querySelectorAll("[data-koya-cat]").forEach(btn=>btn.addEventListener("click",()=>{activeCat=btn.dataset.koyaCat;nav.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===btn));search.value="";render();}));
+ nav.querySelector('[data-koya-cat="'+activeCat+'"]')?.classList.add("selected");
+ search.addEventListener("input",render);
+ render();
+}
+function renderGalleryLauncher(host,inputId,previewFn,onSelect,excludeNaruto=false){
+ if(!host)return;
+ const input=$(inputId),url=(input?.value||"").trim();
+ host.innerHTML='<button type="button" class="koya-gallery-launcher-button" data-koya-picker-for="'+inputId+'"><span class="koya-gallery-launcher-preview">'+(url?'<img src="'+url+'" alt="Selected background">':'<span class="koya-gallery-placeholder">▧</span>')+'</span><span class="koya-gallery-launcher-copy"><b>Select Image</b><small>Open image gallery</small></span><span class="koya-gallery-launcher-arrow">⌄</span></button>';
+ host.querySelector("button").addEventListener("click",()=>openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto,title:inputId==="level-background-image"?"Choose Level Up image":"Choose background image"}));
+}
 function renderSharedImagePicker(hostId,inputId,previewFn){
- const host=$(hostId);if(!host)return;const cat=host.querySelector("[data-shared-cat].selected")?.dataset.sharedCat||"anime",grid=host.querySelector(".shared-gallery-grid");if(!grid)return;
- const selectedUrl=($(inputId)?.value||"").trim(),used=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&x.url&&!used.has(x.url)&&used.add(x.url)).slice(0,60);
- grid.innerHTML=items.map(x=>{const selected=selectedUrl===x.url;return '<button type="button" class="shared-gallery-image'+(selected?' selected':'')+'" data-shared-image="'+x.id+'" title="'+escapeHtml(x.name)+'"><span class="shared-gallery-art"><img data-gallery-image="'+x.id+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy"></span><span class="shared-gallery-label">'+escapeHtml(x.name)+'</span><small class="shared-gallery-select">'+(selected?'✓ Selected':'Select Image')+'</small></button>';}).join("");
- bindGalleryImageFallbacks(grid,cat);
- grid.querySelectorAll("[data-shared-image]").forEach(btn=>btn.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.sharedImage);$(inputId).value=btn.querySelector("img")?.getAttribute("src")||item?.url||"";const bgId=inputId==="welcome-image"?"welcome-dynamic-background":inputId==="goodbye-image"?"goodbye-dynamic-background":null;if(bgId&&$(bgId))$(bgId).value=$(inputId).value;grid.querySelectorAll("button").forEach(x=>{const active=x===btn;x.classList.toggle("selected",active);const label=x.querySelector(".shared-gallery-select");if(label)label.textContent=active?"✓ Selected":"Select Image";});previewFn();updateDynamicImagePreview();updateGoodbyeImagePreview();}));
- host.querySelectorAll("[data-shared-cat]").forEach(btn=>btn.onclick=()=>{host.querySelectorAll("[data-shared-cat]").forEach(x=>x.classList.toggle("selected",x===btn));renderSharedImagePicker(hostId,inputId,previewFn);});
+ renderGalleryLauncher($(hostId),inputId,previewFn);
 }
 
 function fillWelcomeEmbedFields(config={}) {
@@ -1411,15 +1454,10 @@ const LEVEL_GALLERY=[
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
- const host=$("level-template-grid");if(!host)return;
- const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients";
- const seen=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&!/^(Naruto|Boruto)\s*[—-]/i.test(x.name||"")&&!seen.has(x.url||x.id)&&seen.add(x.url||x.id)).slice(0,60);
- const count=$("level-gallery-count");if(count)count.textContent=items.length+" images";
- host.innerHTML=items.map(x=>{const art=x.url?'<img class="template-art-image" data-gallery-image="'+x.id+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy">':'<span class="template-gradient" style="background:linear-gradient(125deg,'+(x.colors||["#182d5c","#7353bd"]).join(",")+')"></span>';return '<div class="level-image-option"><button class="level-image-tile '+(x.id===selectedLevelTemplate?'selected':'')+'" data-template="'+x.id+'" type="button" title="'+escapeHtml(x.name)+'" aria-label="Use '+escapeHtml(x.name)+'">'+art+'</button><button class="level-image-test" data-test-template="'+x.id+'" type="button">Test</button></div>';}).join("");
- bindGalleryImageFallbacks(host,cat);
- host.querySelectorAll("[data-template]").forEach(el=>el.addEventListener("click",()=>{const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.template);selectedLevelTemplate=item?.id||"aurora";host.querySelectorAll("[data-template]").forEach(y=>y.classList.toggle("selected",y===el));const selectedImg=el.querySelector("img[data-gallery-image]");$("level-background-image").value=selectedImg?.currentSrc||selectedImg?.src||item?.url||"";updateLevelPreview();}));
- host.querySelectorAll("[data-test-template]").forEach(el=>el.addEventListener("click",async()=>{if(!selectedGuild)return;const item=LEVEL_GALLERY.find(x=>x.id===el.dataset.testTemplate),status=$("leveling-status");const old=el.textContent;el.disabled=true;el.textContent="Sending…";if(status)status.textContent="Sending rank-card test…";try{const tile=el.parentElement?.querySelector("img[data-gallery-image]");const resolvedUrl=tile&&tile.style.display!=="none"?(tile.currentSrc||tile.src):"";const leveling={...readLeveling(),template:item?.id||selectedLevelTemplate,backgroundImage:resolvedUrl||item?.url||"",channelId:$("level-channel").value};await api("/api/guilds/"+selectedGuild.id+"/test-level-card",{method:"POST",body:JSON.stringify({leveling})});if(status)status.textContent="Rank-card test sent to the Level Up channel.";}catch(error){if(status)status.textContent=error.message;}finally{el.disabled=false;el.textContent=old;}}));
+ const host=$("level-image-gallery");if(!host)return;
+ renderGalleryLauncher(host,"level-background-image",updateLevelPreview,(item,url)=>{selectedLevelTemplate=item?.id||selectedLevelTemplate;},true);
 }
+
 function updateLevelPreview(){
  const t=selectedLevelTemplate||"aurora",g=levelColors(t),card=$("rank-card-live");if(!card)return;
  const bg=$("level-background-image").value.trim(),image=$("rank-card-bg");
