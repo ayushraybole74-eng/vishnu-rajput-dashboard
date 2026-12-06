@@ -846,3 +846,26 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
  #rank-card-live[data-layout="right"]>.rank-avatar{left:84%!important}
  #rank-card-live[data-layout="right"]>.rank-user{left:8%!important;right:21%!important}
 }
+
+
+/* Koya-style Welcome / Goodbye editor controls */
+.koya-image-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);cursor:pointer}
+.koya-image-toggle-copy{display:flex;flex-direction:column;gap:5px}
+.koya-image-toggle-copy b{font-size:13px;color:var(--text);font-weight:800}
+.koya-image-toggle-copy small{font-size:10px;color:var(--muted);font-weight:500}
+.koya-image-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.koya-toggle-track{position:relative;display:block;flex:0 0 48px;width:48px;height:27px;border-radius:30px;background:#46546a;transition:background .18s}
+.koya-toggle-track:after{content:"";position:absolute;left:4px;top:4px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .18s}
+.koya-image-toggle input:checked+.koya-toggle-track{background:#36a879}
+.koya-image-toggle input:checked+.koya-toggle-track:after{transform:translateX(21px)}
+.koya-layout-field{grid-column:1/-1}
+.koya-layout-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.koya-layout-buttons button{min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:750;cursor:pointer;transition:.15s}
+.koya-layout-buttons button:hover{border-color:var(--accent);color:var(--text)}
+.koya-layout-buttons button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface));color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.koya-native-layout{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.video-style-editor{padding:20px}
+.video-style-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.video-style-grid .field{padding:0}
+.koya-gallery-launcher-button{min-height:78px;padding:12px 14px}
+@media(max-width:560px){.video-style-grid{grid-template-columns:1fr}.koya-image-toggle{padding:13px}.koya-layout-buttons button{min-height:40px}}
