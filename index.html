@@ -91,6 +91,24 @@
        <div class="simple-layer-row"><label><input type="checkbox" id="dynamic-show-welcome-text" checked> Welcome Text</label><select id="dynamic-align-welcome"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
        <div class="simple-layer-row"><label><input type="checkbox" id="dynamic-show-member-count" checked> Member Count</label><select id="dynamic-align-member-count"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
       </div>
+
+<section class="video-style-editor">
+ <div class="welcome-builder-heading"><div><h3>Welcome Image Designer</h3><p>Video-reference controls · preview updates as you edit.</p></div></div>
+ <div class="video-style-grid">
+  <div class="field"><label>LAYOUT PRESET</label><select id="welcome-style-layout"><option value="classic">Classic</option><option value="text">Text focused</option><option value="left">Avatar left</option><option value="right">Avatar right</option></select></div>
+  <div class="field"><label>FONT FAMILY</label><select id="welcome-style-font-family"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select></div>
+  <div class="field"><label>AVATAR SHAPE</label><select id="welcome-style-avatar-shape"><option value="circle">Circle</option><option value="square">Square</option><option value="rounded">Rounded square</option></select></div>
+  <div class="field"><label>IMAGE DISPLAY</label><select id="welcome-style-output-mode"><option value="automatic">Automatic</option><option value="attachment">Attachment</option><option value="embed">In an embed</option></select></div>
+  <div class="field"><label>BACKGROUND COLOUR</label><input id="welcome-style-background-color" type="color" value="#243c63"></div>
+  <div class="field"><label>OVERLAY COLOUR</label><input id="welcome-style-overlay-color" type="color" value="#080c1c"></div>
+  <div class="field video-style-range"><label>OVERLAY OPACITY <output id="welcome-style-overlay-opacity-value">42%</output></label><input id="welcome-style-overlay-opacity" type="range" min="0" max="85" value="42"></div>
+  <div class="field"><label>TITLE COLOUR</label><input id="welcome-style-title-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>USERNAME COLOUR</label><input id="welcome-style-username-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>MESSAGE COLOUR</label><input id="welcome-style-message-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>AVATAR RING COLOUR</label><input id="welcome-style-avatar-ring-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>IMAGE TITLE TEXT</label><input id="welcome-style-heading-text" maxlength="100" placeholder="WELCOME TO THE SERVER"></div>
+ </div>
+</section>
       <div class="field"><label for="welcome-footer">FOOTER TEXT</label><input id="welcome-footer" maxlength="2048" placeholder="${guildname} • Member #${guildmembercount}"></div>
       <div class="field"><label for="welcome-footer-icon">FOOTER ICON URL</label><input id="welcome-footer-icon" placeholder="${guildicon}"></div>
      </div><label class="check-row"><input type="checkbox" id="welcome-timestamp" checked><span>Show timestamp</span></label></section>
@@ -161,7 +179,26 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
 <div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-avatar" checked> User Avatar</label><select id="goodbye-align-avatar"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
 <div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-username" checked> Username</label><select id="goodbye-align-username"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
 <div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-welcome-text" checked> Goodbye Text</label><select id="goodbye-align-welcome"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
-<div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-member-count" checked> Member Count</label><select id="goodbye-align-member-count"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div></div><div class="field"><label for="goodbye-thumbnail">THUMBNAIL URL</label><input id="goodbye-thumbnail" placeholder="${useravatar}"></div><div class="field"><label for="goodbye-color">EMBED COLOR</label><input id="goodbye-color" type="color" value="#5865F2"></div><div class="field"><label for="goodbye-footer">FOOTER TEXT</label><input id="goodbye-footer" placeholder="${guildname}"></div><div class="field"><label for="goodbye-footer-icon">FOOTER ICON URL</label><input id="goodbye-footer-icon" placeholder="${guildicon}"></div></div>
+<div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-member-count" checked> Member Count</label><select id="goodbye-align-member-count"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div></div>
+
+<section class="video-style-editor">
+ <div class="welcome-builder-heading"><div><h3>Goodbye Image Designer</h3><p>Video-reference controls · preview updates as you edit.</p></div></div>
+ <div class="video-style-grid">
+  <div class="field"><label>LAYOUT PRESET</label><select id="goodbye-style-layout"><option value="classic">Classic</option><option value="text">Text focused</option><option value="left">Avatar left</option><option value="right">Avatar right</option></select></div>
+  <div class="field"><label>FONT FAMILY</label><select id="goodbye-style-font-family"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select></div>
+  <div class="field"><label>AVATAR SHAPE</label><select id="goodbye-style-avatar-shape"><option value="circle">Circle</option><option value="square">Square</option><option value="rounded">Rounded square</option></select></div>
+  <div class="field"><label>IMAGE DISPLAY</label><select id="goodbye-style-output-mode"><option value="automatic">Automatic</option><option value="attachment">Attachment</option><option value="embed">In an embed</option></select></div>
+  <div class="field"><label>BACKGROUND COLOUR</label><input id="goodbye-style-background-color" type="color" value="#243c63"></div>
+  <div class="field"><label>OVERLAY COLOUR</label><input id="goodbye-style-overlay-color" type="color" value="#080c1c"></div>
+  <div class="field video-style-range"><label>OVERLAY OPACITY <output id="goodbye-style-overlay-opacity-value">42%</output></label><input id="goodbye-style-overlay-opacity" type="range" min="0" max="85" value="42"></div>
+  <div class="field"><label>TITLE COLOUR</label><input id="goodbye-style-title-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>USERNAME COLOUR</label><input id="goodbye-style-username-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>MESSAGE COLOUR</label><input id="goodbye-style-message-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>AVATAR RING COLOUR</label><input id="goodbye-style-avatar-ring-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>IMAGE TITLE TEXT</label><input id="goodbye-style-heading-text" maxlength="100" placeholder="GOODBYE FROM THE SERVER"></div>
+ </div>
+</section>
+<div class="field"><label for="goodbye-thumbnail">THUMBNAIL URL</label><input id="goodbye-thumbnail" placeholder="${useravatar}"></div><div class="field"><label for="goodbye-color">EMBED COLOR</label><input id="goodbye-color" type="color" value="#5865F2"></div><div class="field"><label for="goodbye-footer">FOOTER TEXT</label><input id="goodbye-footer" placeholder="${guildname}"></div><div class="field"><label for="goodbye-footer-icon">FOOTER ICON URL</label><input id="goodbye-footer-icon" placeholder="${guildicon}"></div></div>
    <div class="welcome-variable-panel"><div class="welcome-builder-heading"><div><h3>Variables</h3><p>Tap to insert into the message or image URL.</p></div><input id="goodbye-variable-search" type="search" placeholder="Search variables…"></div><div id="goodbye-variable-list" class="welcome-variable-list"></div></div>
    <div class="actions"><button class="primary" id="save-goodbye">Save changes</button><span id="goodbye-status" class="status"></span></div>
   </div>
