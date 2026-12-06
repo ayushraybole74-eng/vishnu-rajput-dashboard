@@ -518,6 +518,13 @@ app.post("/api/guilds/:guildId/profile", requireLogin, checkGuildAccess, async (
   } catch(error) { res.status(502).json({error:error.message||"Could not update server bot profile."}); }
 });
 
+app.post("/api/guilds/:guildId/test-dm-welcome", requireLogin, checkGuildAccess, async (req,res)=>{
+ try{
+const settings=getGuildSettings(req.params.guildId);
+await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/test-dm-welcome`,{method:"POST",body:JSON.stringify({settings,userId:req.session.user.id}),signal:AbortSignal.timeout(20000)});
+res.json({ok:true});
+}catch(error){res.status(502).json({error:error.message||"Could not send test DM."});}
+});
 app.post("/api/guilds/:guildId/test-welcome", requireLogin, checkGuildAccess, async (req, res) => {
   try {
     const settings = getGuildSettings(req.params.guildId);
