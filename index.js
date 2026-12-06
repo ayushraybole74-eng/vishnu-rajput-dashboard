@@ -458,6 +458,9 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
         image: String(body.dmWelcomeEmbedConfig.image || "").slice(0, 500),
         thumbnail: String(body.dmWelcomeEmbedConfig.thumbnail || "").slice(0, 500),
         footer: String(body.dmWelcomeEmbedConfig.footer || "").slice(0, 2048),
+        dynamicImageEnabled: body.dmWelcomeEmbedConfig.dynamicImageEnabled===true,
+        dynamicImageBackground: String(body.dmWelcomeEmbedConfig.dynamicImageBackground||"").slice(0,500),
+        dynamicImageDesign: body.dmWelcomeEmbedConfig.dynamicImageDesign&&typeof body.dmWelcomeEmbedConfig.dynamicImageDesign==="object"?{layout:["classic","left","right","text"].includes(body.dmWelcomeEmbedConfig.dynamicImageDesign.layout)?body.dmWelcomeEmbedConfig.dynamicImageDesign.layout:"classic",fontFamily:["gg sans","Arial","Trebuchet MS","Verdana","Georgia","Impact"].includes(body.dmWelcomeEmbedConfig.dynamicImageDesign.fontFamily)?body.dmWelcomeEmbedConfig.dynamicImageDesign.fontFamily:"gg sans",headingText:String(body.dmWelcomeEmbedConfig.dynamicImageDesign.headingText||"WELCOME TO THE SERVER").slice(0,100),showAvatar:body.dmWelcomeEmbedConfig.dynamicImageDesign.showAvatar!==false,showUsername:body.dmWelcomeEmbedConfig.dynamicImageDesign.showUsername!==false,showWelcomeText:body.dmWelcomeEmbedConfig.dynamicImageDesign.showWelcomeText!==false,showMemberCount:body.dmWelcomeEmbedConfig.dynamicImageDesign.showMemberCount!==false}:previous.dmWelcomeEmbedConfig?.dynamicImageDesign||{},
         timestamp: body.dmWelcomeEmbedConfig.timestamp !== false
       } : previous.dmWelcomeEmbedConfig || {}
     } : {}),
