@@ -471,10 +471,11 @@ function updateGoodbyeImagePreview(){renderKoyaStyleImagePreview("goodbye","good
 function bindGalleryImageFallbacks(root,category){
  if(!root)return;
  const claimedFallbacks=new Set();
- // Keep fallbacks inside the selected category and use real wallpaper/photo hosts.
- const pool=LEVEL_GALLERY.filter(x=>x.cat===category&&x.url&&x.url.startsWith("https://"));
  root.querySelectorAll('img[data-gallery-image]').forEach(img=>{
   const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);if(!item)return;
+  // In the All view, keep fallback images within each card's own category.
+  const fallbackCategory=category==="all"?item.cat:category;
+  const pool=LEVEL_GALLERY.filter(x=>x.cat===fallbackCategory&&x.url&&x.url.startsWith("https://"));
   const tried=new Set([img.getAttribute('src')||img.src]);
   let shardAttempts=0;
   const showImage=()=>{img.style.display='';const art=img.closest('.shared-gallery-art,.level-image-tile');if(art)art.classList.remove('gallery-image-fallback');};
@@ -505,7 +506,7 @@ function bindGalleryImageFallbacks(root,category){
   });
  });
 }
-const GALLERY_CATEGORY_LABELS={gradients:"Gradients",discord:"Discord",landscapes:"Landscapes",anime:"Anime",games:"Games",movies:"Movies & series","city-night":"City & night",city:"City & night",space:"Space",fantasy:"Fantasy",cute:"Cute",seasons:"Seasons",discord:"Discord",landscapes:"Landscapes"};
+const GALLERY_CATEGORY_LABELS={gradients:"Gradients",discord:"Discord",landscapes:"Landscapes",anime:"Anime",games:"Video games",movies:"Movies and series","city-night":"City and night",city:"City and night",space:"Space",fantasy:"Fantasy",cute:"Cute",seasons:"Seasons",uncategorized:"Uncategorized"};
 function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,title="Choose an image"}={}){
  const old=document.querySelector(".koya-gallery-backdrop");if(old)old.remove();
  const input=$(inputId);if(!input)return;
@@ -533,13 +534,7 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
   const items=LEVEL_GALLERY.filter(x=>(activeCat==="all"||x.cat===activeCat)&&x.url&&(!excludeNaruto||!/^(Naruto|Boruto)\\s*[—-]/i.test(x.name||""))&&!seen.has(x.url)&&seen.add(x.url)&&(!query||(x.name+" "+x.url+" "+(GALLERY_CATEGORY_LABELS[x.cat]||x.cat)).toLowerCase().includes(query)));
   count.textContent=items.length+" images"+(query?" found":"");
   grid.innerHTML=items.map(x=>'<button type="button" class="koya-gallery-item'+(input.value.trim()===x.url?' selected':'')+'" data-koya-image="'+escapeHtml(x.id)+'" title="'+escapeHtml(x.name)+'"><span class="koya-gallery-thumb"><img data-gallery-image="'+escapeHtml(x.id)+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy"></span><span class="koya-gallery-item-name">'+escapeHtml(x.name)+'</span></button>').join("")||'<p class="koya-gallery-empty">No images found in this category.</p>';
-  // "All images" spans categories, so keep each image's own category fallback pool.
-  if(activeCat==="all"){
-   grid.querySelectorAll('img[data-gallery-image]').forEach(img=>{
-    const item=LEVEL_GALLERY.find(x=>x.id===img.dataset.galleryImage);
-    if(item)bindGalleryImageFallbacks(img.parentElement?.parentElement||grid,item.cat);
-   });
-  }else bindGalleryImageFallbacks(grid,activeCat);
+  bindGalleryImageFallbacks(grid,activeCat);
   grid.querySelectorAll("[data-koya-image]").forEach(btn=>btn.addEventListener("click",()=>{
    const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.koyaImage);if(!item)return;
    const image=btn.querySelector("img"),url=image?.getAttribute("src")||item.url;
