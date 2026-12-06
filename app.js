@@ -431,12 +431,12 @@ function bindGalleryImageFallbacks(root,category){
   });
  });
 }
-const GALLERY_CATEGORY_LABELS={gradients:"Gradients",discord:"Discord",landscapes:"Landscapes",anime:"Anime",games:"Video games",movies:"Movies & series","city-night":"City & night",city:"City & night",space:"Space",fantasy:"Fantasy",cute:"Cute",seasons:"Seasons"};
+const GALLERY_CATEGORY_LABELS={gradients:"Gradients",discord:"Discord",landscapes:"Landscapes",anime:"Anime",games:"Games",movies:"Movies & series","city-night":"City & night",city:"City & night",space:"Space",fantasy:"Fantasy",cute:"Cute",seasons:"Seasons",discord:"Discord",landscapes:"Landscapes"};
 function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,title="Choose an image"}={}){
  const old=document.querySelector(".koya-gallery-backdrop");if(old)old.remove();
  const input=$(inputId);if(!input)return;
- const cats=["gradients","discord","landscapes","anime","games","movies","city-night","city","space","fantasy","cute","seasons"].filter((cat,i,all)=>LEVEL_GALLERY.some(x=>x.cat===cat)&&all.indexOf(cat)===i);
- const firstCat=cats[0]||"gradients";
+ const cats=["anime","landscapes","city-night","space","games","movies","fantasy","cute","seasons","discord","gradients"].filter((cat,i,all)=>LEVEL_GALLERY.some(x=>x.cat===cat)&&all.indexOf(cat)===i);
+ const firstCat=cats.includes("anime")?"anime":(cats[0]||"gradients");
  const backdrop=document.createElement("div");backdrop.className="koya-gallery-backdrop";
  backdrop.innerHTML='<section class="koya-gallery-dialog" role="dialog" aria-modal="true" aria-label="'+escapeHtml(title)+'"><header class="koya-gallery-header"><div><b>'+escapeHtml(title)+'</b><small>Choose a background image</small></div><button type="button" class="koya-gallery-close" aria-label="Close image gallery">×</button></header><div class="koya-gallery-tools"><input class="koya-gallery-search" type="search" placeholder="Search images…"><span class="koya-gallery-count"></span></div><nav class="koya-gallery-categories" aria-label="Image categories"></nav><div class="koya-gallery-results"></div></section>';
  document.body.appendChild(backdrop);
