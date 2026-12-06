@@ -416,30 +416,53 @@ function renderKoyaStyleImagePreview(prefix,kind){
  const panel=$(prefix+"-dynamic-preview");if(!panel)return;
  const enabled=!!$(prefix+"-dynamic-enabled")?.checked;
  panel.classList.toggle("hidden",!enabled);if(!enabled)return;
- const bg=($(prefix+"-dynamic-background")?.value||"").trim(),safeBg=/^https?:\/\//i.test(bg);
+ const bg=($(prefix+"-dynamic-background")?.value||"").trim(),safeBg=/^https?:/i.test(bg);
  const d=kind==="welcome"?readDynamicDesign():readGoodbyeDesign();
  const opacity=Math.max(0,Math.min(100,Number(d.overlayOpacity??42)))/100,overlay=d.overlayColor||"#080c1c";
  panel.style.aspectRatio="16 / 9";panel.style.minHeight="0";panel.style.width="100%";panel.style.padding="0";
  panel.style.backgroundColor=d.backgroundColor||"#243c63";
  panel.style.backgroundImage=safeBg
-  ?"linear-gradient("+overlayHexToRgba(overlay,opacity)+","+overlayHexToRgba(overlay,Math.max(0,opacity*.38))+ "),url("+JSON.stringify(bg)+")"
+  ?"linear-gradient("+overlayHexToRgba(overlay,opacity)+","+overlayHexToRgba(overlay,Math.max(0,opacity*.38))+"),url("+JSON.stringify(bg)+")"
   :"linear-gradient(120deg,"+(d.backgroundColor||"#243c63")+",#4267a6 55%,#17243a)";
  panel.style.backgroundSize="cover";panel.style.backgroundPosition="center";
+ const content=panel.querySelector(".dynamic-preview-content");
+ if(content){content.style.position="absolute";content.style.inset="0";content.style.width="100%";content.style.height="100%";content.style.display="block";content.style.margin="0";content.style.padding="0";}
  const avatar=panel.querySelector(".dynamic-preview-avatar"),username=panel.querySelector(".dynamic-preview-name"),heading=panel.querySelector(".dynamic-preview-welcome"),count=panel.querySelector(".dynamic-preview-count");
  const layout=d.layout||"classic";
  const positions=layout==="left"
-  ?{avatar:[20,50],username:[54,38],heading:[54,57],count:[54,75]}
+  ?{avatar:[20,50],username:[58,37],welcome:[58,56],count:[58,75]}
   :layout==="right"
-   ?{avatar:[80,50],username:[43,38],heading:[43,57],count:[43,75]}
+   ?{avatar:[80,50],username:[42,37],welcome:[42,56],count:[42,75]}
    :layout==="text"
-    ?{avatar:[50,24],username:[50,48],heading:[50,65],count:[50,82]}
-    :{avatar:[50,29],username:[50,53],heading:[50,69],count:[50,84]};
- const place=(el,key,show)=>{if(!el)return;const [layoutX,y]=positions[key];const savedX=Number(d[key+"X"]??50);const x=(layout!=="classic"&&savedX===50)?layoutX:savedX;el.style.display=show===false?"none":"block";el.style.position="absolute";el.style.left=x+"%";el.style.top=y+"%";el.style.transform="translate(-50%,-50%)";};
- place(avatar,"avatar",d.showAvatar);place(username,"username",d.showUsername);place(heading,"welcome",d.showWelcomeText);place(count,"count",d.showMemberCount);
- if(avatar){avatar.src=welcomePreviewAvatarUrl;avatar.style.width=layout==="text"?"clamp(34px,9%,60px)":"clamp(42px,12%,76px)";avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";avatar.style.borderRadius=d.avatarShape==="square"?"0":d.avatarShape==="rounded"?"20%":"50%";avatar.style.border="3px solid "+(d.avatarRingColor||"#ffffff");avatar.style.boxShadow="0 4px 18px rgba(0,0,0,.45)";}
- if(username){username.textContent="NewMember";username.style.fontFamily=d.fontFamily||"Poppins";username.style.fontWeight="800";username.style.fontSize="clamp(14px,3.5vw,25px)";username.style.color=d.usernameColor||"#ffffff";}
- if(heading){heading.textContent=d.headingText||(kind==="welcome"?"WELCOME TO THE SERVER":"GOODBYE FROM THE SERVER");heading.style.fontFamily=d.fontFamily||"Poppins";heading.style.fontWeight="900";heading.style.fontSize="clamp(12px,2.6vw,19px)";heading.style.letterSpacing=".08em";heading.style.color=d.titleColor||"#ffffff";}
- if(count){count.textContent=kind==="welcome"?"MEMBER #"+(selectedGuild?.memberCount||1):"MEMBER LEFT";count.style.fontFamily=d.fontFamily||"Poppins";count.style.fontWeight="700";count.style.fontSize="clamp(9px,1.8vw,13px)";count.style.letterSpacing=".12em";count.style.color=d.messageColor||"#ffffff";}
+    ?{avatar:[50,23],username:[50,45],welcome:[50,63],count:[50,81]}
+    :{avatar:[50,25],username:[50,47],welcome:[50,65],count:[50,82]};
+ const place=(el,key,show,savedKey=key)=>{
+  if(!el)return;
+  const [layoutX,layoutY]=positions[key];
+  const rawX=d[savedKey+"X"];
+  const x=Number.isFinite(Number(rawX))?Number(rawX):layoutX;
+  const y=Number.isFinite(Number(d[savedKey+"Y"]))?Number(d[savedKey+"Y"]):layoutY;
+  const safeX=Math.max(12,Math.min(88,x));
+  el.style.display=show===false?"none":"block";
+  el.style.position="absolute";el.style.left=safeX+"%";el.style.top=Math.max(8,Math.min(92,y))+"%";
+  el.style.transform="translate(-50%,-50%)";el.style.boxSizing="border-box";
+  el.style.maxWidth=(safeX<36||safeX>64?"42%":"88%");
+  el.style.width="max-content";el.style.whiteSpace="normal";el.style.overflowWrap="anywhere";
+  el.style.textAlign=safeX<36?"left":safeX>64?"right":"center";
+ };
+ place(avatar,"avatar",d.showAvatar);
+ place(username,"username",d.showUsername);
+ place(heading,"welcome",d.showWelcomeText);
+ place(count,"count",d.showMemberCount,"memberCount");
+ if(avatar){
+  avatar.src=welcomePreviewAvatarUrl;avatar.style.width=layout==="text"?"clamp(34px,9%,60px)":"clamp(42px,12%,76px)";
+  avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";
+  avatar.style.borderRadius=d.avatarShape==="square"?"0":d.avatarShape==="rounded"?"20%":"50%";
+  avatar.style.border="3px solid "+(d.avatarRingColor||"#ffffff");avatar.style.boxShadow="0 4px 18px rgba(0,0,0,.45)";
+ }
+ if(username){username.textContent="NewMember";username.style.fontFamily=d.fontFamily||"Poppins";username.style.fontWeight="800";username.style.fontSize="clamp(14px,3.5vw,25px)";username.style.lineHeight="1.15";username.style.color=d.usernameColor||"#ffffff";}
+ if(heading){heading.textContent=d.headingText||(kind==="welcome"?"WELCOME TO THE SERVER":"GOODBYE FROM THE SERVER");heading.style.fontFamily=d.fontFamily||"Poppins";heading.style.fontWeight="900";heading.style.fontSize="clamp(12px,2.6vw,19px)";heading.style.lineHeight="1.2";heading.style.letterSpacing=".06em";heading.style.color=d.titleColor||"#ffffff";}
+ if(count){count.textContent=kind==="welcome"?"MEMBER #"+(selectedGuild?.memberCount||1):"MEMBER LEFT";count.style.fontFamily=d.fontFamily||"Poppins";count.style.fontWeight="700";count.style.fontSize="clamp(9px,1.8vw,13px)";count.style.lineHeight="1.2";count.style.letterSpacing=".1em";count.style.color=d.messageColor||"#ffffff";}
 }
 function overlayHexToRgba(hex,alpha){const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||"");return m?"rgba("+parseInt(m[1],16)+","+parseInt(m[2],16)+","+parseInt(m[3],16)+","+alpha+")":"rgba(8,12,28,"+alpha+")";}
 function updateDynamicImagePreview(){renderKoyaStyleImagePreview("welcome","welcome");}
