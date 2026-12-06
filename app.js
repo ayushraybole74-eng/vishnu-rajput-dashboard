@@ -458,8 +458,7 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
    const item=LEVEL_GALLERY.find(x=>x.id===btn.dataset.koyaImage);if(!item)return;
    const image=btn.querySelector("img"),url=image?.getAttribute("src")||item.url;
    input.value=url;
-   if(inputId==="welcome-image"&&$("welcome-dynamic-background"))$("welcome-dynamic-background").value=url;
-   if(inputId==="goodbye-image"&&$("goodbye-dynamic-background"))$("goodbye-dynamic-background").value=url;
+   
    if(typeof onSelect==="function")onSelect(item,url);
    if(typeof previewFn==="function")previewFn();
    updateDynamicImagePreview();updateGoodbyeImagePreview();
@@ -477,14 +476,14 @@ function renderGalleryLauncher(host,inputId,previewFn,onSelect,excludeNaruto=fal
  if(!host)return;
  const input=$(inputId),url=(input?.value||"").trim();
  host.innerHTML='<button type="button" class="koya-gallery-launcher-button" data-koya-picker-for="'+inputId+'"><span class="koya-gallery-launcher-preview">'+(url?'<img src="'+url+'" alt="Selected background">':'<span class="koya-gallery-placeholder">▧</span>')+'</span><span class="koya-gallery-launcher-copy"><b>Select Image</b><small>Open image gallery</small></span><span class="koya-gallery-launcher-arrow">⌄</span></button>';
- host.querySelector("button").addEventListener("click",()=>openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto,title:inputId==="level-background-image"?"Choose Level Up image":"Choose background image"}));
+ host.querySelector("button").addEventListener("click",()=>openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto,title:inputId==="level-background-image"?"Choose Level Up image":inputId==="welcome-dynamic-background"?"Choose Welcome background":inputId==="goodbye-dynamic-background"?"Choose Goodbye background":"Choose background image"}));
 }
 function renderSharedImagePicker(hostId,inputId,previewFn){
  renderGalleryLauncher($(hostId),inputId,previewFn);
 }
 
 function fillWelcomeEmbedFields(config={}) {
- renderSharedImagePicker('welcome-image-gallery','welcome-image',updateWelcomePreview);
+ renderSharedImagePicker('welcome-image-gallery','welcome-dynamic-background',updateDynamicImagePreview);
  const values={
   "welcome-author":config.author||"",
   "welcome-author-icon":config.authorIcon||"",
@@ -500,7 +499,7 @@ function fillWelcomeEmbedFields(config={}) {
  const dynEnabled=$("welcome-dynamic-enabled");if(dynEnabled)dynEnabled.checked=!!config.dynamicImageEnabled;
  const dynBg=$("welcome-dynamic-background");if(dynBg)dynBg.value=config.dynamicImageBackground||"";
  fillDynamicDesign(config.dynamicImageDesign||{});updateDynamicImagePreview();
- renderSharedImagePicker("welcome-image-gallery","welcome-image",updateWelcomePreview);
+ renderSharedImagePicker("welcome-image-gallery","welcome-dynamic-background",updateDynamicImagePreview);
  updateWelcomePreview();
 }
 function updateWelcomePreview(){
@@ -635,7 +634,7 @@ $("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$(
 $("save-autoroles").addEventListener("click",async()=>{if(!selectedGuild)return;$("autoroles-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:$("autoroles-enabled").checked,autoroleIds:[...selectedAutoRoleIds]})});$("autoroles-status").textContent="Auto Roles settings saved.";}catch(e){$("autoroles-status").textContent=e.message;}});
 
 function readGoodbyeDesign(){const v=readVisualStyle("goodbye-style"),p=v.layout==="left"?{a:20,n:58,w:58,c:58}:v.layout==="right"?{a:80,n:42,w:42,c:42}:v.layout==="text"?{a:50,n:50,w:50,c:50}:{a:alignmentX($("goodbye-align-avatar")?.value),n:alignmentX($("goodbye-align-username")?.value),w:alignmentX($("goodbye-align-welcome")?.value),c:alignmentX($("goodbye-align-member-count")?.value)};return {showAvatar:$("goodbye-show-avatar")?.checked!==false,showUsername:$("goodbye-show-username")?.checked!==false,showWelcomeText:$("goodbye-show-welcome-text")?.checked!==false,showMemberCount:$("goodbye-show-member-count")?.checked!==false,avatarX:p.a,avatarY:v.layout==="classic"?24:50,usernameX:p.n,usernameY:v.layout==="classic"?51:42,welcomeX:p.w,welcomeY:v.layout==="classic"?66:62,memberCountX:p.c,memberCountY:v.layout==="classic"?81:80,...v};}
-function fillGoodbyeFields(config={}){renderSharedImagePicker('goodbye-image-gallery','goodbye-image',updateGoodbyePreview);const map={"goodbye-image":config.image||"","goodbye-thumbnail":config.thumbnail||"","goodbye-color":config.color||"#5865F2","goodbye-footer":config.footer||"","goodbye-footer-icon":config.footerIcon||"","goodbye-dynamic-background":config.dynamicImageBackground||config.image||""};for(const [id,value] of Object.entries(map))if($(id))$(id).value=value;$("goodbye-dynamic-enabled").checked=!!config.dynamicImageEnabled;const d=config.dynamicImageDesign||{};for(const [id,key] of [["goodbye-show-avatar","showAvatar"],["goodbye-show-username","showUsername"],["goodbye-show-welcome-text","showWelcomeText"],["goodbye-show-member-count","showMemberCount"]])$(id).checked=d[key]!==false;for(const [id,key] of [["goodbye-align-avatar","avatarX"],["goodbye-align-username","usernameX"],["goodbye-align-welcome","welcomeX"],["goodbye-align-member-count","memberCountX"]]){const x=Number(d[key]??50);$(id).value=x<36?"left":x>64?"right":"center";}fillVisualStyle("goodbye-style",d);renderSharedImagePicker("goodbye-image-gallery","goodbye-image",updateGoodbyePreview);updateGoodbyePreview();updateGoodbyeImagePreview();}
+function fillGoodbyeFields(config={}){renderSharedImagePicker('goodbye-image-gallery','goodbye-dynamic-background',updateGoodbyeImagePreview);const map={"goodbye-image":config.image||"","goodbye-thumbnail":config.thumbnail||"","goodbye-color":config.color||"#5865F2","goodbye-footer":config.footer||"","goodbye-footer-icon":config.footerIcon||"","goodbye-dynamic-background":config.dynamicImageBackground||""};for(const [id,value] of Object.entries(map))if($(id))$(id).value=value;$("goodbye-dynamic-enabled").checked=!!config.dynamicImageEnabled;const d=config.dynamicImageDesign||{};for(const [id,key] of [["goodbye-show-avatar","showAvatar"],["goodbye-show-username","showUsername"],["goodbye-show-welcome-text","showWelcomeText"],["goodbye-show-member-count","showMemberCount"]])$(id).checked=d[key]!==false;for(const [id,key] of [["goodbye-align-avatar","avatarX"],["goodbye-align-username","usernameX"],["goodbye-align-welcome","welcomeX"],["goodbye-align-member-count","memberCountX"]]){const x=Number(d[key]??50);$(id).value=x<36?"left":x>64?"right":"center";}fillVisualStyle("goodbye-style",d);renderSharedImagePicker("goodbye-image-gallery","goodbye-dynamic-background",updateGoodbyeImagePreview);updateGoodbyePreview();updateGoodbyeImagePreview();}
 
 document.querySelectorAll(".video-style-editor input,.video-style-editor select").forEach(el=>el.addEventListener("input",()=>{const prefix=el.id.startsWith("welcome-style-")?"welcome-style":"goodbye-style",out=$(prefix+"-overlay-opacity-value");if(out&&el.id.endsWith("overlay-opacity"))out.textContent=el.value+"%";if(prefix==="welcome-style")updateDynamicImagePreview();else updateGoodbyeImagePreview();}));
 function updateGoodbyePreview(){
