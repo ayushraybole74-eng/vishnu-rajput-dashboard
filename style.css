@@ -880,3 +880,5 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 .dynamic-image-preview{aspect-ratio:16/9;min-height:0!important;padding:0!important;gap:0!important}
 .dynamic-preview-content>*{margin:0!important}
 @media(max-width:650px){.koya-layout-buttons button{min-height:44px}}
+
+.dm-koya-image-editor{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}.dm-koya-image-editor .dm-image-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.dm-koya-image-editor .check-row{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px}@media(max-width:560px){.dm-koya-image-editor .dm-image-controls{grid-template-columns:1fr}}
