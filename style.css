@@ -750,3 +750,27 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
 #rank-card-live .rank-xp-track{height:clamp(6px,1.4vw,10px)}
 #rank-card-live>strong{position:absolute;z-index:1;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(10px,2vw,16px);text-shadow:0 2px 8px rgba(0,0,0,.75)}
 @media(max-width:650px){#rank-card-live{aspect-ratio:16/9}#rank-card-live .rank-avatar{left:12%;width:12%}#rank-card-live .rank-user{left:25%;right:20%}#rank-card-live>strong{right:4%;font-size:9px}}
+
+
+/* Koya-inspired rank-card layouts — scoped to the Rank Card preview only */
+#rank-card-live{aspect-ratio:16/9;min-height:0;padding:0;border-radius:10px;isolation:isolate}
+#rank-card-live .rank-avatar{left:11%;top:50%;width:clamp(52px,12%,88px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+#rank-card-live .rank-user{left:25%;right:19%;top:50%;transform:translateY(-50%);gap:clamp(5px,1vw,9px)}
+#rank-card-live[data-layout="left"] .rank-avatar{left:19%;width:clamp(56px,13%,94px)}
+#rank-card-live[data-layout="left"] .rank-user{left:34%;right:7%}
+#rank-card-live[data-layout="right"] .rank-avatar{left:82%;width:clamp(56px,13%,94px)}
+#rank-card-live[data-layout="right"] .rank-user{left:7%;right:23%}
+#rank-card-live[data-layout="right"]>strong{right:4%;top:18%;transform:none}
+#rank-card-live[data-layout="left"]>strong{right:4%;top:18%;transform:none}
+#rank-card-live .rank-user b{font-size:clamp(14px,2.8vw,23px)}
+#rank-card-live .rank-user small{font-size:clamp(9px,1.45vw,12px)}
+#rank-card-live .rank-xp-track{height:clamp(7px,1.4vw,10px);border-radius:20px;overflow:hidden}
+@media(max-width:650px){
+ #rank-card-live{aspect-ratio:16/9}
+ #rank-card-live .rank-avatar{width:12%;left:11%}
+ #rank-card-live .rank-user{left:25%;right:19%}
+ #rank-card-live[data-layout="left"] .rank-avatar{left:18%;width:13%}
+ #rank-card-live[data-layout="left"] .rank-user{left:34%;right:6%}
+ #rank-card-live[data-layout="right"] .rank-avatar{left:82%;width:13%}
+ #rank-card-live[data-layout="right"] .rank-user{left:6%;right:23%}
+}
