@@ -1410,7 +1410,7 @@ function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.
 function renderLevelGallery(){
  const host=$("level-template-grid");if(!host)return;
  const cat=document.querySelector("[data-gallery-cat].selected")?.dataset.galleryCat||"gradients";
- const seen=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&!seen.has(x.url||x.id)&&seen.add(x.url||x.id)).slice(0,60);
+ const seen=new Set(),items=LEVEL_GALLERY.filter(x=>x.cat===cat&&!/^(Naruto|Boruto)\s*[—-]/i.test(x.name||"")&&!seen.has(x.url||x.id)&&seen.add(x.url||x.id)).slice(0,60);
  const count=$("level-gallery-count");if(count)count.textContent=items.length+" images";
  host.innerHTML=items.map(x=>{const art=x.url?'<img class="template-art-image" data-gallery-image="'+x.id+'" src="'+x.url+'" alt="'+escapeHtml(x.name)+'" loading="lazy">':'<span class="template-gradient" style="background:linear-gradient(125deg,'+(x.colors||["#182d5c","#7353bd"]).join(",")+')"></span>';return '<div class="level-image-option"><button class="level-image-tile '+(x.id===selectedLevelTemplate?'selected':'')+'" data-template="'+x.id+'" type="button" title="'+escapeHtml(x.name)+'" aria-label="Use '+escapeHtml(x.name)+'">'+art+'</button><button class="level-image-test" data-test-template="'+x.id+'" type="button">Test</button></div>';}).join("");
  bindGalleryImageFallbacks(host,cat);
