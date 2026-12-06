@@ -429,19 +429,20 @@ function renderKoyaStyleImagePreview(prefix,kind){
  if(content){content.style.position="absolute";content.style.inset="0";content.style.width="100%";content.style.height="100%";content.style.display="block";content.style.margin="0";content.style.padding="0";}
  const avatar=panel.querySelector(".dynamic-preview-avatar"),username=panel.querySelector(".dynamic-preview-name"),heading=panel.querySelector(".dynamic-preview-welcome"),count=panel.querySelector(".dynamic-preview-count");
  const layout=d.layout||"classic";
+ // Koya-style compact compositions. Layout buttons control the actual positions;
+ // per-element alignment dropdowns must not override the selected layout.
  const positions=layout==="left"
-  ?{avatar:[20,50],username:[58,37],welcome:[58,56],count:[58,75]}
+  ?{avatar:[23,50],username:[62,39],welcome:[62,55],count:[62,70]}
   :layout==="right"
-   ?{avatar:[80,50],username:[42,37],welcome:[42,56],count:[42,75]}
+   ?{avatar:[77,50],username:[38,39],welcome:[38,55],count:[38,70]}
    :layout==="text"
-    ?{avatar:[50,23],username:[50,45],welcome:[50,63],count:[50,81]}
-    :{avatar:[50,25],username:[50,47],welcome:[50,65],count:[50,82]};
+    ?{avatar:[50,25],username:[50,44],welcome:[50,59],count:[50,72]}
+    :{avatar:[50,29],username:[50,47],welcome:[50,61],count:[50,74]};
  const place=(el,key,show,savedKey=key)=>{
   if(!el)return;
   const [layoutX,layoutY]=positions[key];
-  const rawX=d[savedKey+"X"];
-  const x=Number.isFinite(Number(rawX))?Number(rawX):layoutX;
-  const y=Number.isFinite(Number(d[savedKey+"Y"]))?Number(d[savedKey+"Y"]):layoutY;
+  const x=layoutX;
+  const y=layoutY;
   const safeX=Math.max(12,Math.min(88,x));
   el.style.display=show===false?"none":"block";
   el.style.position="absolute";el.style.left=safeX+"%";el.style.top=Math.max(8,Math.min(92,y))+"%";
