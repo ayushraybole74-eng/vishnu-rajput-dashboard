@@ -829,3 +829,20 @@ body.logged-in.dashboard-active .page-panel.hidden{display:none!important}
  #rank-card-live .rank-user b{font-size:16px;}
  #rank-card-live .rank-user small{font-size:10px;}
 }
+
+
+/* Rank card: nudge all preview content slightly to the right. */
+#rank-card-live>.rank-avatar{left:13%!important}
+#rank-card-live>.rank-user{left:27%!important;right:17%!important}
+#rank-card-live[data-layout="left"]>.rank-avatar{left:21%!important}
+#rank-card-live[data-layout="left"]>.rank-user{left:36%!important;right:5%!important}
+#rank-card-live[data-layout="right"]>.rank-avatar{left:84%!important}
+#rank-card-live[data-layout="right"]>.rank-user{left:9%!important;right:21%!important}
+@media(max-width:650px){
+ #rank-card-live>.rank-avatar{left:13%!important}
+ #rank-card-live>.rank-user{left:27%!important;right:17%!important}
+ #rank-card-live[data-layout="left"]>.rank-avatar{left:20%!important}
+ #rank-card-live[data-layout="left"]>.rank-user{left:36%!important;right:4%!important}
+ #rank-card-live[data-layout="right"]>.rank-avatar{left:84%!important}
+ #rank-card-live[data-layout="right"]>.rank-user{left:8%!important;right:21%!important}
+}
