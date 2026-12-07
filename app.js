@@ -1128,10 +1128,10 @@ const LEVEL_GALLERY=[
     "url": "https://m.media-amazon.com/images/M/MV5BNjQxMmEyM2YtMDZjOC00MzIyLTkwZTEtZjc5NTI4N2U5M2ZjXkEyXkFqcGc%40._V1_.jpg"
   },
   {
-    "id": "space-cosmic-panorama-05",
-    "name": "Space — Cosmic Panorama",
+    "id": "space-webb-nebula-06",
+    "name": "Space — James Webb Nebula Observation",
     "cat": "space",
-    "url": "https://www.gettyimages.com/"
+    "url": "https://science.nasa.gov/wp-content/uploads/2023/06/webb-flickr-52212049510-bb98d2eab6-5k-jpg.webp"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
