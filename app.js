@@ -1132,6 +1132,48 @@ const LEVEL_GALLERY=[
     "name": "Space — James Webb Nebula Observation",
     "cat": "space",
     "url": "https://science.nasa.gov/wp-content/uploads/2023/06/webb-flickr-52212049510-bb98d2eab6-5k-jpg.webp"
+  },
+  {
+    "id": "landscape-alpine-lake-sunrise-09",
+    "name": "Landscapes — Alpine Lake at Sunrise",
+    "cat": "landscapes",
+    "url": "https://travels77.com/assets/hero-landing-1slsjnGu.jpg"
+  },
+  {
+    "id": "fantasy-dragon-gothic-castle-04",
+    "name": "Fantasy — Dragon and Gothic Castle",
+    "cat": "fantasy",
+    "url": "https://img1.wsimg.com/isteam/ip/ed9c11a6-5a75-4431-96b5-ac48021bc933/OIG4%20%281%29.jpeg"
+  },
+  {
+    "id": "cute-puppy-kitten-photo-real-07",
+    "name": "Cute Animals — Puppy and Kitten Together",
+    "cat": "cute",
+    "url": "https://lovebynotesassets.com/blog/all/cute-pet-names-for-boyfriend-2.jpg"
+  },
+  {
+    "id": "gradient-purple-blue-smooth-03",
+    "name": "Gradients — Purple to Blue Smooth Blend",
+    "cat": "gradients",
+    "url": "https://images5.alphacoders.com/418/418889.jpg"
+  },
+  {
+    "id": "space-cosmic-nebula-panorama-07",
+    "name": "Space — Cosmic Nebula Panorama",
+    "cat": "space",
+    "url": "https://www.online.ua/static/content/thumbs/1600x900/2/2f/man5xh---c16x9x50px50p--29658d4dd777d8c88032d5625e6882f2.jpg"
+  },
+  {
+    "id": "seasons-four-landscape-collage-03",
+    "name": "Seasons — Winter Spring Summer Autumn",
+    "cat": "seasons",
+    "url": "https://beautpic.klev.club/uploads/posts/2025-05/2380/zima_i_leto_91_8217e5ab.jpg"
+  },
+  {
+    "id": "movies-marvel-phase-two-collage-05",
+    "name": "Movies and series — Marvel Cinematic Universe Posters",
+    "cat": "movies",
+    "url": "https://images.squarespace-cdn.com/content/v1/5a5ab8f18c56a834f20c3838/1523676994601-NEUJHS3WP33DDD2IQAZ9/e36%2B%281%29.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
