@@ -2638,6 +2638,60 @@ const LEVEL_GALLERY=[
     "name": "Four Seasons in a Single Frame",
     "cat": "seasons",
     "url": "https://www.kompozisyontv.com.tr/uploads/img_3438636082.webp"
+  },
+  {
+    "id": "movies-tv-series-character-poster-collage",
+    "name": "TV Series Character Poster Collage",
+    "cat": "movies",
+    "url": "https://pbs.twimg.com/media/G-v0AUWbQAUeDDQ.jpg"
+  },
+  {
+    "id": "games-video-game-crossover-heroes",
+    "name": "Video Game Crossover Heroes",
+    "cat": "games",
+    "url": "https://wallpapercrafter.com/th8004/1163441-halo-metal-gear-solid-metal-gear-solid-alan-wake.jpg"
+  },
+  {
+    "id": "games-gaming-heroes-wallpaper",
+    "name": "Gaming Heroes Wallpaper",
+    "cat": "games",
+    "url": "https://wallpapers.com/images/hd/game-pictures-0tiuxoc9tpmh9rlu.jpg"
+  },
+  {
+    "id": "space-hubble-ngc-1961-galaxy",
+    "name": "Hubble NGC 1961 Galaxy",
+    "cat": "space",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/galaxies/spiral/Hubble_NGC1961_potw2517a.jpg?crop=faces%2Cfocalpoint&fit=crop&h=3799&w=4025"
+  },
+  {
+    "id": "landscapes-alpine-mirror-lake",
+    "name": "Alpine Mirror Lake",
+    "cat": "landscapes",
+    "url": "https://gungunpriatna.com/static/images/canada/mountains.jpg"
+  },
+  {
+    "id": "landscapes-coastal-aerial-panorama",
+    "name": "Coastal Aerial Panorama",
+    "cat": "landscapes",
+    "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+  },
+  {
+    "id": "discord-neon-discord-logo",
+    "name": "Neon Discord Logo",
+    "cat": "discord",
+    "url": "https://i0.wp.com/wallpaperaccess.com/full/5578407.jpg"
+  },
+  {
+    "id": "gradients-pastel-dreams-gradient",
+    "name": "Pastel Dreams Gradient",
+    "cat": "gradients",
+    "url": "https://vulplex.com/images/featured/Vibrant-Pastel-Gradient-Wallpaper-Abstract-Smooth-Design-66e559e0dbf63.jpg"
+  },
+  {
+    "id": "gradients-soft-pastel-gradient-background",
+    "name": "Soft Pastel Gradient Background",
+    "cat": "gradients",
+    "url": "https://images.squarespace-cdn.com/content/v1/66ec84eed793841feb63da3e/9e7f06b4-7dd2-46c2-b228-3518daa98458/Vitality%2BAesthetics%2Band%2BWellness%2B%2BPomeroy%2C%2BOH%2B45769.png?format=2500w"
   }
 ];
 
