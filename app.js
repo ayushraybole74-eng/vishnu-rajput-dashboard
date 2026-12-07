@@ -1732,6 +1732,54 @@ const LEVEL_GALLERY=[
     "name": "Landscapes — Autumn Forest Sunlight",
     "cat": "landscapes",
     "url": "https://www.papierpeintpanoramique.fr/media/catalog/product/cache/296967dd00486cb8867f6b6fbb192224/w/0/w05292-small.jpg"
+  },
+  {
+    "id": "city-night-waterfront-skyline-15",
+    "name": "City and Night — Waterfront Skyline at Night",
+    "cat": "city-night",
+    "url": "https://img2.wallspic.com/crops/5/9/7/2/72795/72795-skyline-urban_area-capital_city-skyscraper-night-3840x2160.jpg"
+  },
+  {
+    "id": "gradient-pink-purple-cyan-06",
+    "name": "Gradients — Pink Purple and Cyan Waves",
+    "cat": "gradients",
+    "url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?fit=crop&h=1000&w=800"
+  },
+  {
+    "id": "cute-deer-fawn-pair-29",
+    "name": "Cute Animals — Two Deer Fawns in a Meadow",
+    "cat": "cute",
+    "url": "https://picfiles.alphacoders.com/101/10112.jpg"
+  },
+  {
+    "id": "landscape-mountain-waterfall-lake-22",
+    "name": "Landscapes — Mountain Waterfall and Lake",
+    "cat": "landscapes",
+    "url": "https://wallpapershome.com/images/wallpapers/lake-wallpaper-3840x2160-mountains-forest-1143.jpg"
+  },
+  {
+    "id": "fantasy-dragon-citadel-07",
+    "name": "Fantasy — Dragon Over Mountain Citadel",
+    "cat": "fantasy",
+    "url": "https://fantasygen.net/images/art/dragon-castle.png"
+  },
+  {
+    "id": "city-shanghai-dusk-night-16",
+    "name": "City and Night — Shanghai Skyline at Dusk",
+    "cat": "city-night",
+    "url": "https://rare-gallery.com/uploads/posts/4502774-shanghai-night-mist-china-cityscape-building-clouds-nightscape-reflection-river-sky-city.jpg"
+  },
+  {
+    "id": "seasons-four-trees-landscape-05",
+    "name": "Seasons — Four Trees Across the Seasons",
+    "cat": "seasons",
+    "url": "https://p2.trrsf.com/image/fget/cf/1548/0/images.terra.com/2023/02/02/379722957-estacoes-shutterstock.jpg"
+  },
+  {
+    "id": "games-battleborn-heroes-10",
+    "name": "Video Games — Battleborn Character Team",
+    "cat": "games",
+    "url": "https://images.hdqwalls.com/download/battleborn-characters-2560x1440.jpg"
   }
 ];
 
