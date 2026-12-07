@@ -2542,6 +2542,24 @@ const LEVEL_GALLERY=[
     "name": "Alpine Mountain Lake Reflection",
     "cat": "landscapes",
     "url": "https://images7.alphacoders.com/108/1080598.jpg"
+  },
+  {
+    "id": "games-character-roster-crossover-02",
+    "name": "Video Game Characters Roster",
+    "cat": "games",
+    "url": "https://wallpaperaccess.com/full/774728.jpg"
+  },
+  {
+    "id": "seasons-four-season-panels-02",
+    "name": "Four Seasons Nature Panels",
+    "cat": "seasons",
+    "url": "https://miro.medium.com/1%2AhvHhWKqQOYgu5Bvc4wfXYQ.jpeg"
+  },
+  {
+    "id": "seasons-winter-snow-mountains-02",
+    "name": "Winter Snow Mountain Landscape",
+    "cat": "seasons",
+    "url": "https://wallpaper-house.com/data/out/8/wallpaper2you_288540.jpg"
   }
 ];
 
