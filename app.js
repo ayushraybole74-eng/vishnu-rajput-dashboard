@@ -2560,6 +2560,24 @@ const LEVEL_GALLERY=[
     "name": "Winter Snow Mountain Landscape",
     "cat": "seasons",
     "url": "https://wallpaper-house.com/data/out/8/wallpaper2you_288540.jpg"
+  },
+  {
+    "id": "movies-movie-tv-poster-wall-02",
+    "name": "Movie and TV Poster Wall",
+    "cat": "movies",
+    "url": "https://i.pinimg.com/1200x/51/62/84/516284904599747f8aae5319fee0a1a0.jpg"
+  },
+  {
+    "id": "discord-purple-community-logo-wallpaper-02",
+    "name": "Discord Community Logo Wallpaper",
+    "cat": "discord",
+    "url": "https://assets.cdn.filesafe.space/H12yHzS5PDSz1dtmxbxH/media/6356faa02e16795749337b3e.jpeg"
+  },
+  {
+    "id": "discord-purple-neon-logo-wallpaper-03",
+    "name": "Purple Neon Discord Logo",
+    "cat": "discord",
+    "url": "https://wallpapers.com/images/hd/discord-logo-r7hdrvrk0v1xgsr1.jpg"
   }
 ];
 
