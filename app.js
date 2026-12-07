@@ -1780,6 +1780,24 @@ const LEVEL_GALLERY=[
     "name": "Video Games — Battleborn Character Team",
     "cat": "games",
     "url": "https://images.hdqwalls.com/download/battleborn-characters-2560x1440.jpg"
+  },
+  {
+    "id": "space-galaxy-planets-stars",
+    "name": "Galaxy — Planets and Stars",
+    "cat": "space",
+    "url": "https://www.publicdomainpictures.net/pictures/690000/velka/galaxy-planets-stars.png"
+  },
+  {
+    "id": "discord-purple-gaming-setup",
+    "name": "Discord — Purple Gaming Setup",
+    "cat": "discord",
+    "url": "https://www.adslzone.net/app/uploads-adslzone.net/2020/04/Alternativas-a-Discord.jpg"
+  },
+  {
+    "id": "gradient-cyan-pink-wave",
+    "name": "Gradients — Cyan and Pink Waves",
+    "cat": "gradients",
+    "url": "https://d4bkhhmrfehmf.cloudfront.net/media/b32b7984-b83b-4eaf-b393-c9b90eefe94a/9Zed1HrdDJvgMKWxzdvrz.png"
   }
 ];
 
