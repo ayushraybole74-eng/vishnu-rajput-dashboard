@@ -2789,6 +2789,31 @@ const LEVEL_GALLERY=[
     "cat": "gradients",
     "url": "https://images.hdqwalls.com/wallpapers/gradient-art-abstract-4k-z7.jpg"
   }
+  ,
+  {
+    "id": "games-minecraft-dungeons-xbox-01",
+    "name": "Minecraft Dungeons — Xbox Key Art",
+    "cat": "games",
+    "url": "https://assets.xboxservices.com/assets/3c/b5/3cb5bdf1-22f7-46cc-ad96-15050ecbd3da.jpg?n=Accessories-Hub_404-Image-0_MC-Dungeons_1200x675.jpg"
+  },
+  {
+    "id": "games-grounded-xbox-01",
+    "name": "Grounded — Xbox Key Art",
+    "cat": "games",
+    "url": "https://assets.xboxservices.com/assets/08/07/0807436a-b001-4097-be36-b0e5c0b9d09c.jpg?n=Accessories-Hub_404-Image-0_Grounded_1200x675.jpg"
+  },
+  {
+    "id": "games-sea-of-thieves-xbox-01",
+    "name": "Sea of Thieves — Xbox Key Art",
+    "cat": "games",
+    "url": "https://assets.xboxservices.com/assets/70/56/7056e799-3803-4187-8ca3-8fb7dbdc7ac1.jpg?n=Accessories-Hub_404-Image-0_SoT_1200x675+2.jpg"
+  },
+  {
+    "id": "games-ori-xbox-01",
+    "name": "Ori — Xbox Key Art",
+    "cat": "games",
+    "url": "https://assets.xboxservices.com/assets/f9/20/f92009f1-8ed5-4922-8b5b-ccda80ff5c05.jpg?n=Accessories-Hub_404-Image-0_Ori_1200x675+2.jpg"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
