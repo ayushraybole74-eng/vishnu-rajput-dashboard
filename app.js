@@ -1852,6 +1852,30 @@ const LEVEL_GALLERY=[
     "name": "Gradients — Purple Blue Glowing Curves",
     "cat": "gradients",
     "url": "https://images.unsplash.com/photo-1758843420234-e1b6fb0b4f5b?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
+  },
+  {
+    "id": "landscape-alpine-lake-pine-forest",
+    "name": "Landscapes — Alpine Lake and Pine Forest",
+    "cat": "landscapes",
+    "url": "https://images7.alphacoders.com/108/thumb-1920-1080598.jpg"
+  },
+  {
+    "id": "space-colorful-spiral-galaxy-clouds",
+    "name": "Space — Colorful Spiral Galaxy",
+    "cat": "space",
+    "url": "https://likeapic.com/files/2107/spiral-galaxy-in-colorful-space-clouds_1200x630.jpg"
+  },
+  {
+    "id": "seasons-four-season-forest-waterfall",
+    "name": "Seasons — Four Seasons Forest Waterfall",
+    "cat": "seasons",
+    "url": "https://assets.rentprompts.com/unnamed%20%2810%29-89a2d0d28664.webp"
+  },
+  {
+    "id": "gradients-red-purple-cyan-wave",
+    "name": "Gradients — Red Purple Cyan Wave",
+    "cat": "gradients",
+    "url": "https://storage.notes.laratranslate.com/2026/5/27/b7ef9c23-8961-4aff-9c06-74f360db11d5/11584ab4-787e-40af-9bf5-0d1289b63b23.png"
   }
 ];
 
