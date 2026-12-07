@@ -1174,8 +1174,81 @@ const LEVEL_GALLERY=[
     "name": "Movies and series — Marvel Cinematic Universe Posters",
     "cat": "movies",
     "url": "https://images.squarespace-cdn.com/content/v1/5a5ab8f18c56a834f20c3838/1523676994601-NEUJHS3WP33DDD2IQAZ9/e36%2B%281%29.jpg"
+  },
+  {
+    "id": "anime-gojo-purple-technique-08",
+    "name": "Anime — Satoru Gojo Purple Technique",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/satoru-gojo-wallpaper-3840x2743-9540.jpg"
+  },
+  {
+    "id": "anime-luffy-smile-blue-sky-09",
+    "name": "Anime — Monkey D. Luffy Blue Sky",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/monkey-d-luffy-hd-wallpaper-2710x2169-12093.jpg"
+  },
+  {
+    "id": "anime-sukuna-cursed-mark-10",
+    "name": "Anime — Sukuna Cursed Mark",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sukuna-8002x4502-19195.png"
+  },
+  {
+    "id": "anime-luffy-red-minimal-11",
+    "name": "Anime — Luffy Red Minimal Wallpaper",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/monkey-d-luffy-6942x3905-7772.png"
+  },
+  {
+    "id": "anime-gojo-soft-light-12",
+    "name": "Anime — Satoru Gojo Soft Light",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/satoru-gojo-4k-3840x2160-10440.jpg"
+  },
+  {
+    "id": "anime-kakashi-hatake-portrait-13",
+    "name": "Anime — Kakashi Hatake Portrait",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/kakashi-hatake-4k-4500x4500-10339.jpg"
+  },
+  {
+    "id": "cute-raccoon-pexels-01",
+    "name": "Cute Animals — Curious Raccoon",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/10767665/pexels-photo-10767665.jpeg?cs=srgb&dl=pexels-alexasfotos-10767665.jpg&fm=jpg"
+  },
+  {
+    "id": "cute-baby-lemur-pexels-02",
+    "name": "Cute Animals — Baby Ring-Tailed Lemur",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/21935213/pexels-photo-21935213.jpeg?cs=srgb&dl=pexels-molnartamasphotography-21935213.jpg&fm=jpg"
+  },
+  {
+    "id": "cute-meerkat-pexels-03",
+    "name": "Cute Animals — Meerkat Close-Up",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/31793882/pexels-photo-31793882.jpeg?cs=srgb&dl=pexels-guvo59-31793882.jpg&fm=jpg"
+  },
+  {
+    "id": "cute-white-rabbit-pexels-04",
+    "name": "Cute Animals — White Baby Rabbit",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/21198651/pexels-photo-21198651.jpeg?cs=srgb&dl=pexels-ferhat-sezek-530112540-21198651.jpg&fm=jpg"
+  },
+  {
+    "id": "cute-koala-pexels-05",
+    "name": "Cute Animals — Koala on Tree",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/15279140/pexels-photo-15279140.jpeg?cs=srgb&dl=pexels-tkirkgoz-15279140.jpg&fm=jpg"
+  },
+  {
+    "id": "cute-orange-kitten-pexels-06",
+    "name": "Cute Animals — Orange Kitten",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/34786786/pexels-photo-34786786.jpeg?cs=srgb&dl=pexels-akhil-saji-2152011731-34786786.jpg&fm=jpg"
   }
 ];
+
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
