@@ -923,6 +923,43 @@ const LEVEL_GALLERY=[
     "name": "Movies and series — Film Poster Wall",
     "cat": "movies",
     "url": "https://wallpaperbat.com/img/125814121-movie-poster-background-wallpaper.jpg"
+  },
+  {
+    "id": "anime-crossover-real-01",
+    "name": "Anime — Shonen Heroes Crossover",
+    "cat": "anime",
+    "url": "https://w0.peakpx.com/wallpaper/694/620/HD-wallpaper-anime-crossover-ichigo-kurosaki-goku-naruto-uzumaki-monkey-d-luffy-natsu-dragneel-gintoki-sakata-shinya-kogami-ken-kaneki-saitama-one-punch-man.jpg"
+  },
+  {
+    "id": "landscape-mountain-lake-03",
+    "name": "Landscapes — Mountain Lake Reflection",
+    "cat": "landscapes",
+    "url": "https://wallpaper.forfun.com/fetch/0d/0d513a321d9451b35f82a2e6f496eef3.jpeg"
+  },
+  {
+    "id": "city-shanghai-evening-03",
+    "name": "City and night — Shanghai Skyline",
+    "cat": "city-night",
+    "subcat": "night",
+    "url": "https://images7.alphacoders.com/966/966799.jpg"
+  },
+  {
+    "id": "discord-community-banner-02",
+    "name": "Discord — Community Banner",
+    "cat": "discord",
+    "url": "https://t.ctcdn.com.br/pJYJKYKscnkTrURwmhzseuxGoVg%3D/1200x675/smart/i450957.jpeg"
+  },
+  {
+    "id": "gradient-blue-purple-02",
+    "name": "Gradients — Blue Purple Soft Gradient",
+    "cat": "gradients",
+    "url": "https://applescoop.org/image/wallpapers/iphone/blue-purple-soft-gradient-ios-06-10-2024-1728272655-hd-wallpaper.jpg"
+  },
+  {
+    "id": "movies-tv-poster-collage-02",
+    "name": "Movies and series — TV Poster Collage",
+    "cat": "movies",
+    "url": "https://www.teahub.io/photos/full/220-2205714_get-the-latest-movies-data-src-kodi-tv.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
