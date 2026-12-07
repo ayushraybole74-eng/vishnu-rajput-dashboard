@@ -960,6 +960,30 @@ const LEVEL_GALLERY=[
     "name": "Movies and series — TV Poster Collage",
     "cat": "movies",
     "url": "https://www.teahub.io/photos/full/220-2205714_get-the-latest-movies-data-src-kodi-tv.jpg"
+  },
+  {
+    "id": "cute-kitten-puppy-03",
+    "name": "Cute Animals — Kitten and Puppy",
+    "cat": "cute",
+    "url": "https://wallpapers4screen.com/Uploads/19-6-2016/31671/kitten-and-puppy-cute-animals-cats-dogs-cat-and-dog.jpg"
+  },
+  {
+    "id": "discord-logo-geometric-03",
+    "name": "Discord — Logo Geometric Background",
+    "cat": "discord",
+    "url": "https://cdn.mos.cms.futurecdn.net/my8AUCgUhKERqBBwdPQuXG-1920-80.jpg"
+  },
+  {
+    "id": "landscape-alpine-reflection-04",
+    "name": "Landscapes — Alpine Mountain Reflection",
+    "cat": "landscapes",
+    "url": "https://static.wixstatic.com/media/11062b_2acbd6eaea3d43b98b40d28b8838464e~mv2.jpg/v1/fill/w_866%2Ch_620%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_2acbd6eaea3d43b98b40d28b8838464e~mv2.jpg"
+  },
+  {
+    "id": "games-ori-wisps-02",
+    "name": "Video Games — Ori and the Will of the Wisps",
+    "cat": "games",
+    "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2020/03/Ori-and-the-Will-of-the-Wisps_Horiz_RGB_Key-Art_XboxWire.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
