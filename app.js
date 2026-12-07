@@ -2706,6 +2706,13 @@ const LEVEL_GALLERY=[
     "cat": "games",
     "url": "https://www.fotobehang.com/media/catalog/product/cache/871f459736130e239a3f5e6472128962/w/1/w15949-small_vxizvxhagfcqt1k3.jpg"
   }
+  ,
+  {
+    "id": "movies-tv-series-ensemble-02",
+    "name": "Top Television Series Montage",
+    "cat": "movies",
+    "url": "https://img.asmedia.epimg.net/resizer/v2/EKJGW4F25NHPHJW62QCONEVSUI.jpg?auth=da62c46cbd729dbcc3014444fbb71ed4391919ec1ae6dafc25780791b44d6317&height=828&smart=true&width=1472"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
