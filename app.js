@@ -2590,6 +2590,18 @@ const LEVEL_GALLERY=[
     "name": "Galaxy Nebula Stars and Milky Way",
     "cat": "space",
     "url": "https://www.publicdomainpictures.net/pictures/430000/velka/galaxis-nebula-sterne-weltraum-1641701178HeV.jpg"
+  },
+  {
+    "id": "movies-wallpaperflare-poster-mosaic-02",
+    "name": "Classic and Modern Movie Poster Mosaic",
+    "cat": "movies",
+    "url": "https://c4.wallpaperflare.com/wallpaper/529/3/massive-grid-of-classic-and-modern-movie-posters-arranged-in-a-dense-collage-wallpaper-preview.jpg"
+  },
+  {
+    "id": "games-final-fantasy-zack-cloud-02",
+    "name": "Final Fantasy VII — Zack and Cloud",
+    "cat": "games",
+    "url": "https://r4.wallpaperflare.com/wallpaper/929/429/298/zack-fair-cloud-strife-final-fantasy-vii-video-game-characters-hd-wallpaper-b8662dd870a03c88804cf1ee48c2240a.jpg"
   }
 ];
 
