@@ -2713,6 +2713,31 @@ const LEVEL_GALLERY=[
     "cat": "movies",
     "url": "https://img.asmedia.epimg.net/resizer/v2/EKJGW4F25NHPHJW62QCONEVSUI.jpg?auth=da62c46cbd729dbcc3014444fbb71ed4391919ec1ae6dafc25780791b44d6317&height=828&smart=true&width=1472"
   }
+  ,
+  {
+    "id": "space-jwst-nebula-01",
+    "name": "James Webb — Nebula",
+    "cat": "space",
+    "url": "https://science.nasa.gov/wp-content/uploads/2023/07/stsci-01h44ay5ztcv1npb227b2p650j-temp.png?w=1536"
+  },
+  {
+    "id": "games-horizon-forbidden-west-02",
+    "name": "Horizon Forbidden West — Key Art",
+    "cat": "games",
+    "url": "https://www.playstation.com/content/dam/global_pdc/en/games/wallpapers/horizon-forbidden-west/horizon-forbidden-west-desktop-02-wallpaper-04-en-18jun20.jpg"
+  },
+  {
+    "id": "movies-mandalorian-stranger-things-02",
+    "name": "The Mandalorian and Stranger Things",
+    "cat": "movies",
+    "url": "https://hips.hearstapps.com/hmg-prod/images/franquicias-mas-exitosas-cine-television-streaming-fotogramas-1606917012.jpg?crop=0.494xw%3A0.965xh%3B0.252xw%2C0.00639xh&resize=1200%3A%2A"
+  },
+  {
+    "id": "gradients-gradient-wave-02",
+    "name": "Gradient Wave — Orange and Blue",
+    "cat": "gradients",
+    "url": "https://images.wallpapersden.com/image/download/gradient-wave_a21qaWiUmZqaraWkpJRobWllrWdpZWU.jpg"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
