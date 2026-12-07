@@ -1095,6 +1095,43 @@ const LEVEL_GALLERY=[
     "name": "Fantasy — Dragon Above a Mountain Castle",
     "cat": "fantasy",
     "url": "https://dl-file.cyberlink.com/web/content/fantasy_castle_dragon_forest_after_17a3110403.jpg"
+  },
+  {
+    "id": "landscape-alpine-morning-08",
+    "name": "Landscapes — Alpine Morning Reflection",
+    "cat": "landscapes",
+    "url": "https://www.canada-spirit.com/images/destinations/tadoussac/whale-watching-guide/hero.jpg"
+  },
+  {
+    "id": "discord-indigo-gradient-04",
+    "name": "Discord — Indigo Blue Logo Background",
+    "cat": "discord",
+    "url": "https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/bltabce0d09823f586b/680a308b0c433e4cdfeae4ef/Discord_Header_2.png?auto=webp&disable=upscale&format=jpg&quality=95&width=1280"
+  },
+  {
+    "id": "city-night-neon-rainscape-10",
+    "name": "City and night — Neon City Rainscape",
+    "cat": "city-night",
+    "subcat": "night",
+    "url": "https://cdn.wallpapersafari.com/4/16/g1KOrjT.jpg"
+  },
+  {
+    "id": "games-dragons-dogma-ii-05",
+    "name": "Video Games — Dragon’s Dogma II Key Art",
+    "cat": "games",
+    "url": "https://prcdn.freetls.fastly.net/release_image/13450/3762/13450-3762-463da53b818d252ca6bbaaf821a26ff1-3840x2160.jpg?auto=webp&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950"
+  },
+  {
+    "id": "anime-shonen-crossover-02",
+    "name": "Anime — Shonen Manga Powerhouses",
+    "cat": "anime",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjQxMmEyM2YtMDZjOC00MzIyLTkwZTEtZjc5NTI4N2U5M2ZjXkEyXkFqcGc%40._V1_.jpg"
+  },
+  {
+    "id": "space-cosmic-panorama-05",
+    "name": "Space — Cosmic Panorama",
+    "cat": "space",
+    "url": "https://www.gettyimages.com/"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
