@@ -879,35 +879,50 @@ const LEVEL_GALLERY=[
     "url": "https://images.squarespace-cdn.com/content/v1/697bcffc7a95d90eb487e7db/1774045178275-DMMJ3GBPYMKM32BLVABP/view-of-nyc.jpeg?format=2500w",
     "subcat": "day"
   },
+
   {
-    "id": "gradients-blurple",
-    "name": "Gradient — Blurple",
-    "cat": "gradients",
-    "url": "https://cdn.koya.gg/gallery/l/gradient-blurple.webp"
+    "id": "space-nasa-ngc6357",
+    "name": "Space — NASA NGC 6357 Nebula",
+    "cat": "space",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/universe/homepage-updates/NGC-6357.jpg?crop=faces%2Cfocalpoint&fit=clip&format=jpeg&w=2560"
   },
   {
-    "id": "gradients-02",
-    "name": "Gradient — Koya Style 02",
-    "cat": "gradients",
-    "url": "https://cdn.koya.gg/gallery/l/Egwxhte.webp"
+    "id": "city-night-skyline-02",
+    "name": "City and night — Illuminated Skyline",
+    "cat": "city-night",
+    "subcat": "night",
+    "url": "https://img2.wallspic.com/attachments/originals/8/3/1/3/73138-house-cityscape-skyscraper-metropolis-capital_city-3840x2160.jpg"
   },
   {
-    "id": "gradients-03",
-    "name": "Gradient — Koya Style 03",
-    "cat": "gradients",
-    "url": "https://cdn.koya.gg/gallery/l/wh-285e6x.webp"
+    "id": "city-day-skyline-02",
+    "name": "City and night — Daytime Skyline",
+    "cat": "city-night",
+    "subcat": "day",
+    "url": "https://img2.wallspic.com/previews/3/7/0/6/86073/86073-cityscape-skyline-skyscraper-new_york_city-capital_city-x750.jpg"
   },
   {
-    "id": "gradients-04",
-    "name": "Gradient — Koya Style 04",
-    "cat": "gradients",
-    "url": "https://cdn.koya.gg/gallery/l/tv-1505-0.webp"
+    "id": "discord-purple-logo-01",
+    "name": "Discord — Purple Community Background",
+    "cat": "discord",
+    "url": "https://www.astrocade.com/_next/image?q=75&url=https%3A%2F%2Fres.cloudinary.com%2Fdvxbn0z8p%2Fimage%2Fupload%2Fc_fill%2Cw_1600%2Ch_1200%2Cf_webp%2Cq_auto%2Fv1777961440%2Fjoin-astrocade-community_iwya0l.png&w=1080"
   },
   {
-    "id": "gradients-05",
-    "name": "Gradient — Koya Style 05",
+    "id": "landscape-alpine-lake-02",
+    "name": "Landscapes — Mountain Lake Reflection",
+    "cat": "landscapes",
+    "url": "https://me.ekapija.com/thumbs169/susicko_jezero_durmitor_2_220825_tw1024.jpg"
+  },
+  {
+    "id": "gradient-blue-pink-01",
+    "name": "Gradients — Blue and Pink Soft Waves",
     "cat": "gradients",
-    "url": "https://cdn.koya.gg/gallery/l/st-1245620-0.webp"
+    "url": "https://images.unsplash.com/photo-1758843405103-41fcaaee080c?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000"
+  },
+  {
+    "id": "movies-film-poster-wall-01",
+    "name": "Movies and series — Film Poster Wall",
+    "cat": "movies",
+    "url": "https://wallpaperbat.com/img/125814121-movie-poster-background-wallpaper.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
