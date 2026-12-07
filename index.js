@@ -263,8 +263,18 @@ app.get("/auth/callback", async (req, res) => {
         status: tokenResponse.status,
         error: tokenData.error || "unknown_error",
         description: tokenData.error_description || "No error description returned",
+        message: String(tokenData.message || "").slice(0, 160) || null,
         retryAfter,
-        rateLimitGlobal: tokenResponse.headers.get("x-ratelimit-global") || null
+        rateLimitGlobal: tokenResponse.headers.get("x-ratelimit-global") || null,
+        rateLimitScope: tokenResponse.headers.get("x-ratelimit-scope") || null,
+        rateLimitBucket: tokenResponse.headers.get("x-ratelimit-bucket") || null,
+        rateLimitRemaining: tokenResponse.headers.get("x-ratelimit-remaining") || null,
+        rateLimitResetAfter: tokenResponse.headers.get("x-ratelimit-reset-after") || null,
+        cloudflareRay: tokenResponse.headers.get("cf-ray") || null,
+        cloudflareMitigated: tokenResponse.headers.get("cf-mitigated") || null,
+        responseServer: tokenResponse.headers.get("server") || null,
+        responseContentType: tokenResponse.headers.get("content-type") || null,
+        responseDate: tokenResponse.headers.get("date") || null
       });
       const oauthError = new Error(`OAuth token exchange failed (${tokenData.error || tokenResponse.status})`);
       oauthError.status = tokenResponse.status;
