@@ -1070,6 +1070,31 @@ const LEVEL_GALLERY=[
     "name": "Fantasy — Misty Mountain Castle",
     "cat": "fantasy",
     "url": "https://flux-ai.io/home/tools/canny-depth.webp"
+  },
+  {
+    "id": "cute-pets-rabbit-puppy-06",
+    "name": "Cute Animals — Rabbit and Puppy Portrait",
+    "cat": "cute",
+    "url": "https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI1LTA0L3NyLWltYWdlLTA3MDQyNS1rbmEwMi1zLTM4MF8xLmpwZw.jpg"
+  },
+  {
+    "id": "city-night-neon-rain-09",
+    "name": "City and night — Neon City in the Rain",
+    "cat": "city-night",
+    "subcat": "night",
+    "url": "https://cdn.wallpapersafari.com/26/76/NRqx3Fz.jpg"
+  },
+  {
+    "id": "seasons-four-seasons-real-02",
+    "name": "Seasons — Four Seasonal Landscapes",
+    "cat": "seasons",
+    "url": "https://bobr.ams3.digitaloceanspaces.com/generated/cf8cb897-f677-4439-ab84-a8b068e2e3e7.jpg"
+  },
+  {
+    "id": "fantasy-dragon-castle-03",
+    "name": "Fantasy — Dragon Above a Mountain Castle",
+    "cat": "fantasy",
+    "url": "https://dl-file.cyberlink.com/web/content/fantasy_castle_dragon_forest_after_17a3110403.jpg"
   }
 ];
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
