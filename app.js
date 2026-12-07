@@ -1822,6 +1822,36 @@ const LEVEL_GALLERY=[
     "name": "Space — Rainbow Nebula",
     "cat": "space",
     "url": "https://images.hdqwalls.com/download/rainbow-nebula-2x-3840x2160.jpg"
+  },
+  {
+    "id": "landscape-alpine-lake-mountain-reflection",
+    "name": "Landscapes — Alpine Lake Mountain Reflection",
+    "cat": "landscapes",
+    "url": "https://images.wallpaperscraft.ru/image/single/gory_les_ozero_164679_1920x1080.jpg"
+  },
+  {
+    "id": "space-spiral-galaxy-wallpaper",
+    "name": "Space — Vibrant Spiral Galaxy",
+    "cat": "space",
+    "url": "https://wallpaper.dog/large/20537021.jpg"
+  },
+  {
+    "id": "fantasy-enchanted-dragon-unicorn-forest",
+    "name": "Fantasy — Enchanted Dragon and Unicorn Forest",
+    "cat": "fantasy",
+    "url": "https://img-v3.deepdreamgenerator.com/3048499/hctuhz_4854739b3354322266ebf8fa06200d3a52ec3d6c.jpg"
+  },
+  {
+    "id": "games-classic-video-game-characters-collage",
+    "name": "Video Games — Classic Characters Collage",
+    "cat": "games",
+    "url": "https://www.viniloscasa.com/42783-thickbox/papel-pintado-o-fotomural-personajes-videojuegos.jpg"
+  },
+  {
+    "id": "gradients-purple-blue-glowing-curves",
+    "name": "Gradients — Purple Blue Glowing Curves",
+    "cat": "gradients",
+    "url": "https://images.unsplash.com/photo-1758843420234-e1b6fb0b4f5b?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
   }
 ];
 
