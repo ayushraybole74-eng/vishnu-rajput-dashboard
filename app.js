@@ -436,8 +436,8 @@ function renderKoyaStyleImagePreview(prefix,kind){
   :layout==="right"
    ?{avatar:[77,50],username:[38,43],welcome:[38,53],count:[38,63]}
    :layout==="text"
-    ?{avatar:[50,32],username:[50,48],welcome:[50,57],count:[50,66]}
-    :{avatar:[50,32],username:[50,48],welcome:[50,57],count:[50,66]};
+    ?{avatar:[50,34],username:[50,81],welcome:[50,69],count:[50,91]}
+    :{avatar:[50,34],username:[50,81],welcome:[50,69],count:[50,91]};
  const place=(el,key,show,savedKey=key)=>{
   if(!el)return;
   const [layoutX,layoutY]=positions[key];
