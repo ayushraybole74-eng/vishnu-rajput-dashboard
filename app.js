@@ -2626,6 +2626,18 @@ const LEVEL_GALLERY=[
     "name": "Discord Community Network",
     "cat": "discord",
     "url": "https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt6fbdb1e9ed7829fb/6ab3fadacc9371b224931b5d/New_Project%2844%29.png?auto=webp&disable=upscale&quality=80&width=1400"
+  },
+  {
+    "id": "movies-tv-series-poster-collage-04",
+    "name": "TV Series Poster Collage",
+    "cat": "movies",
+    "url": "https://wallpapercrafter.com/desktop1/676637-Bates-Motel-Breaking-Bad-Dexter-Friedrich-Nietzsche.jpg"
+  },
+  {
+    "id": "seasons-four-seasons-nature-art-05",
+    "name": "Four Seasons in a Single Frame",
+    "cat": "seasons",
+    "url": "https://www.kompozisyontv.com.tr/uploads/img_3438636082.webp"
   }
 ];
 
