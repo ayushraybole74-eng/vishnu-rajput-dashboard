@@ -1978,6 +1978,24 @@ const LEVEL_GALLERY=[
     "name": "City and Night — Cyberpunk Neon Metropolis",
     "cat": "city-night",
     "url": "https://wallpaperbat.com/img/61413238-cyberpunk-neon-city-2077-game-car-hd.jpg"
+  },
+  {
+    "id": "gradient-blue-pink-red-flowing-waves",
+    "name": "Gradients — Blue Pink and Red Flowing Waves",
+    "cat": "gradients",
+    "url": "https://cdn.pixground.com/storage/v1/render/image/public/wallpapers/7ce9c239-012c-4b86-a145-21e8edf7be29/p88gFI7XEr.jpg?height=1080&quality=85&resize=contain&width=1280"
+  },
+  {
+    "id": "movies-mixed-film-and-series-collage",
+    "name": "Movies and Series — Mixed Film and Series Collage",
+    "cat": "movies",
+    "url": "https://i.etsystatic.com/22803874/r/il/06af37/5827218886/il_fullxfull.5827218886_aj3p.jpg"
+  },
+  {
+    "id": "fantasy-dragon-castle-waterfall-realm",
+    "name": "Fantasy — Dragon Castle Waterfall Realm",
+    "cat": "fantasy",
+    "url": "https://miro.medium.com/0%2A6Dua0SFI6ZHjqta8"
   }
 ];
 
