@@ -2326,6 +2326,306 @@ const LEVEL_GALLERY=[
     "name": "Grey Kitten Walking",
     "cat": "cute",
     "url": "https://wallpapertag.com/wallpaper/full/c/a/1/468531-cute-baby-animal-wallpaper-2560x1600-image.jpg"
+  },
+  {
+    "id": "fantasy-yosemite-misty-citadel",
+    "name": "Misty Mountain Citadel",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/7/6/945647-free-fantasy-hd-wallpapers-2560x1600-ios.jpg"
+  },
+  {
+    "id": "fantasy-flying-airships-castle",
+    "name": "Flying Airships Over Castle",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/5/9/0/945650-gorgerous-fantasy-hd-wallpapers-1920x1200-cell-phone.jpg"
+  },
+  {
+    "id": "fantasy-dragon-and-girl-forest",
+    "name": "Dragon and Girl in Forest",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/0/a/1/945653-most-popular-fantasy-hd-wallpapers-2560x1600-for-tablet.jpg"
+  },
+  {
+    "id": "fantasy-enchanted-forest-deer",
+    "name": "Enchanted Forest Deer",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/a/a/0/945658-free-fantasy-hd-wallpapers-1920x1080-download-free.jpg"
+  },
+  {
+    "id": "fantasy-jungle-waterfall-castle",
+    "name": "Jungle Waterfall Castle",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/a/5/6/945662-free-download-fantasy-hd-wallpapers-1920x1080-ipad-retina.jpg"
+  },
+  {
+    "id": "fantasy-final-fantasy-heroes",
+    "name": "Fantasy Game Heroes",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/c/0/945780-fantasy-hd-wallpapers-3554x1999-for-meizu.jpg"
+  },
+  {
+    "id": "fantasy-golden-valley",
+    "name": "Golden Fantasy Valley",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/c/f/5/945787-gorgerous-fantasy-hd-wallpapers-3840x2160-for-meizu.jpg"
+  },
+  {
+    "id": "fantasy-forest-ruins-waterfall",
+    "name": "Forest Ruins Waterfall",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/c/b/0/945795-large-fantasy-hd-wallpapers-1920x1200-smartphone.jpg"
+  },
+  {
+    "id": "fantasy-jungle-moonlight",
+    "name": "Moonlit Jungle Waterfall",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/9/7/4/945830-fantasy-hd-wallpapers-1920x1080-cell-phone.jpg"
+  },
+  {
+    "id": "fantasy-futuristic-sky-city",
+    "name": "Futuristic Sky City",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/6/5/2/945834-large-fantasy-hd-wallpapers-1920x1080.jpg"
+  },
+  {
+    "id": "fantasy-magic-library",
+    "name": "Enchanted Magic Library",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/2/4/6/945837-gorgerous-fantasy-hd-wallpapers-1920x1080-for-android-50.jpg"
+  },
+  {
+    "id": "fantasy-dragon-island",
+    "name": "Dragon Island Castle",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/4/3/3/945842-free-download-fantasy-hd-wallpapers-1920x1080-for-macbook.jpg"
+  },
+  {
+    "id": "fantasy-forest-dreamscape",
+    "name": "Forest Dreamscape",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/8/e/4/945846-fantasy-hd-wallpapers-1920x1200-for-ipad-pro.jpg"
+  },
+  {
+    "id": "fantasy-cloud-castle",
+    "name": "Castle Above the Clouds",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/9/7/4/945830-fantasy-hd-wallpapers-1920x1080-cell-phone.jpg"
+  },
+  {
+    "id": "fantasy-mystic-campfire",
+    "name": "Mystic Forest Campfire",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/b/9/7/945849-fantasy-hd-wallpapers-1920x1080-1080p.jpg"
+  },
+  {
+    "id": "fantasy-ocean-storm-battle",
+    "name": "Fantasy Ocean Storm",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/7/4/4/945853-vertical-fantasy-hd-wallpapers-1920x1080-for-samsung-galaxy.jpg"
+  },
+  {
+    "id": "fantasy-floating-waterfall-world",
+    "name": "Floating Waterfall World",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/c/5/f/945857-gorgerous-fantasy-hd-wallpapers-1920x1080.jpg"
+  },
+  {
+    "id": "fantasy-mountain-sea-cliffs",
+    "name": "Fantasy Mountain Sea Cliffs",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/b/4/945860-fantasy-hd-wallpapers-1920x1080-screen.jpg"
+  },
+  {
+    "id": "fantasy-underwater-mermaid-kingdom",
+    "name": "Underwater Mermaid Kingdom",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/a/0/4/945875-fantasy-hd-wallpapers-1920x1080-for-pc.jpg"
+  },
+  {
+    "id": "fantasy-floating-castle-night",
+    "name": "Floating Castle at Night",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/7/9/a/945879-download-fantasy-hd-wallpapers-2880x1800-phone.jpg"
+  },
+  {
+    "id": "fantasy-forest-castle-sanctuary",
+    "name": "Forest Castle Sanctuary",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/c/e/0/945888-widescreen-fantasy-hd-wallpapers-1920x1200-htc.jpg"
+  },
+  {
+    "id": "fantasy-white-waterfall-palace",
+    "name": "White Waterfall Palace",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/c/f/945930-vertical-fantasy-hd-wallpapers-1920x1200.jpg"
+  },
+  {
+    "id": "fantasy-treehouse-river-village",
+    "name": "Treehouse River Village",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/7/f/3/945983-download-free-fantasy-hd-wallpapers-1920x1080-photos.jpg"
+  },
+  {
+    "id": "fantasy-gothic-cathedral",
+    "name": "Gothic Fantasy Cathedral",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/5/a/c/945990-free-download-fantasy-hd-wallpapers-1920x1200-4k.jpg"
+  },
+  {
+    "id": "fantasy-ancient-ruined-city",
+    "name": "Ancient Ruined City",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/0/8/2/945993-fantasy-hd-wallpapers-1920x1080-for-4k-monitor.jpg"
+  },
+  {
+    "id": "city-paris-at-dusk",
+    "name": "Paris at Dusk",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/4/c/7/744877-most-popular-cityscape-desktop-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "city-new-york-daylight",
+    "name": "New York Skyline Daylight",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/5/5/2/744882-widescreen-cityscape-desktop-wallpaper-2560x1600-for-ipad.jpg"
+  },
+  {
+    "id": "city-new-york-night",
+    "name": "New York City Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/c/8/e/744887-cityscape-desktop-wallpaper-1920x1080-for-4k.jpg"
+  },
+  {
+    "id": "city-yokohama-purple-dusk",
+    "name": "Yokohama Purple Dusk",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/8/0/8/744890-cityscape-desktop-wallpaper-1920x1080-hd.jpg"
+  },
+  {
+    "id": "city-russian-cathedral-night",
+    "name": "Cathedral City at Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/d/1/8/744894-free-download-cityscape-desktop-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "city-hong-kong-harbour",
+    "name": "Hong Kong Harbour",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/b/c/9/744903-cool-cityscape-desktop-wallpaper-2048x1152.jpg"
+  },
+  {
+    "id": "city-hong-kong-skyline",
+    "name": "Hong Kong Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/d/e/1/744908-download-free-cityscape-desktop-wallpaper-1920x1080-for-desktop.jpg"
+  },
+  {
+    "id": "city-empire-state-blue-hour",
+    "name": "Empire State Blue Hour",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/c/8/8/744915-popular-cityscape-desktop-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "city-brooklyn-bridge-purple",
+    "name": "Brooklyn Bridge Purple Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/f/9/1/744921-widescreen-cityscape-desktop-wallpaper-1920x1200-for-android-40.jpg"
+  },
+  {
+    "id": "city-san-francisco-pink-sunset",
+    "name": "San Francisco Pink Sunset",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/5/3/d/744924-beautiful-cityscape-desktop-wallpaper-1920x1080-for-mac.jpg"
+  },
+  {
+    "id": "city-tokyo-tower-night",
+    "name": "Tokyo Tower at Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/7/4/c/744929-cityscape-desktop-wallpaper-1920x1200-computer.jpg"
+  },
+  {
+    "id": "city-chicago-aerial",
+    "name": "Chicago Aerial Cityscape",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/f/f/b/744934-cityscape-desktop-wallpaper-1920x1080-for-windows-10.jpg"
+  },
+  {
+    "id": "city-new-york-monochrome",
+    "name": "New York Monochrome Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/0/b/3/744946-top-cityscape-desktop-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "city-kuala-lumpur-towers",
+    "name": "Kuala Lumpur Twin Towers",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/c/c/3/744949-most-popular-cityscape-desktop-wallpaper-1920x1080-for-iphone-5s.jpg"
+  },
+  {
+    "id": "city-night-manhattan-lights",
+    "name": "Manhattan Night Lights",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/0/4/7/744952-download-cityscape-desktop-wallpaper-1920x1080-retina.jpg"
+  },
+  {
+    "id": "city-new-york-deep-blue",
+    "name": "New York Deep Blue Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/a/3/d/744954-widescreen-cityscape-desktop-wallpaper-1920x1080-for-iphone-5.jpg"
+  },
+  {
+    "id": "city-new-york-golden-hour",
+    "name": "New York Golden Hour",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/c/6/2/744960-cityscape-desktop-wallpaper-3840x2160-ios.jpg"
+  },
+  {
+    "id": "city-night-skyscraper-rooftop",
+    "name": "Night Skyscraper Rooftop",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/7/c/3/744971-best-cityscape-desktop-wallpaper-1920x1080-1080p.jpg"
+  },
+  {
+    "id": "city-los-angeles-night",
+    "name": "Los Angeles Night Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/3/b/5/745004-gorgerous-cityscape-desktop-wallpaper-1920x1200-photos.jpg"
+  },
+  {
+    "id": "city-miami-night",
+    "name": "Miami Night Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/6/f/0/745009-cool-cityscape-desktop-wallpaper-1920x1080-for-iphone-5s.jpg"
+  },
+  {
+    "id": "city-santorini-evening",
+    "name": "Santorini Evening",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/0/7/9/745031-cityscape-desktop-wallpaper-1920x1080-for-phones.jpg"
+  },
+  {
+    "id": "city-new-york-purple-hour",
+    "name": "New York Purple Hour",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/6/9/2/745029-cityscape-desktop-wallpaper-2048x1152-for-xiaomi.jpg"
+  },
+  {
+    "id": "city-moscow-skyline-dusk",
+    "name": "Moscow Skyline Dusk",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/0/5/a/745024-cityscape-desktop-wallpaper-1920x1080-lockscreen.jpg"
+  },
+  {
+    "id": "city-night-moscow-river",
+    "name": "Moscow River Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/7/2/1/745063-cityscape-desktop-wallpaper-1920x1080-download-free.jpg"
+  },
+  {
+    "id": "city-night-modern-towers",
+    "name": "Modern Towers at Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/b/1/f/745073-cityscape-desktop-wallpaper-2048x1280-windows-xp.jpg"
   }
 ];
 
