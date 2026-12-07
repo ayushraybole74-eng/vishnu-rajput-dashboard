@@ -2763,6 +2763,19 @@ const LEVEL_GALLERY=[
     "cat": "landscapes",
     "url": "https://34081786.s21i.faiusr.com/4/ABUIABAEGAAgkInl0AYo55aHgQIwqhU4-ws.png"
   }
+  ,
+  {
+    "id": "seasons-four-seasons-collage-03",
+    "name": "Four Seasons Nature Collage",
+    "cat": "seasons",
+    "url": "https://kartin.papik.pro/uploads/posts/2023-06/1687256893_kartin-papik-pro-p-kartinki-priroda-zima-vesna-leto-osen-4.jpg"
+  },
+  {
+    "id": "discord-festive-purple-logo-03",
+    "name": "Discord Logo on Festive Background",
+    "cat": "discord",
+    "url": "https://sellhub.fr/f/00635a46-b16f-4e4c-b117-672745162e65.webp"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
