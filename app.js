@@ -1264,6 +1264,12 @@ const LEVEL_GALLERY=[
     "name": "City and Night — Hong Kong Skyline at Night",
     "cat": "city-night",
     "url": "https://images.unsplash.com/photo-1720432274369-959bc41b7706?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEwfHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000"
+  },
+  {
+    "id": "landscape-turquoise-alpine-lake-11",
+    "name": "Landscapes — Turquoise Alpine Lake",
+    "cat": "landscapes",
+    "url": "https://gcs.tripi.vn/public-tripi/tripi-feed/img/480769BFK/anh-mo-ta.png"
   }
 ];
 
