@@ -2836,6 +2836,16 @@ const LEVEL_GALLERY=[
   {"id":"level-gallery-342","name":"Four Seasons of a Lone Tree","cat":"seasons","url":"https://img.ephoto.sk/data/users/22089/photos/8eb0727deaafcf6bf077be584ba23cc734c4ef0e_large.jpg"},
   {"id":"level-gallery-343","name":"Discord Logo Purple Geometry","cat":"discord","url":"https://a.allegroimg.com/original/1eeaa8/35e1fcd4424a8e008b00d8a5f6f5"},
   {"id":"level-gallery-344","name":"Towerborne Character Key Art","cat":"games","url":"https://p2.trrsf.com/image/fget/cf/1200/900/middle/images.terra.com/2026/01/09/towerborne-1h82109ctowfs.jpg"},
+  {"id":"level-gallery-349","name":"Blue Alpine Lake","cat":"landscapes","url":"https://images.unsplash.com/photo-1793216898756-b727ee093abe?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"},
+  {"id":"level-gallery-350","name":"Alpine Lake Reflection","cat":"landscapes","url":"https://images.unsplash.com/photo-1789414296604-da7fbaeedcec?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"},
+  {"id":"level-gallery-351","name":"Snowy Mountain Lake","cat":"landscapes","url":"https://images.unsplash.com/photo-1792789005984-f6e405eb3362?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"},
+  {"id":"level-gallery-352","name":"Pillars of Creation","cat":"space","url":"https://s2-techtudo.glbimg.com/YPnGSGeOYU7OrlxoJKxY_-PPazE%3D/0x0%3A2104x1937/984x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2020/V/H/SDEfUITqWW9BQqgBD8BA/nasa.jpg"},
+  {"id":"level-gallery-353","name":"Dragon Age The Veilguard","cat":"games","url":"https://s25.q4cdn.com/103200307/files/doc_multimedia/2024/8/1008733124/Dragon_Age_The_Veilguard_Logo_16x9_72dpi_RGB_%281%29.jpg"},
+  {"id":"level-gallery-354","name":"Clair Obscur Expedition 33","cat":"games","url":"https://www.gamereactor.it/media/20/clairobscure_4272083b.jpg"},
+  {"id":"level-gallery-355","name":"Four Seasons Nature","cat":"seasons","url":"https://100urokov.ru/images/okruzh-mir/2klass/4urok/21hfgh.webp"},
+  {"id":"level-gallery-356","name":"Oblivion Movie Poster","cat":"movies","url":"https://www.10wallpaper.com/wallpaper/1920x1200/1303/Oblivion_2013_Movie_HD_Desktop_Wallpaper_12_1920x1200.jpg"},
+  {"id":"level-gallery-357","name":"Mittersill Alpine Valley","cat":"landscapes","url":"https://images.trvl-media.com/place/6123483/d98a0b67-0c91-4fc0-8d9a-44fd42afaf4c.jpg"},
+  {"id":"level-gallery-358","name":"Monster Hunter Stories 3","cat":"games","url":"https://fanatical.imgix.net/product/original/87855dea-5bdb-4299-9843-0b19959f1454.jpeg?auto=compress%2Cformat&fit=crop&h=745&w=1324"},
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
