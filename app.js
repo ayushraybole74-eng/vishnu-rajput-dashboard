@@ -1594,6 +1594,66 @@ const LEVEL_GALLERY=[
     "name": "Discord — Purple Logo Waves",
     "cat": "discord",
     "url": "https://cdn.dfg.com.br/itemimages/998146772-qualquer-decoracao-efeito-de-perfil-e-nitro-do-discord-mais-KPKC.webp"
+  },
+  {
+    "id": "landscape-alpine-reflection-15",
+    "name": "Landscapes — Alpine Lake Reflection",
+    "cat": "landscapes",
+    "url": "https://backiee.com/static/wallpapers/1920x1080/148854.jpg"
+  },
+  {
+    "id": "cute-wildlife-cubs-18",
+    "name": "Cute Animals — Tiger Koala and Lion Cubs",
+    "cat": "cute",
+    "url": "https://assets2.chatbotsplace.com/images/0_0-4010.webp"
+  },
+  {
+    "id": "city-new-york-waterfront-14",
+    "name": "City and Night — New York Waterfront Skyline",
+    "cat": "city-night",
+    "url": "https://cdn.wallpapersafari.com/99/23/MrRYV0.jpg"
+  },
+  {
+    "id": "space-spiral-galaxy-10",
+    "name": "Space — Spiral Galaxy in Deep Space",
+    "cat": "space",
+    "url": "https://hdqwalls.com/wallpapers/4k-galaxy-space-i9.jpg"
+  },
+  {
+    "id": "movies-harry-potter-saga-07",
+    "name": "Movies and Series — Harry Potter Film Saga",
+    "cat": "movies",
+    "url": "https://zefirka.club/uploads/posts/2022-10/1664666739_4-zefirka-club-p-garri-potter-zastavki-4.jpg"
+  },
+  {
+    "id": "gradient-radiant-pastel-05",
+    "name": "Gradients — Radiant Pink Blue Pastel",
+    "cat": "gradients",
+    "url": "https://images.alphacoders.com/102/thumb-1920-1026345.jpg"
+  },
+  {
+    "id": "space-saturn-purple-rings-11",
+    "name": "Space — Saturn with Purple Rings",
+    "cat": "space",
+    "url": "https://wallpaper.forfun.com/fetch/f7/f7591de7cdbb835b5389ea138177fd84.jpeg"
+  },
+  {
+    "id": "cute-seal-pup-snow-19",
+    "name": "Cute Animals — White Seal Pup on Snow",
+    "cat": "cute",
+    "url": "https://img.wallpapic.com/i4185-711-15/medium/animales-pequenos-foca-nieve-fondo-de-pantalla.jpg"
+  },
+  {
+    "id": "cute-red-squirrel-autumn-20",
+    "name": "Cute Animals — Red Squirrel in Autumn",
+    "cat": "cute",
+    "url": "https://images3.alphacoders.com/110/thumb-1920-1107366.jpg"
+  },
+  {
+    "id": "cute-baby-panda-21",
+    "name": "Cute Animals — Baby Panda on Tree Branch",
+    "cat": "cute",
+    "url": "https://www.sqorebda3.com/vb/attachments/27756/"
   }
 ];
 
