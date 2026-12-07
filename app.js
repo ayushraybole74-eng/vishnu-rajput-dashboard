@@ -436,8 +436,8 @@ function renderKoyaStyleImagePreview(prefix,kind){
   :layout==="right"
    ?{avatar:[77,50],username:[38,43],welcome:[38,53],count:[38,63]}
    :layout==="text"
-    ?{avatar:[50,22],username:[50,43],welcome:[50,52],count:[50,62]}
-    :{avatar:[50,23],username:[50,43],welcome:[50,52],count:[50,62]};
+    ?{avatar:[50,32],username:[50,48],welcome:[50,57],count:[50,66]}
+    :{avatar:[50,32],username:[50,48],welcome:[50,57],count:[50,66]};
  const place=(el,key,show,savedKey=key)=>{
   if(!el)return;
   const [layoutX,layoutY]=positions[key];
@@ -456,12 +456,12 @@ function renderKoyaStyleImagePreview(prefix,kind){
  place(heading,"welcome",d.showWelcomeText);
  place(count,"count",d.showMemberCount,"memberCount");
  if(avatar){
-  avatar.src=welcomePreviewAvatarUrl;avatar.style.width=layout==="text"?"clamp(68px,17%,108px)":"clamp(72px,18%,120px)";
+  avatar.src=welcomePreviewAvatarUrl;avatar.style.width=layout==="text"?"clamp(76px,20%,132px)":"clamp(76px,20%,136px)";
   avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";
   avatar.style.borderRadius=d.avatarShape==="square"?"0":d.avatarShape==="rounded"?"20%":"50%";
   avatar.style.border="3px solid "+(d.avatarRingColor||"#ffffff");avatar.style.boxShadow="0 4px 18px rgba(0,0,0,.45)";
  }
- if(username){username.textContent="NewMember";username.style.fontFamily=d.fontFamily||"Poppins";username.style.fontWeight="800";username.style.fontSize="clamp(14px,3.5vw,25px)";username.style.lineHeight="1.15";username.style.color=d.usernameColor||"#ffffff";}
+ if(username){username.textContent=welcomePreviewUsername||"NewMember";username.style.fontFamily=d.fontFamily||"Poppins";username.style.fontWeight="800";username.style.fontSize="clamp(14px,3.5vw,25px)";username.style.lineHeight="1.15";username.style.color=d.usernameColor||"#ffffff";}
  if(heading){heading.textContent=d.headingText||(kind==="welcome"?"WELCOME TO THE SERVER":"GOODBYE FROM THE SERVER");heading.style.fontFamily=d.fontFamily||"Poppins";heading.style.fontWeight="900";heading.style.fontSize="clamp(12px,2.6vw,19px)";heading.style.lineHeight="1.2";heading.style.letterSpacing=".06em";heading.style.color=d.titleColor||"#ffffff";}
  if(count){count.textContent=kind==="welcome"?"MEMBER #"+(selectedGuild?.memberCount||1):"MEMBER LEFT";count.style.fontFamily=d.fontFamily||"Poppins";count.style.fontWeight="700";count.style.fontSize="clamp(9px,1.8vw,13px)";count.style.lineHeight="1.2";count.style.letterSpacing=".1em";count.style.color=d.messageColor||"#ffffff";}
 }
@@ -501,6 +501,8 @@ function bindGalleryImageFallbacks(root,category){
     return;
    }
    img.style.display='none';
+   const thumb=img.closest('.koya-gallery-thumb');
+   if(thumb)thumb.innerHTML='<span class="koya-gallery-preview-failed">Preview unavailable</span>';
    const art=img.closest('.shared-gallery-art,.level-image-tile');
    if(art)art.classList.add('gallery-image-fallback');
   });
@@ -511,7 +513,7 @@ function openKoyaImagePicker({inputId,previewFn,onSelect,excludeNaruto=false,tit
  const old=document.querySelector(".koya-gallery-backdrop");if(old)old.remove();
  const input=$(inputId);if(!input)return;
  const categoryOrder=["fantasy","cute","seasons","city-night","space","games","movies","discord","landscapes","anime","gradients"];
- const cats=categoryOrder.filter(cat=>LEVEL_GALLERY.some(x=>x.cat===cat));
+ const cats=categoryOrder; // Keep every gallery category visible, including categories still being populated.
  const firstCat="all";
  const categoryTabs=["all",...cats];
  const backdrop=document.createElement("div");backdrop.className="koya-gallery-backdrop";
