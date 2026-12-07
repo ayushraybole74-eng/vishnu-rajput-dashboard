@@ -2776,6 +2776,138 @@ const LEVEL_GALLERY=[
     "name": "Purple Lit Bridge at Night",
     "cat": "city-night",
     "url": "https://wallpapertag.com/wallpaper/full/b/2/7/745168-top-cityscape-desktop-wallpaper-1920x1080-720p.jpg"
+  },
+  {
+    "id": "city-pink-manhattan-sunset",
+    "name": "Pink Manhattan Sunset",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/f/8/2/745096-cityscape-desktop-wallpaper-2000x1335-samsung-galaxy.jpg"
+  },
+  {
+    "id": "city-blue-skyscraper-evening",
+    "name": "Blue Skyscraper Evening",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/f/2/f/745102-cityscape-desktop-wallpaper-2560x1600-windows-xp.jpg"
+  },
+  {
+    "id": "city-new-york-midnight-aerial",
+    "name": "New York Midnight Aerial",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/7/0/f/745111-new-cityscape-desktop-wallpaper-3840x2160.jpg"
+  },
+  {
+    "id": "city-riverfront-neon-night",
+    "name": "Riverfront Neon Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/f/3/6/745124-top-cityscape-desktop-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "city-moonlit-manhattan",
+    "name": "Moonlit Manhattan",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/a/6/c/745126-cityscape-desktop-wallpaper-1920x1080-for-retina.jpg"
+  },
+  {
+    "id": "city-coastal-city-sunset",
+    "name": "Coastal City Sunset",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/d/a/4/745131-download-free-cityscape-desktop-wallpaper-1920x1080-cell-phone.jpg"
+  },
+  {
+    "id": "city-detroit-monochrome",
+    "name": "Detroit Monochrome Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/1/5/6/745133-cityscape-desktop-wallpaper-3648x1961-for-android-40.jpg"
+  },
+  {
+    "id": "city-manhattan-cloudy-dusk",
+    "name": "Manhattan Cloudy Dusk",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/f/f/1/745144-full-size-cityscape-desktop-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "fantasy-burning-phoenix-wings",
+    "name": "Burning Phoenix Wings",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/d/e/7/946035-most-popular-fantasy-hd-wallpapers-1920x1080-screen.jpg"
+  },
+  {
+    "id": "fantasy-cosmic-moon-princess",
+    "name": "Cosmic Moon Princess",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/d/a/e/946039-gorgerous-fantasy-hd-wallpapers-1920x1080-720p.jpg"
+  },
+  {
+    "id": "fantasy-underground-dragon-ruins",
+    "name": "Underground Dragon Ruins",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/0/a/0/946043-fantasy-hd-wallpapers-1920x1080-download.jpg"
+  },
+  {
+    "id": "fantasy-forest-sorceress",
+    "name": "Forest Sorceress",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/0/b/1/946047-fantasy-hd-wallpapers-1920x1200-for-4k.jpg"
+  },
+  {
+    "id": "fantasy-celestial-battle",
+    "name": "Celestial Fantasy Battle",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/5/9/4/946049-most-popular-fantasy-hd-wallpapers-3840x2160-for-mac.jpg"
+  },
+  {
+    "id": "fantasy-underwater-dreamscape",
+    "name": "Underwater Fantasy Dreamscape",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/f/4/d/946060-widescreen-fantasy-hd-wallpapers-1920x1080-for-windows-7.jpg"
+  },
+  {
+    "id": "fantasy-sunset-castle-queen",
+    "name": "Sunset Castle Queen",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/5/9/c/946089-fantasy-hd-wallpapers-1920x1200-for-macbook.jpg"
+  },
+  {
+    "id": "fantasy-angel-dragon-duel",
+    "name": "Angel and Dragon Duel",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/4/b/c/946094-fantasy-hd-wallpapers-1920x1080-for-windows-7.jpg"
+  },
+  {
+    "id": "fantasy-warrior-and-horse",
+    "name": "Fantasy Warrior and Horse",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/c/e/f/946100-best-fantasy-hd-wallpapers-1920x1080-for-lockscreen.jpg"
+  },
+  {
+    "id": "fantasy-rainy-galleon",
+    "name": "Rainy Fantasy Galleon",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/a/f/5/946105-widescreen-fantasy-hd-wallpapers-1920x1080-for-android-50.jpg"
+  },
+  {
+    "id": "fantasy-mystic-samurai",
+    "name": "Mystic Samurai",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/c/d/e/946111-fantasy-hd-wallpapers-1920x1080-retina.jpg"
+  },
+  {
+    "id": "fantasy-castle-on-cliff",
+    "name": "Castle on a Cliff",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/8/0/f/946114-popular-fantasy-hd-wallpapers-2732x1714-phone.jpg"
+  },
+  {
+    "id": "fantasy-final-hero-landscape",
+    "name": "Fantasy Hero Landscape",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/e/d/1/946121-full-size-fantasy-hd-wallpapers-1920x1200.jpg"
+  },
+  {
+    "id": "fantasy-dragon-forest-grove",
+    "name": "Dragon Forest Grove",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/6/7/e/946128-popular-fantasy-hd-wallpapers-2560x1600-photo.jpg"
   }
 ];
 
