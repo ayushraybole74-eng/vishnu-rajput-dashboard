@@ -100,7 +100,17 @@ async function discordFetch(url, token) {
     console.warn("Discord API rate limit:", { route: new URL(url).pathname, retryAfterSeconds: waitSeconds });
     throw error;
   }
-  if (!response.ok) throw new Error(`Discord API returned ${response.status}`);
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      console.error("Discord invalid API response:", {
+        status: response.status,
+        route: new URL(url).pathname,
+        cloudflareRay: response.headers.get("cf-ray") || null,
+        responseDate: response.headers.get("date") || null
+      });
+    }
+    throw new Error(`Discord API returned ${response.status}`);
+  }
   return response.json();
 }
 async function getUserGuilds(userId, token) {
