@@ -2738,6 +2738,31 @@ const LEVEL_GALLERY=[
     "cat": "gradients",
     "url": "https://images.wallpapersden.com/image/download/gradient-wave_a21qaWiUmZqaraWkpJRobWllrWdpZWU.jpg"
   }
+  ,
+  {
+    "id": "discord-celebration-purple-logo-02",
+    "name": "Discord Celebration — Purple Logo",
+    "cat": "discord",
+    "url": "https://m.media-amazon.com/images/M/MV5BOWY5MzViODMtZTdlYy00NmY2LTkwMGMtNTY1ZGM4OGFiMzYxXkEyXkFqcGc%40._V1_.jpg"
+  },
+  {
+    "id": "discord-purple-wave-logo-02",
+    "name": "Discord Logo on Purple Background",
+    "cat": "discord",
+    "url": "https://cdn.tgdd.vn/News/Thumb/1556539/IGN-Nordic-copy-1200x675.jpg"
+  },
+  {
+    "id": "seasons-seasonal-forest-panels-02",
+    "name": "Seasonal Forest Transitions",
+    "cat": "seasons",
+    "url": "https://prod-zasadminch-hcms-sdweb.imgix.net/2025/12/05/a66643d8-3fb3-4f2b-b165-886b283ba250.png?auto=format&rect=83%2C0%2C1333%2C750&w=1024"
+  },
+  {
+    "id": "landscapes-jiuzhaigou-autumn-waterfalls-02",
+    "name": "Jiuzhaigou Autumn Waterfalls",
+    "cat": "landscapes",
+    "url": "https://34081786.s21i.faiusr.com/4/ABUIABAEGAAgkInl0AYo55aHgQIwqhU4-ws.png"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
