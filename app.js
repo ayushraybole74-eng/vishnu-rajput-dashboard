@@ -2578,6 +2578,18 @@ const LEVEL_GALLERY=[
     "name": "Purple Neon Discord Logo",
     "cat": "discord",
     "url": "https://wallpapers.com/images/hd/discord-logo-r7hdrvrk0v1xgsr1.jpg"
+  },
+  {
+    "id": "movies-wikimedia-movie-poster-collage-03",
+    "name": "Movie Poster Collage",
+    "cat": "movies",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Movie_poster_collage.png"
+  },
+  {
+    "id": "space-public-domain-nebula-milky-way-05",
+    "name": "Galaxy Nebula Stars and Milky Way",
+    "cat": "space",
+    "url": "https://www.publicdomainpictures.net/pictures/430000/velka/galaxis-nebula-sterne-weltraum-1641701178HeV.jpg"
   }
 ];
 
