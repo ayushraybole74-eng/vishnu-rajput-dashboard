@@ -1798,6 +1798,18 @@ const LEVEL_GALLERY=[
     "name": "Gradients — Cyan and Pink Waves",
     "cat": "gradients",
     "url": "https://d4bkhhmrfehmf.cloudfront.net/media/b32b7984-b83b-4eaf-b393-c9b90eefe94a/9Zed1HrdDJvgMKWxzdvrz.png"
+  },
+  {
+    "id": "landscape-yoho-waterfall-lake",
+    "name": "Landscapes — Yoho Waterfall and Lake",
+    "cat": "landscapes",
+    "url": "https://www.worldplacesexplained.com/r2/og/places/yoho-national-park-full.webp"
+  },
+  {
+    "id": "cute-woodland-baby-animals",
+    "name": "Cute Animals — Woodland Baby Animals",
+    "cat": "cute",
+    "url": "https://puzzlefree.game/img/media/gallery/derived/w1024/2026/05/woodland-playtime-baby-animals-in-spring-meadow-d087285.webp"
   }
 ];
 
