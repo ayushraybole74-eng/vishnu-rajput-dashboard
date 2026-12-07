@@ -1012,7 +1012,39 @@ const LEVEL_GALLERY=[
     "url": "https://imgheybox.max-c.com/bbs/2023/10/16/4a59eddcc52806ca5cc12fe9716cc5b5/thumb.jpeg"
   }
 ;
-function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
+function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd",
+  {
+    "id": "space-ngc3603-mit-03",
+    "name": "Space — NGC 3603 Stellar Nursery",
+    "cat": "space",
+    "url": "https://news.mit.edu/sites/default/files/images/201908/MIT-Elemental-Reaction.jpg"
+  },
+  {
+    "id": "landscape-dolomites-lake-06",
+    "name": "Landscapes — Dolomites Mountain Lake",
+    "cat": "landscapes",
+    "url": "https://wallpapercrafter.com/desktop1/629211-sky-mountain-lake-dolomites-dolomite-mountains.jpg"
+  },
+  {
+    "id": "games-minecraft-official-04",
+    "name": "Video Games — Minecraft Official Artwork",
+    "cat": "games",
+    "url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Minecraft_image1600w.jpg"
+  },
+  {
+    "id": "city-day-nyc-panorama-07",
+    "name": "City and night — New York Daytime Skyline",
+    "cat": "city-night",
+    "subcat": "day",
+    "url": "https://cdn.mos.cms.futurecdn.net/SKXNcUXTMsRK4nwhwdzKmM-1200-80.jpg"
+  },
+  {
+    "id": "movies-tv-wallpaperflare-04",
+    "name": "Movies and series — TV Series Poster Collage",
+    "cat": "movies",
+    "url": "https://www.wallpaperflare.com/static/1017/842/358/tv-banshee-breaking-bad-vikings-wallpaper.jpg"
+  }
+;}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
  renderGalleryLauncher(host,"level-background-image",updateLevelPreview,(item,url)=>{selectedLevelTemplate=item?.id||selectedLevelTemplate;},true);
