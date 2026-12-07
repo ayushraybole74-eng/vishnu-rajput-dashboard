@@ -1246,6 +1246,24 @@ const LEVEL_GALLERY=[
     "name": "Cute Animals — Orange Kitten",
     "cat": "cute",
     "url": "https://images.pexels.com/photos/34786786/pexels-photo-34786786.jpeg?cs=srgb&dl=pexels-akhil-saji-2152011731-34786786.jpg&fm=jpg"
+  },
+  {
+    "id": "landscape-forested-coast-10",
+    "name": "Landscapes — Forested Coastal Cliffs",
+    "cat": "landscapes",
+    "url": "https://www.tapeciarnia.pl/tapety/normalne/165437_morze_zalesione_gory_wybrzeze.jpg"
+  },
+  {
+    "id": "gradient-pink-blue-wallpaper-04",
+    "name": "Gradients — Pink Blue and Teal Blend",
+    "cat": "gradients",
+    "url": "https://images.wallpaperscraft.com/image/single/gradient_multicolored_color_153151_1920x1080.jpg"
+  },
+  {
+    "id": "city-hong-kong-night-11",
+    "name": "City and Night — Hong Kong Skyline at Night",
+    "cat": "city-night",
+    "url": "https://images.unsplash.com/photo-1720432274369-959bc41b7706?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEwfHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000"
   }
 ];
 
