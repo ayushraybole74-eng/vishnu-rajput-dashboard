@@ -2827,6 +2827,10 @@ const LEVEL_GALLERY=[
     "cat": "movies",
     "url": "https://media-cdn.t24.com.tr/media/library/2025/01/1736080463560-indir-4-1.png"
   }
+  {"id":"level-gallery-340","name":"Four Seasons Nature Panels","cat":"seasons","url":"https://images.squarespace-cdn.com/content/5ac3533bb27e39f181f34a32/1621523409474-HL7ZDN2F6C9E13LBY3UK/445409.jpg?content-type=image%2Fjpeg&format=1500w"},
+  {"id":"level-gallery-341","name":"Misty Mountain Waterfall","cat":"landscapes","url":"https://images.unsplash.com/photo-1597099911706-1f7c9ba6839b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHdhdGVyZmFsbCUyMGxhbmRzY2FwZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"},
+  {"id":"level-gallery-342","name":"James Webb Telescope Highlights","cat":"space","url":"https://petapixel.com/assets/uploads/2022/12/JWSTfeature-1536x806.jpg"},
+  {"id":"level-gallery-343","name":"Towerborne Official Key Art","cat":"games","url":"https://xboxwire.thesourcemediaassets.com/sites/8/2026/01/364821_Secondary_Key-Art_Horizontal_9600x5400_RGB-copy-96baae0a2ad1655e4f5a-8382e29cfe9f590c9ae4.jpg"},
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
