@@ -2406,12 +2406,6 @@ const LEVEL_GALLERY=[
     "url": "https://wallpapertag.com/wallpaper/full/8/e/4/945846-fantasy-hd-wallpapers-1920x1200-for-ipad-pro.jpg"
   },
   {
-    "id": "fantasy-cloud-castle",
-    "name": "Castle Above the Clouds",
-    "cat": "fantasy",
-    "url": "https://wallpapertag.com/wallpaper/full/9/7/4/945830-fantasy-hd-wallpapers-1920x1080-cell-phone.jpg"
-  },
-  {
     "id": "fantasy-mystic-campfire",
     "name": "Mystic Forest Campfire",
     "cat": "fantasy",
@@ -2770,12 +2764,6 @@ const LEVEL_GALLERY=[
     "name": "City Night Through Office Window",
     "cat": "city-night",
     "url": "https://wallpapertag.com/wallpaper/full/e/2/8/745174-new-cityscape-desktop-wallpaper-3360x2100-for-1080p.jpg"
-  },
-  {
-    "id": "city-night-bridge-purple",
-    "name": "Purple Lit Bridge at Night",
-    "cat": "city-night",
-    "url": "https://wallpapertag.com/wallpaper/full/b/2/7/745168-top-cityscape-desktop-wallpaper-1920x1080-720p.jpg"
   },
   {
     "id": "city-pink-manhattan-sunset",
