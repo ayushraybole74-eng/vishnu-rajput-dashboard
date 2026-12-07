@@ -69,6 +69,22 @@ function safeEqual(a, b) {
   const bb = Buffer.from(String(b || ""));
   return aa.length === bb.length && crypto.timingSafeEqual(aa, bb);
 }
+function retryDelaySeconds(response, body = {}) {
+  const raw = response.headers.get("retry-after")
+    || response.headers.get("x-ratelimit-reset-after")
+    || body.retry_after
+    || body.retryAfter
+    || null;
+  if (raw !== null) {
+    const numeric = Number(raw);
+    if (Number.isFinite(numeric) && numeric > 0) return Math.ceil(numeric);
+    const dateDelay = Math.ceil((Date.parse(raw) - Date.now()) / 1000);
+    if (Number.isFinite(dateDelay) && dateDelay > 0) return dateDelay;
+  }
+  // Cloudflare sometimes returns an HTML 429 without Discord rate-limit headers.
+  // Use a conservative local cooldown rather than immediately retrying the exchange.
+  return 60;
+}
 function requireBotSecret(req, res, next) {
   const secret = process.env.BOT_SYNC_SECRET;
   if (!secret || !safeEqual(req.get("x-bot-sync-secret"), secret)) {
@@ -264,11 +280,16 @@ app.get("/auth/callback", async (req, res) => {
     } finally {
       oauthCodeRequests.delete(codeKey);
     }
-    const tokenData = await tokenResponse.json();
+    const tokenBody = await tokenResponse.text();
+    let tokenData = {};
+    try { tokenData = tokenBody ? JSON.parse(tokenBody) : {}; }
+    catch { tokenData = { message: tokenBody.slice(0, 160) }; }
     if (!tokenResponse.ok) {
-      const retryAfter = tokenResponse.headers.get("retry-after")
-        || tokenResponse.headers.get("x-ratelimit-reset-after")
-        || null;
+      const retryAfter = tokenResponse.status === 429
+        ? retryDelaySeconds(tokenResponse, tokenData)
+        : tokenResponse.headers.get("retry-after")
+          || tokenResponse.headers.get("x-ratelimit-reset-after")
+          || null;
       console.error("Discord OAuth token exchange rejected:", {
         status: tokenResponse.status,
         error: tokenData.error || "unknown_error",
@@ -290,8 +311,8 @@ app.get("/auth/callback", async (req, res) => {
       oauthError.status = tokenResponse.status;
       oauthError.retryAfter = retryAfter;
       if (tokenResponse.status === 429) {
-        const seconds = Math.max(1, Math.ceil(Number(retryAfter || 0)));
-        if (Number.isFinite(seconds)) oauthRateLimitUntil = Date.now() + seconds * 1000;
+        const seconds = Math.max(1, Math.ceil(Number(retryAfter) || 60));
+        oauthRateLimitUntil = Date.now() + seconds * 1000;
         // Avoid immediately retrying the same user's guild list after a token
         // exchange rate limit; the provider cooldown applies to this service.
         guildListCache.clear();
