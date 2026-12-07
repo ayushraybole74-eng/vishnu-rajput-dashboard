@@ -879,7 +879,6 @@ const LEVEL_GALLERY=[
     "url": "https://images.squarespace-cdn.com/content/v1/697bcffc7a95d90eb487e7db/1774045178275-DMMJ3GBPYMKM32BLVABP/view-of-nyc.jpeg?format=2500w",
     "subcat": "day"
   },
-
   {
     "id": "space-nasa-ngc6357",
     "name": "Space — NASA NGC 6357 Nebula",
@@ -984,8 +983,7 @@ const LEVEL_GALLERY=[
     "name": "Video Games — Ori and the Will of the Wisps",
     "cat": "games",
     "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2020/03/Ori-and-the-Will-of-the-Wisps_Horiz_RGB_Key-Art_XboxWire.jpg"
-  }
-,
+  },
   {
     "id": "city-night-waterfront-04",
     "name": "City and night — Nighttime Urban Reflection",
@@ -1010,9 +1008,7 @@ const LEVEL_GALLERY=[
     "name": "Video Games — Baldur’s Gate III Key Art",
     "cat": "games",
     "url": "https://imgheybox.max-c.com/bbs/2023/10/16/4a59eddcc52806ca5cc12fe9716cc5b5/thumb.jpeg"
-  }
-;
-function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd",
+  },
   {
     "id": "space-ngc3603-mit-03",
     "name": "Space — NGC 3603 Stellar Nursery",
@@ -1043,8 +1039,40 @@ function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.
     "name": "Movies and series — TV Series Poster Collage",
     "cat": "movies",
     "url": "https://www.wallpaperflare.com/static/1017/842/358/tv-banshee-breaking-bad-vikings-wallpaper.jpg"
+  },
+  {
+    "id": "cute-puppy-kitten-realistic-05",
+    "name": "Cute Animals — Puppy and Kitten at Golden Hour",
+    "cat": "cute",
+    "url": "https://wallpapershome.com/images/wallpapers/friends-3840x2160-cat-dog-puppy-kitty-green-grass-sunny-day-cute-pet-721.jpg"
+  },
+  {
+    "id": "space-spiral-galaxy-realistic-04",
+    "name": "Space — Spiral Galaxy and Planet",
+    "cat": "space",
+    "url": "https://fondosmil.co/fondo/8553.jpg"
+  },
+  {
+    "id": "city-rain-neon-realistic-08",
+    "name": "City and night — Neon Reflections in Rain",
+    "cat": "city-night",
+    "subcat": "night",
+    "url": "https://res.cloudinary.com/shipit-cdn/images/c_scale%2Cw_448%2Ch_252%2Cdpr_2/f_auto%2Cq_auto/v1741778499/wordpress/cons-1_11847284b13/cons-1_11847284b13.jpeg?_i=AA"
+  },
+  {
+    "id": "landscape-alpine-sunrise-realistic-07",
+    "name": "Landscapes — Alpine Lake at Sunrise",
+    "cat": "landscapes",
+    "url": "https://www.ridgeandrow.co/storage/329/a14f2586-542b-402a-a0dc-d1cb93da8f49/gemini_generated_image_d2tdaud2tdaud2td69b821e7a774e.png?w=800"
+  },
+  {
+    "id": "fantasy-misty-castle-realistic-02",
+    "name": "Fantasy — Misty Mountain Castle",
+    "cat": "fantasy",
+    "url": "https://flux-ai.io/home/tools/canny-depth.webp"
   }
-;}
+];
+function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
  renderGalleryLauncher(host,"level-background-image",updateLevelPreview,(item,url)=>{selectedLevelTemplate=item?.id||selectedLevelTemplate;},true);
