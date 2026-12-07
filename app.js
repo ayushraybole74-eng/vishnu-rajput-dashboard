@@ -2626,6 +2626,156 @@ const LEVEL_GALLERY=[
     "name": "Modern Towers at Night",
     "cat": "city-night",
     "url": "https://wallpapertag.com/wallpaper/full/b/1/f/745073-cityscape-desktop-wallpaper-2048x1280-windows-xp.jpg"
+  },
+  {
+    "id": "fantasy-moonlit-meditation-spirit",
+    "name": "Moonlit Fantasy Spirit",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/6/2/7/945894-fantasy-hd-wallpapers-1920x1080-windows-7.jpg"
+  },
+  {
+    "id": "fantasy-enchanted-tree-homes",
+    "name": "Enchanted Tree Homes",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/0/b/8/945908-fantasy-hd-wallpapers-1920x1080-cell-phone.jpg"
+  },
+  {
+    "id": "fantasy-sky-heroine",
+    "name": "Fantasy Heroine in Sky",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/5/0/9/945912-fantasy-hd-wallpapers-1920x1080-windows-xp.jpg"
+  },
+  {
+    "id": "fantasy-spacecraft-clouds",
+    "name": "Fantasy Spacecraft in Clouds",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/7/6/c/945914-fantasy-hd-wallpapers-1920x1080-for-hd-1080p.jpg"
+  },
+  {
+    "id": "fantasy-stormy-ruined-city",
+    "name": "Stormy Ruined City",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/4/9/0/945917-top-fantasy-hd-wallpapers-1920x1080-phone.jpg"
+  },
+  {
+    "id": "fantasy-medieval-castle-town",
+    "name": "Medieval Castle Town",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/d/d/3/945924-beautiful-fantasy-hd-wallpapers-2481x1600-laptop.jpg"
+  },
+  {
+    "id": "fantasy-dark-forest-ruins",
+    "name": "Dark Forest Ruins",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/0/4/945926-new-fantasy-hd-wallpapers-1920x1080-for-mac.jpg"
+  },
+  {
+    "id": "fantasy-ruined-subway-city",
+    "name": "Ruined Underground City",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/d/d/d/946001-popular-fantasy-hd-wallpapers-1920x1080-ios.jpg"
+  },
+  {
+    "id": "fantasy-forest-waterfall-grove",
+    "name": "Forest Waterfall Grove",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/d/e/946003-fantasy-hd-wallpapers-2560x1440-for-ipad-pro.jpg"
+  },
+  {
+    "id": "fantasy-aquatic-city",
+    "name": "Aquatic Fantasy City",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/2/4/8/946006-fantasy-hd-wallpapers-1920x1080-for-mobile.jpg"
+  },
+  {
+    "id": "fantasy-dragon-rider",
+    "name": "Dragon Rider",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/d/6/b/946010-fantasy-hd-wallpapers-1920x1080-photos.jpg"
+  },
+  {
+    "id": "fantasy-island-castle",
+    "name": "Island Castle",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/2/2/a/946015-top-fantasy-hd-wallpapers-2880x1800-image.jpg"
+  },
+  {
+    "id": "fantasy-desert-canyon-rider",
+    "name": "Desert Canyon Rider",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/4/0/b/946022-gorgerous-fantasy-hd-wallpapers-1920x1080-photos.jpg"
+  },
+  {
+    "id": "fantasy-forest-archer",
+    "name": "Forest Archer",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/1/f/4/946023-new-fantasy-hd-wallpapers-1920x1080-full-hd.jpg"
+  },
+  {
+    "id": "fantasy-haunted-clocktower",
+    "name": "Haunted Clocktower",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/e/7/5/946026-widescreen-fantasy-hd-wallpapers-1920x1080-pc.jpg"
+  },
+  {
+    "id": "fantasy-firebird",
+    "name": "Firebird Phoenix",
+    "cat": "fantasy",
+    "url": "https://wallpapertag.com/wallpaper/full/2/7/c/946031-full-size-fantasy-hd-wallpapers-1920x1280.jpg"
+  },
+  {
+    "id": "city-chicago-night",
+    "name": "Chicago Night Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/e/c/0/745037-gorgerous-cityscape-desktop-wallpaper-1920x1080-ios.jpg"
+  },
+  {
+    "id": "city-new-york-black-white",
+    "name": "New York Black and White",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/a/5/b/745042-cityscape-desktop-wallpaper-1920x1200-pictures.jpg"
+  },
+  {
+    "id": "city-detroit-night",
+    "name": "Detroit Night Skyline",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/6/0/1/745049-gorgerous-cityscape-desktop-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "city-los-angeles-night-glow",
+    "name": "Los Angeles Night Glow",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/9/f/5/745054-amazing-cityscape-desktop-wallpaper-2560x1600.jpg"
+  },
+  {
+    "id": "city-new-york-sunset-aerial",
+    "name": "New York Sunset Aerial",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/5/3/7/745088-cityscape-desktop-wallpaper-3840x2160-download-free.jpg"
+  },
+  {
+    "id": "city-las-vegas-strip",
+    "name": "Las Vegas Strip at Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/8/3/1/745158-cityscape-desktop-wallpaper-2000x1303-for-samsung.jpg"
+  },
+  {
+    "id": "city-miami-purple-night",
+    "name": "Miami Purple Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/b/2/7/745168-top-cityscape-desktop-wallpaper-1920x1080-720p.jpg"
+  },
+  {
+    "id": "city-night-office-window",
+    "name": "City Night Through Office Window",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/e/2/8/745174-new-cityscape-desktop-wallpaper-3360x2100-for-1080p.jpg"
+  },
+  {
+    "id": "city-night-bridge-purple",
+    "name": "Purple Lit Bridge at Night",
+    "cat": "city-night",
+    "url": "https://wallpapertag.com/wallpaper/full/b/2/7/745168-top-cityscape-desktop-wallpaper-1920x1080-720p.jpg"
   }
 ];
 
