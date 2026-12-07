@@ -2814,6 +2814,19 @@ const LEVEL_GALLERY=[
     "cat": "games",
     "url": "https://assets.xboxservices.com/assets/f9/20/f92009f1-8ed5-4922-8b5b-ccda80ff5c05.jpg?n=Accessories-Hub_404-Image-0_Ori_1200x675+2.jpg"
   }
+  ,
+  {
+    "id": "space-nasa-nebula-photograph-02",
+    "name": "NASA — Deep-Space Nebula",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1706800696671-570820e7ff39?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000"
+  },
+  {
+    "id": "movies-tv-series-poster-collage-05",
+    "name": "Top TV Series Posters — Collage",
+    "cat": "movies",
+    "url": "https://media-cdn.t24.com.tr/media/library/2025/01/1736080463560-indir-4-1.png"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
