@@ -2831,6 +2831,11 @@ const LEVEL_GALLERY=[
   {"id":"level-gallery-341","name":"Misty Mountain Waterfall","cat":"landscapes","url":"https://images.unsplash.com/photo-1597099911706-1f7c9ba6839b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHdhdGVyZmFsbCUyMGxhbmRzY2FwZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"},
   {"id":"level-gallery-342","name":"James Webb Telescope Highlights","cat":"space","url":"https://petapixel.com/assets/uploads/2022/12/JWSTfeature-1536x806.jpg"},
   {"id":"level-gallery-343","name":"Towerborne Official Key Art","cat":"games","url":"https://xboxwire.thesourcemediaassets.com/sites/8/2026/01/364821_Secondary_Key-Art_Horizontal_9600x5400_RGB-copy-96baae0a2ad1655e4f5a-8382e29cfe9f590c9ae4.jpg"},
+  {"id":"level-gallery-340","name":"Alpine Lake in Mountain Valley","cat":"landscapes","url":"https://www.digitalphoto.de/media/digitalphoto/styles/thumb_6/public/images/2019/02/adobestock_95450635.jpeg?itok=Tsc_6FwO"},
+  {"id":"level-gallery-341","name":"Carina Nebula Webb View","cat":"space","url":"https://www.plattformj.ch/opengraph/gosimg00yT0384000080808000000012018yeg.jpg"},
+  {"id":"level-gallery-342","name":"Four Seasons of a Lone Tree","cat":"seasons","url":"https://img.ephoto.sk/data/users/22089/photos/8eb0727deaafcf6bf077be584ba23cc734c4ef0e_large.jpg"},
+  {"id":"level-gallery-343","name":"Discord Logo Purple Geometry","cat":"discord","url":"https://a.allegroimg.com/original/1eeaa8/35e1fcd4424a8e008b00d8a5f6f5"},
+  {"id":"level-gallery-344","name":"Towerborne Character Key Art","cat":"games","url":"https://p2.trrsf.com/image/fget/cf/1200/900/middle/images.terra.com/2026/01/09/towerborne-1h82109ctowfs.jpg"},
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
