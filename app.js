@@ -1900,6 +1900,84 @@ const LEVEL_GALLERY=[
     "name": "Cute Animals — Fawns in Springtime Meadow",
     "cat": "cute",
     "url": "https://cdn.wallpapersafari.com/54/11/2WGNIR.jpg"
+  },
+  {
+    "id": "cute-panda-cub-on-tree-branch",
+    "name": "Cute Animals — Panda Cub on a Tree Branch",
+    "cat": "cute",
+    "url": "https://c4.wallpaperflare.com/wallpaper/952/469/181/animal-panda-baby-animal-wildlife-hd-wallpaper-preview.jpg"
+  },
+  {
+    "id": "cute-fox-mother-and-cub-meadow",
+    "name": "Cute Animals — Fox Mother and Cub",
+    "cat": "cute",
+    "url": "https://c4.wallpaperflare.com/wallpaper/954/960/967/animal-fox-baby-animal-cub-wallpaper-preview.jpg"
+  },
+  {
+    "id": "cute-pets-garden-gathering",
+    "name": "Cute Animals — Pets in a Flower Garden",
+    "cat": "cute",
+    "url": "https://stat.ameba.jp/user_images/20260119/18/chri-yuki/a1/43/j/o1080072015742566914.jpg"
+  },
+  {
+    "id": "seasons-four-season-woodland-panorama",
+    "name": "Seasons — Four Season Woodland Panorama",
+    "cat": "seasons",
+    "url": "https://wallpapers4screen.com/Uploads/9-3-2026/103535/thumb2-four-seasons-4k-spring-summer-autumn.jpg"
+  },
+  {
+    "id": "seasons-river-four-season-landscape",
+    "name": "Seasons — River Through Four Seasons",
+    "cat": "seasons",
+    "url": "https://lifehata.com.ua/images/news/news/yavleniya-prirody-big.jpg"
+  },
+  {
+    "id": "gradient-glossy-teal-orange-pink-waves",
+    "name": "Gradients — Glossy Teal Orange and Pink Waves",
+    "cat": "gradients",
+    "url": "https://www.thinnest.ai/blog_bg_01.png"
+  },
+  {
+    "id": "city-night-neon-pink-blue-waterfront",
+    "name": "City and Night — Neon Pink and Blue Waterfront",
+    "cat": "city-night",
+    "url": "https://www.bwt.com/de/-/media/bwt/de/images/messen/ish_landingpage_1680x900px.jpg?h=900&hash=468BF597EF09EDF1B4BDE396973577FF&la=de&rev=bc5022b311d74e63aed94a7149e144af&w=1680"
+  },
+  {
+    "id": "movies-classic-film-poster-mosaic",
+    "name": "Movies and Series — Classic Film Poster Mosaic",
+    "cat": "movies",
+    "url": "https://wallpapertag.com/wallpaper/full/1/f/5/570296-new-asterix-wallpaper-1920x1080-for-ipad-pro.jpg"
+  },
+  {
+    "id": "fantasy-fire-and-ice-dragons-castle",
+    "name": "Fantasy — Fire and Ice Dragons at Castle",
+    "cat": "fantasy",
+    "url": "https://www.tropetrove.com/storage/news/top-10-fantasy-series-that-feature-dragons/top-10-dragons.png"
+  },
+  {
+    "id": "fantasy-aurora-dragons-castle",
+    "name": "Fantasy — Dragons Above an Aurora Castle",
+    "cat": "fantasy",
+    "url": "https://static.displate.com/1200x857/displate/2024-06-13/796ab0f84e0c9cb9d9afb9b613116128_ad9c3f4c73bca48f478e55283ec908f5.jpg"
+  },
+  {
+    "id": "fantasy-enchanted-castle-forest",
+    "name": "Fantasy — Enchanted Castle and Forest Creatures",
+    "cat": "fantasy",
+    "url": "https://cdn.wallpapersafari.com/61/55/T8cXqAm.webp"
+  },
+  {
+    "id": "games-horizon-zero-dawn-forest",
+    "name": "Video Games — Horizon Zero Dawn Forest",
+    "cat": "games",
+    "url": "https://images.hdqwalls.com/wallpapers/horizon-zero-dawn-4k-game-on.jpg"
+  },
+  {
+    "id": "city-night-cyberpunk-neon-metropolis",
+    "name": "City and Night — Cyberpunk Neon Metropolis",
+    "cat": "city-night",
+    "url": "https://wallpaperbat.com/img/61413238-cyberpunk-neon-city-2077-game-car-hd.jpg"
   }
 ];
 
