@@ -1810,6 +1810,18 @@ const LEVEL_GALLERY=[
     "name": "Cute Animals — Woodland Baby Animals",
     "cat": "cute",
     "url": "https://puzzlefree.game/img/media/gallery/derived/w1024/2026/05/woodland-playtime-baby-animals-in-spring-meadow-d087285.webp"
+  },
+  {
+    "id": "cute-baby-fox-cub-photo",
+    "name": "Cute Animals — Baby Fox Cub",
+    "cat": "cute",
+    "url": "https://www.dickvanduijn.com/cdn/shop/files/DSC_3303-bewerkt-bewerkt-bewerkt-bewerkt-bewerkt-3_1.jpg?v=1686124427"
+  },
+  {
+    "id": "space-rainbow-nebula-4k",
+    "name": "Space — Rainbow Nebula",
+    "cat": "space",
+    "url": "https://images.hdqwalls.com/download/rainbow-nebula-2x-3840x2160.jpg"
   }
 ];
 
