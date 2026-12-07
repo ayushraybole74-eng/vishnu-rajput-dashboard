@@ -1876,6 +1876,30 @@ const LEVEL_GALLERY=[
     "name": "Gradients — Red Purple Cyan Wave",
     "cat": "gradients",
     "url": "https://storage.notes.laratranslate.com/2026/5/27/b7ef9c23-8961-4aff-9c06-74f360db11d5/11584ab4-787e-40af-9bf5-0d1289b63b23.png"
+  },
+  {
+    "id": "city-night-neon-glow-urban-nightscape",
+    "name": "City and Night — Neon Glow Urban Nightscape",
+    "cat": "city-night",
+    "url": "https://backiee.com/static/wallpapers/1000x563/367230.jpg"
+  },
+  {
+    "id": "fantasy-dragons-moonlit-citadel",
+    "name": "Fantasy — Dragons at Moonlit Citadel",
+    "cat": "fantasy",
+    "url": "https://pub-4377bbf5114e456daa763ab809a89490.r2.dev/blog-images/1766948544979-9qcyfw.png"
+  },
+  {
+    "id": "landscape-alpine-mountain-lake-panorama",
+    "name": "Landscapes — Alpine Mountain Lake Panorama",
+    "cat": "landscapes",
+    "url": "https://wallpaperswide.com/download/mountain_lake_panorama_2-wallpaper-1280x720.jpg"
+  },
+  {
+    "id": "cute-fawns-springtime-meadow",
+    "name": "Cute Animals — Fawns in Springtime Meadow",
+    "cat": "cute",
+    "url": "https://cdn.wallpapersafari.com/54/11/2WGNIR.jpg"
   }
 ];
 
