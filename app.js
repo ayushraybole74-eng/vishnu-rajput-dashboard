@@ -2934,6 +2934,19 @@ const LEVEL_GALLERY=[
   {"id":"level-gallery-444","name":"Roblox Colorful World","cat":"games","url":"https://cdn.wallpapersafari.com/80/64/L75odwl.jpg"},
   {"id":"level-gallery-445","name":"Pokemon Scarlet Violet Game Covers","cat":"games","url":"https://thetoyinsider.com/wp-content/uploads/2023/03/NINTENDO_POKEMON-SCARLET-AND-POKEMON-VIOLET_TIHGG_2022-jpg.webp"},
   {"id":"level-gallery-446","name":"Minecraft Hero Landscape","cat":"games","url":"https://cdn.mos.cms.futurecdn.net/RhxYP5VZuYbpXFdKJSj3Sn-2048-80.jpg"},
+  {"id":"level-gallery-447","name":"DreamWorks Animation Movie Poster Collage","cat":"movies","url":"https://cs12.pikabu.ru/post_img/big/2021/10/26/7/1635246163182673838.jpg"},
+  {"id":"level-gallery-448","name":"Studio Ghibli Film Poster Collection","cat":"movies","url":"https://cdn.wannart.com/production/content/studio-ghiblide-neler-oluyor-ngCM6.jpg"},
+  {"id":"level-gallery-449","name":"Disney Animated Classics Collage","cat":"movies","url":"https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/peliculas-animadas-disney-fotogramas-1638731109.jpg?crop=1.00xw%3A1.00xh%3B0"},
+  {"id":"level-gallery-450","name":"Pixar Classics Poster Collage","cat":"movies","url":"https://wp-uploads.qualbert.com/2023/06/Pixar-animation-1024x749.jpg"},
+  {"id":"level-gallery-451","name":"DreamWorks Animation Heroes","cat":"movies","url":"https://genk.mediacdn.vn/2018/8/8/photo-4-1533711397585242822234.jpg"},
+  {"id":"level-gallery-452","name":"Spring Cherry Blossom Meadow","cat":"seasons","url":"https://images.squarespace-cdn.com/content/v1/56a6be609cadb6c68f60860c/1520080905424-T4FBVYAZH83H8R646AHX/image-asset.jpeg?format=2500w"},
+  {"id":"level-gallery-453","name":"Autumn Forest Path","cat":"seasons","url":"https://img.pikbest.com/backgrounds/20241203/autumn-forest-path-covered-in-vibrant-orange-and-yellow-leaves-background_11162244.jpg%21w700wp"},
+  {"id":"level-gallery-454","name":"Winter Lake Reflection","cat":"seasons","url":"https://wallpapers.com/images/hd/white-snow-background-p6znoy50qb9a0a8i.jpg"},
+  {"id":"level-gallery-455","name":"Misty Mountain Lake","cat":"landscapes","url":"https://images.unsplash.com/photo-1760637898521-71e6521107b4?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"},
+  {"id":"level-gallery-456","name":"Discord Abstract Purple Blue Logo","cat":"discord","url":"https://files.bo3.gg/uploads/image/112167/image/webp-f3855fe1893f2df23b6e999143098b62.webp"},
+  {"id":"level-gallery-457","name":"Vibrant Blue Pink Gradient","cat":"gradients","url":"https://wallpapercave.com/wp/wp6253802.jpg"},
+  {"id":"level-gallery-458","name":"Pink Blue 4K Gradient","cat":"gradients","url":"https://images.wallpapersden.com/image/download/pink-blue-gradient_bW1sbmuUmZqaraWkpJRobWllrWdma2U.jpg"},
+  {"id":"level-gallery-459","name":"Minecraft Burberry Flower Field","cat":"games","url":"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/MC-Downloadables_Media-Block-Image_Burberry_1110x624.png?v=1731364241521"},
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
