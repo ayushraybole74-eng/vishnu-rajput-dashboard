@@ -2776,6 +2776,19 @@ const LEVEL_GALLERY=[
     "cat": "discord",
     "url": "https://sellhub.fr/f/00635a46-b16f-4e4c-b117-672745162e65.webp"
   }
+  ,
+  {
+    "id": "games-hogwarts-legacy-key-art-04",
+    "name": "Hogwarts Legacy — Key Art",
+    "cat": "games",
+    "url": "https://www.4gamer.net/games/529/G052960/20220318022/SS/013.jpg"
+  },
+  {
+    "id": "gradients-diagonal-gradient-wallpaper-04",
+    "name": "Abstract Diagonal Gradient",
+    "cat": "gradients",
+    "url": "https://images.hdqwalls.com/wallpapers/gradient-art-abstract-4k-z7.jpg"
+  }
 ];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
