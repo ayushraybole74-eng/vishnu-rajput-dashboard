@@ -17,6 +17,10 @@ const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
 // loads settings and channels together, so both checks must not hit Discord separately.
 const guildListCache = new Map();
 const GUILD_CACHE_TTL_MS = 5 * 60 * 1000;
+// Keep Discord 429 cooldowns in memory so repeated browser requests do not
+// amplify a provider rate limit. OAuth authorization codes are single-use.
+let oauthRateLimitUntil = 0;
+const oauthCodeRequests = new Map();
 
 for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET"]) {
   if (!process.env[key]) {
@@ -90,8 +94,11 @@ async function discordFetch(url, token) {
     const headerDelay = Number(response.headers.get("retry-after") || 0);
     const bodyDelay = Number(details.retry_after || 0);
     const waitSeconds = Math.max(1, Math.ceil(Math.max(headerDelay, bodyDelay)));
+    const error = new Error(`Discord is temporarily rate-limiting this request. Please wait ${waitSeconds} seconds, then try again.`);
+    error.status = 429;
+    error.retryAfterSeconds = waitSeconds;
     console.warn("Discord API rate limit:", { route: new URL(url).pathname, retryAfterSeconds: waitSeconds });
-    throw new Error(`Discord is temporarily rate-limiting this request. Please wait ${waitSeconds} seconds, then try again.`);
+    throw error;
   }
   if (!response.ok) throw new Error(`Discord API returned ${response.status}`);
   return response.json();
@@ -100,11 +107,19 @@ async function getUserGuilds(userId, token) {
   const cached = guildListCache.get(userId);
   if (cached && cached.expiresAt > Date.now()) return cached.promise;
   const promise = discordFetch(`${DISCORD_API}/users/@me/guilds`, token);
+  // Keep 429 failures cached for the provider's full cooldown. Otherwise every
+  // page render/request retries the same blocked endpoint and extends the pain.
   guildListCache.set(userId, { promise, expiresAt: Date.now() + GUILD_CACHE_TTL_MS });
   try {
     return await promise;
   } catch (error) {
-    guildListCache.delete(userId);
+    if (error.status === 429 && error.retryAfterSeconds) {
+      guildListCache.set(userId, { promise: Promise.reject(error), expiresAt: Date.now() + error.retryAfterSeconds * 1000 });
+      // Mark the cached rejection as handled; callers still receive the same error.
+      guildListCache.get(userId).promise.catch(() => {});
+    } else {
+      guildListCache.delete(userId);
+    }
     throw error;
   }
 }
@@ -212,17 +227,33 @@ app.get("/auth/callback", async (req, res) => {
       return res.status(400).send("Login expired or browser session changed. Please return to the dashboard and start Discord login again.");
     }
     delete req.session.oauthState;
-    const tokenResponse = await fetch(`${DISCORD_API}/oauth2/token`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        client_id: process.env.DISCORD_CLIENT_ID,
-        client_secret: process.env.DISCORD_CLIENT_SECRET,
-        grant_type: "authorization_code",
-        code: String(code),
-        redirect_uri: OAUTH_REDIRECT
-      })
-    });
+    const codeKey = String(code);
+    if (oauthCodeRequests.has(codeKey)) {
+      return res.status(409).send("This Discord login callback is already being processed. Please wait for it to finish.");
+    }
+    if (oauthRateLimitUntil > Date.now()) {
+      const waitSeconds = Math.ceil((oauthRateLimitUntil - Date.now()) / 1000);
+      res.set("Retry-After", String(waitSeconds));
+      return res.status(429).send(`Discord has temporarily rate-limited dashboard login. Please wait ${waitSeconds} seconds before starting a new login.`);
+    }
+    oauthCodeRequests.set(codeKey, true);
+    let tokenResponse;
+    try {
+      tokenResponse = await fetch(`${DISCORD_API}/oauth2/token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: process.env.DISCORD_CLIENT_ID,
+          client_secret: process.env.DISCORD_CLIENT_SECRET,
+          grant_type: "authorization_code",
+          code: codeKey,
+          redirect_uri: OAUTH_REDIRECT
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+    } finally {
+      oauthCodeRequests.delete(codeKey);
+    }
     const tokenData = await tokenResponse.json();
     if (!tokenResponse.ok) {
       const retryAfter = tokenResponse.headers.get("retry-after")
@@ -238,6 +269,13 @@ app.get("/auth/callback", async (req, res) => {
       const oauthError = new Error(`OAuth token exchange failed (${tokenData.error || tokenResponse.status})`);
       oauthError.status = tokenResponse.status;
       oauthError.retryAfter = retryAfter;
+      if (tokenResponse.status === 429) {
+        const seconds = Math.max(1, Math.ceil(Number(retryAfter || 0)));
+        if (Number.isFinite(seconds)) oauthRateLimitUntil = Date.now() + seconds * 1000;
+        // Avoid immediately retrying the same user's guild list after a token
+        // exchange rate limit; the provider cooldown applies to this service.
+        guildListCache.clear();
+      }
       throw oauthError;
     }
     const user = await discordFetch(`${DISCORD_API}/users/@me`, tokenData.access_token);
