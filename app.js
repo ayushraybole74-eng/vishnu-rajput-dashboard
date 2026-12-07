@@ -1270,6 +1270,330 @@ const LEVEL_GALLERY=[
     "name": "Landscapes — Turquoise Alpine Lake",
     "cat": "landscapes",
     "url": "https://gcs.tripi.vn/public-tripi/tripi-feed/img/480769BFK/anh-mo-ta.png"
+  },
+  {
+    "id": "anime-pain-nagato-akatsuki-16",
+    "name": "Anime — Pain Nagato Akatsuki",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/pain-nagato-wallpaper-5120x2880-35858.jpg"
+  },
+  {
+    "id": "anime-naruto-shippuden-game-17",
+    "name": "Anime — Naruto Shippuden Character Collage",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-shippuden-video-game-3840x2160-34707.jpg"
+  },
+  {
+    "id": "anime-naruto-rasengan-18",
+    "name": "Anime — Naruto Rasengan",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-uzumaki-3840x2160-32469.png"
+  },
+  {
+    "id": "anime-young-old-naruto-19",
+    "name": "Anime — Young and Adult Naruto",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/young-naruto-vs-old-naruto-3840x2160-29913.jpg"
+  },
+  {
+    "id": "anime-naruto-family-kurama-20",
+    "name": "Anime — Naruto Family and Kurama",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-uzumaki-family-5120x2880-29327.jpg"
+  },
+  {
+    "id": "anime-sasuke-itachi-blue-21",
+    "name": "Anime — Sasuke and Itachi Uchiha",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sasuke-uchiha-5120x2880-29321.jpg"
+  },
+  {
+    "id": "anime-kakashi-ninja-dogs-22",
+    "name": "Anime — Kakashi and Ninja Dogs",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/kakashi-hatake-5120x2880-29146.jpg"
+  },
+  {
+    "id": "anime-shisui-uchiha-23",
+    "name": "Anime — Shisui Uchiha",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/shisui-uchiha-3840x2160-24518.jpg"
+  },
+  {
+    "id": "anime-hinata-naruto-team-24",
+    "name": "Anime — Naruto Cast Group Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/hinata-hyuga-4000x2841-21658.jpg"
+  },
+  {
+    "id": "anime-boruto-sarada-family-25",
+    "name": "Anime — Boruto and Sarada Family",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-uzumaki-3840x2755-21654.jpg"
+  },
+  {
+    "id": "anime-jiraiya-chibi-26",
+    "name": "Anime — Jiraiya",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/jiraiya-3840x2160-16314.jpg"
+  },
+  {
+    "id": "anime-naruto-golden-chakra-27",
+    "name": "Anime — Naruto Golden Chakra",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-uzumaki-3840x2160-15697.jpg"
+  },
+  {
+    "id": "anime-sakura-haruno-28",
+    "name": "Anime — Sakura Haruno",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sakura-haruno-5120x6469-15472.jpg"
+  },
+  {
+    "id": "anime-sasori-akatsuki-29",
+    "name": "Anime — Sasori of the Red Sand",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sasori-4000x5600-15460.jpg"
+  },
+  {
+    "id": "anime-naruto-red-moon-30",
+    "name": "Anime — Naruto Red Moon Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-uzumaki-4k-wallpaper-4000x5600-15447.jpg"
+  },
+  {
+    "id": "anime-yahiko-pain-31",
+    "name": "Anime — Yahiko Pain",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/yahiko-pain-5120x2880-11912.png"
+  },
+  {
+    "id": "anime-kakashi-dark-sharingan-32",
+    "name": "Anime — Kakashi Dark Sharingan",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/kakashi-hatake-wallpaper-5120x2880-11764.jpg"
+  },
+  {
+    "id": "anime-boruto-uzumaki-33",
+    "name": "Anime — Boruto Uzumaki",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/boruto-uzumaki-3840x2160-11725.png"
+  },
+  {
+    "id": "anime-minato-namikaze-34",
+    "name": "Anime — Minato Namikaze",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/minato-namikaze-3840x2160-11000.png"
+  },
+  {
+    "id": "anime-itachi-red-crows-35",
+    "name": "Anime — Itachi Uchiha and Crows",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/itachi-uchiha-wallpaper-3840x2160-9422.jpg"
+  },
+  {
+    "id": "anime-boruto-dark-katana-36",
+    "name": "Anime — Boruto Dark Katana Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/boruto-uzumaki-wallpaper-3840x2160-9417.png"
+  },
+  {
+    "id": "anime-sasuke-purple-silhouette-37",
+    "name": "Anime — Sasuke Uchiha Purple Silhouette",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sasuke-uchiha-5120x2880-8859.png"
+  },
+  {
+    "id": "anime-sasuke-rinnegan-38",
+    "name": "Anime — Sasuke Rinnegan",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sasuke-rinnegan-3840x2160-8351.jpg"
+  },
+  {
+    "id": "anime-kakashi-minimal-39",
+    "name": "Anime — Kakashi Minimal Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/kakashi-hatake-3840x2160-8185.png"
+  },
+  {
+    "id": "anime-naruto-minato-silhouette-40",
+    "name": "Anime — Naruto and Minato Silhouette",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-uzumaki-7680x4320-8096.jpg"
+  },
+  {
+    "id": "anime-itachi-akatsuki-red-41",
+    "name": "Anime — Itachi Akatsuki Red Background",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/itachi-uchiha-5334x3000-7749.jpg"
+  },
+  {
+    "id": "anime-boruto-kurama-dark-42",
+    "name": "Anime — Boruto and Kurama Dark Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/boruto-wallpaper-5760x3240-7387.png"
+  },
+  {
+    "id": "anime-kakashi-sharingan-symbol-43",
+    "name": "Anime — Kakashi Sharingan Portrait",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/kakashi-hatake-wallpaper-7680x4320-6651.png"
+  },
+  {
+    "id": "anime-sasuke-uchiha-dark-44",
+    "name": "Anime — Sasuke Uchiha Dark Portrait",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/sasuke-uchiha-4000x2366-6498.jpg"
+  },
+  {
+    "id": "anime-kakashi-blue-chakra-45",
+    "name": "Anime — Kakashi Blue Chakra",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/kakashi-hatake-5120x2880-6484.jpg"
+  },
+  {
+    "id": "anime-itachi-silhouette-46",
+    "name": "Anime — Itachi Uchiha Silhouette",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/itachi-uchiha-wallpaper-3840x2160-6478.jpg"
+  },
+  {
+    "id": "anime-naruto-sunset-silhouette-47",
+    "name": "Anime — Naruto Sunset Silhouette",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/naruto-3840x2160-5056.png"
+  },
+  {
+    "id": "anime-itachi-black-red-48",
+    "name": "Anime — Itachi Black and Red Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/itachi-uchiha-wallpaper-3840x2160-4942.png"
+  },
+  {
+    "id": "anime-itachi-minimal-red-49",
+    "name": "Anime — Itachi Minimal Red Artwork",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/itachi-uchiha-5800x3197-4962.png"
+  },
+  {
+    "id": "anime-itachi-portrait-50",
+    "name": "Anime — Itachi Uchiha Portrait",
+    "cat": "anime",
+    "url": "https://wallpapercg.com/download/itachi-uchiha-8000x4500-4944.png"
+  },
+  {
+    "id": "cute-puppy-kitten-14",
+    "name": "Cute Animals — Puppy and Kitten Forest Friends",
+    "cat": "cute",
+    "url": "https://w0.peakpx.com/wallpaper/200/840/HD-wallpaper-british-gray-cat-kitten-and-puppy-mastiff-cute-animals-friends-cat-and-dog.jpg"
+  },
+  {
+    "id": "cute-panda-family-15",
+    "name": "Cute Animals — Panda Parent and Cub",
+    "cat": "cute",
+    "url": "https://back.femininbio.com/attachments/2020/11/20/landscape/w1200/26024-176202-1.jpg"
+  },
+  {
+    "id": "cute-fox-cub-16",
+    "name": "Cute Animals — Fluffy Red Fox Cub",
+    "cat": "cute",
+    "url": "https://images.pexels.com/photos/145939/pexels-photo-145939.jpeg"
+  },
+  {
+    "id": "game-valorant-agents-06",
+    "name": "Video Games — Valorant Agent Lineup",
+    "cat": "games",
+    "url": "https://wallpaperswide.com/download/valorant-wallpaper-2880x1620.jpg"
+  },
+  {
+    "id": "game-fortnite-legends-07",
+    "name": "Video Games — Fortnite Legends United",
+    "cat": "games",
+    "url": "https://images.alphacoders.com/131/thumb-1920-1319324.jpeg"
+  },
+  {
+    "id": "game-minecraft-sunset-08",
+    "name": "Video Games — Minecraft Valley at Sunset",
+    "cat": "games",
+    "url": "https://asset.laby.net/0d7ea9267c7c594783e024b1f90a8d14/boy.png"
+  },
+  {
+    "id": "game-genshin-impact-09",
+    "name": "Video Games — Genshin Impact Promotional Art",
+    "cat": "games",
+    "url": "https://www.bleepstatic.com/content/hl-images/2022/08/25/genshin-impact.jpg"
+  },
+  {
+    "id": "space-goodfon-nebula-07",
+    "name": "Space — Planet in a Colorful Nebula",
+    "cat": "space",
+    "url": "https://img.goodfon.com/wallpaper/nbig/6/67/space-stars-nebula-universe-planet-dust-red-blue.webp"
+  },
+  {
+    "id": "space-galaxy-spiral-08",
+    "name": "Space — Spiral Galaxy and Planets",
+    "cat": "space",
+    "url": "https://images.squarespace-cdn.com/content/v1/696956d952d35309d6111fd8/bf228a3b-1eeb-4745-bdb5-96b2ebb29804/ChatGPT%2BImage%2BJan%2B17%2C%2B2026%2C%2B06_41_32%2BAM.png"
+  },
+  {
+    "id": "space-deep-universe-09",
+    "name": "Space — Deep Space and Earth",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=85"
+  },
+  {
+    "id": "landscape-alpine-waterfall-12",
+    "name": "Landscapes — Alpine Waterfall Lake",
+    "cat": "landscapes",
+    "url": "https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS92aWRlb3MvaW1hZ2VzL3dlYnNpdGVfdmlkZW9zLzIwMjYtMDUvMjAwNDI2LXRudC1zMi0wMjYuanBn.jpg"
+  },
+  {
+    "id": "landscape-changbai-13",
+    "name": "Landscapes — Changbai Emerald Lake",
+    "cat": "landscapes",
+    "url": "https://www.gojilin.gov.cn/changbaishan/att/20220708/1657267472940053867.png"
+  },
+  {
+    "id": "landscape-alpine-retreat-14",
+    "name": "Landscapes — Alpine Wilderness Retreat",
+    "cat": "landscapes",
+    "url": "https://storage.googleapis.com/48877118-7272-4a4d-b302-0465d8aa4548/115b2d4d-8eda-468f-be5c-414ed8820ae4/d11f1f0b-a1b8-4941-97ea-54dca9f3e3ba.jpg"
+  },
+  {
+    "id": "city-tokyo-tower-night-12",
+    "name": "City and Night — Tokyo Tower at Night",
+    "cat": "city-night",
+    "url": "https://images3.alphacoders.com/924/thumb-1920-924601.jpg"
+  },
+  {
+    "id": "city-hong-kong-neon-13",
+    "name": "City and Night — Hong Kong Neon Skyline",
+    "cat": "city-night",
+    "url": "https://images7.alphacoders.com/352/352797.jpg"
+  },
+  {
+    "id": "seasons-four-season-collage-04",
+    "name": "Seasons — Four Season Landscape Collage",
+    "cat": "seasons",
+    "url": "https://wallpapercave.com/wp/wp4340424.jpg"
+  },
+  {
+    "id": "fantasy-dragon-castle-06",
+    "name": "Fantasy — Dragon and Enchanted Castle",
+    "cat": "fantasy",
+    "url": "https://img10.arthub.ai/files/492e91a9-7929-4f6d-9bef-5e23cb2cff41.png"
+  },
+  {
+    "id": "movies-streaming-franchises-06",
+    "name": "Movies and Series — Epic Streaming Series Crossover",
+    "cat": "movies",
+    "url": "https://static.wixstatic.com/media/cce71a_b7d017701ad64754a002704b8c000f38~mv2.png/v1/fill/w_1659%2Ch_948%2Cal_c/cce71a_b7d017701ad64754a002704b8c000f38~mv2.png"
+  },
+  {
+    "id": "discord-purple-logo-waves-05",
+    "name": "Discord — Purple Logo Waves",
+    "cat": "discord",
+    "url": "https://cdn.dfg.com.br/itemimages/998146772-qualquer-decoracao-efeito-de-perfil-e-nitro-do-discord-mais-KPKC.webp"
   }
 ];
 
