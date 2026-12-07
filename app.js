@@ -2693,9 +2693,20 @@ const LEVEL_GALLERY=[
     "cat": "gradients",
     "url": "https://images.squarespace-cdn.com/content/v1/66ec84eed793841feb63da3e/9e7f06b4-7dd2-46c2-b228-3518daa98458/Vitality%2BAesthetics%2Band%2BWellness%2B%2BPomeroy%2C%2BOH%2B45769.png?format=2500w"
   }
-];
-
-function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
+  ,
+  {
+    "id": "space-hubble-blue-reflection-nebula",
+    "name": "Hubble — Blue Reflection Nebula",
+    "cat": "space",
+    "url": "https://images.unsplash.com/photo-1732293696703-41b32392b454?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDM4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000"
+  },
+  {
+    "id": "games-neon-gaming-controller",
+    "name": "Neon Gaming Controller",
+    "cat": "games",
+    "url": "https://www.fotobehang.com/media/catalog/product/cache/871f459736130e239a3f5e6472128962/w/1/w15949-small_vxizvxhagfcqt1k3.jpg"
+  }
+];function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
  renderGalleryLauncher(host,"level-background-image",updateLevelPreview,(item,url)=>{selectedLevelTemplate=item?.id||selectedLevelTemplate;},true);
