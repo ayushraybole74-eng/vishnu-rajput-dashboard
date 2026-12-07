@@ -1996,6 +1996,336 @@ const LEVEL_GALLERY=[
     "name": "Fantasy — Dragon Castle Waterfall Realm",
     "cat": "fantasy",
     "url": "https://miro.medium.com/0%2A6Dua0SFI6ZHjqta8"
+  },
+  {
+    "id": "cute-baby-rabbit-wooden-log",
+    "name": "Baby Rabbit on a Wooden Log",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/7/3/0/468477-cute-baby-animal-wallpaper-1920x1080-for-tablet.jpg"
+  },
+  {
+    "id": "cute-rabbit-chicks",
+    "name": "Rabbit and Chicks Together",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/6/1/8/468478-cute-baby-animal-wallpaper-2560x1440-for-windows-7.jpg"
+  },
+  {
+    "id": "cute-orange-kittens-cuddling",
+    "name": "Orange Kittens Cuddling",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/9/c/d/468479-amazing-cute-baby-animal-wallpaper-1920x1200-for-windows.jpg"
+  },
+  {
+    "id": "cute-baby-seal-snow",
+    "name": "Baby Seal in Snow",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/3/8/3/468480-download-free-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-white-bunny-grass",
+    "name": "White Bunny in Grass",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/c/7/9/468481-free-download-cute-baby-animal-wallpaper-1920x1080-iphone.jpg"
+  },
+  {
+    "id": "cute-baby-squirrel",
+    "name": "Baby Squirrel",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/2/4/c/468482-vertical-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-baby-elephant",
+    "name": "Baby Elephant in Meadow",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/3/7/0/468483-cute-baby-animal-wallpaper-2560x1600-for-meizu.jpg"
+  },
+  {
+    "id": "cute-baby-possum-flowers",
+    "name": "Baby Possum Among Flowers",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/1/d/9/468484-cool-cute-baby-animal-wallpaper-1920x1200-high-resolution.jpg"
+  },
+  {
+    "id": "cute-baby-monkey",
+    "name": "Baby Monkey Portrait",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/e/b/3/468485-new-cute-baby-animal-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "cute-kitten-green-grass",
+    "name": "Kitten in Green Grass",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/c/1/5/468486-cute-baby-animal-wallpaper-1920x1080-for-ipad-2.jpg"
+  },
+  {
+    "id": "cute-puppy-butterfly",
+    "name": "Puppy and Butterfly",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/8/8/c/468487-beautiful-cute-baby-animal-wallpaper-1920x1280-photo.jpg"
+  },
+  {
+    "id": "cute-cheetah-cubs",
+    "name": "Cheetah Cubs",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/4/8/b/468488-most-popular-cute-baby-animal-wallpaper-1920x1440.jpg"
+  },
+  {
+    "id": "cute-labrador-puppies",
+    "name": "Labrador Puppies in Grass",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/f/1/6/468489-amazing-cute-baby-animal-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "cute-white-dog-paws",
+    "name": "White Puppy with Paws Up",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/2/7/6/468490-top-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-pug-puppy",
+    "name": "Sleepy Pug Puppy",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/e/b/d/468491-download-cute-baby-animal-wallpaper-1920x1080-for-phone.jpg"
+  },
+  {
+    "id": "cute-giraffe-calf",
+    "name": "Young Giraffe",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/3/0/7/468492-widescreen-cute-baby-animal-wallpaper-1920x1080-for-ipad-pro.jpg"
+  },
+  {
+    "id": "cute-kitten-portrait",
+    "name": "Kitten Portrait",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/5/e/d/468493-large-cute-baby-animal-wallpaper-1920x1080-samsung-galaxy.jpg"
+  },
+  {
+    "id": "cute-lion-cub",
+    "name": "Lion Cub in Grass",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/2/a/2/468494-new-cute-baby-animal-wallpaper-1920x1200-4k.jpg"
+  },
+  {
+    "id": "cute-baby-monkey-mother",
+    "name": "Baby Monkey with Mother",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/0/f/5/468495-cute-baby-animal-wallpaper-1920x1080-for-pc.jpg"
+  },
+  {
+    "id": "cute-tabby-kitten-closeup",
+    "name": "Tabby Kitten Close-up",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/d/9/f/468496-large-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-cheetah-cub-sleeping",
+    "name": "Sleeping Cheetah Cub",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/f/0/d/468497-large-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-baby-otter",
+    "name": "Baby Otter",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/1/0/5/468498-gorgerous-cute-baby-animal-wallpaper-2560x1600-xiaomi.jpg"
+  },
+  {
+    "id": "cute-kitten-denim-pocket",
+    "name": "Kitten in Denim Pocket",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/6/b/9/468499-cute-baby-animal-wallpaper-1920x1200-for-android-40.jpg"
+  },
+  {
+    "id": "cute-kitten-and-puppy",
+    "name": "Kitten and Puppy Together",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/e/0/d/468500-cute-baby-animal-wallpaper-1920x1080-for-ipad.jpg"
+  },
+  {
+    "id": "cute-cat-dog-cuddle",
+    "name": "Cat and Dog Cuddling",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/3/5/f/468501-best-cute-baby-animal-wallpaper-2560x1440-for-full-hd.jpg"
+  },
+  {
+    "id": "cute-porcupine",
+    "name": "Young Porcupine",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/6/1/9/468502-cute-baby-animal-wallpaper-1920x1200-ios.jpg"
+  },
+  {
+    "id": "cute-lamb-meadow",
+    "name": "Lamb in Meadow",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/8/a/4/468503-widescreen-cute-baby-animal-wallpaper-2560x1600-for-full-hd.jpg"
+  },
+  {
+    "id": "cute-bear-cubs-playing",
+    "name": "Bear Cubs Playing",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/7/5/8/468504-cool-cute-baby-animal-wallpaper-1920x1200-ipad-pro.jpg"
+  },
+  {
+    "id": "cute-kitten-under-blanket",
+    "name": "Kitten Under Blanket",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/2/7/e/468505-cute-baby-animal-wallpaper-1920x1080-for-macbook.jpg"
+  },
+  {
+    "id": "cute-kitten-walking",
+    "name": "Kitten Walking in Grass",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/a/2/7/468506-gorgerous-cute-baby-animal-wallpaper-1920x1200-1080p.jpg"
+  },
+  {
+    "id": "cute-white-lambs",
+    "name": "Two White Lambs",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/d/c/e/468507-best-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-orange-kitten",
+    "name": "Orange Kitten Portrait",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/4/f/d/468508-best-cute-baby-animal-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "cute-orange-kitten-playing",
+    "name": "Playful Orange Kitten",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/1/0/a/468509-download-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-cheetah-baby",
+    "name": "Baby Cheetah",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/2/4/7/468510-download-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-duckling-closeup",
+    "name": "Duckling Close-up",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/d/e/7/468511-cute-baby-animal-wallpaper-1080x1920-for-mac.jpg"
+  },
+  {
+    "id": "cute-cat-in-hammock",
+    "name": "Kitten in Hammock",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/5/5/a/468512-new-cute-baby-animal-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "cute-bear-family",
+    "name": "Bear Family",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/1/9/0/468513-full-size-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-baby-orangutan",
+    "name": "Baby Orangutan",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/b/4/e/468514-free-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-deer-and-kitten",
+    "name": "Deer and Kitten",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/d/8/6/468515-cute-baby-animal-wallpaper-1920x1080-windows-7.jpg"
+  },
+  {
+    "id": "cute-white-seal-pup",
+    "name": "White Seal Pup",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/e/2/b/468516-cute-baby-animal-wallpaper-1920x1080-for-macbook.jpg"
+  },
+  {
+    "id": "cute-piglet",
+    "name": "Baby Piglet",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/3/7/c/468517-amazing-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-chameleon",
+    "name": "Colorful Chameleon",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/c/6/c/468518-cool-cute-baby-animal-wallpaper-1920x1080.jpg"
+  },
+  {
+    "id": "cute-maltese-puppy-bow",
+    "name": "Maltese Puppy with Bow",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/3/9/6/468519-gorgerous-cute-baby-animal-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "cute-kittens-in-flowers",
+    "name": "Kittens Among Flowers",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/1/6/c/468520-free-cute-baby-animal-wallpaper-1920x1200-for-full-hd.jpg"
+  },
+  {
+    "id": "cute-cougar-cub",
+    "name": "Cougar Cub Portrait",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/f/b/4/468521-new-cute-baby-animal-wallpaper-1920x1080-mac.jpg"
+  },
+  {
+    "id": "cute-lion-cub-on-bed",
+    "name": "Lion Cub on Blanket",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/c/3/4/468522-most-popular-cute-baby-animal-wallpaper-2700x1800-cell-phone.jpg"
+  },
+  {
+    "id": "cute-white-kitten-blue-eyes",
+    "name": "White Kitten Blue Eyes",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/b/a/5/468523-top-cute-baby-animal-wallpaper-1920x1200.jpg"
+  },
+  {
+    "id": "cute-grey-kitten-grass",
+    "name": "Grey Kitten in Grass",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/9/3/7/468524-full-size-cute-baby-animal-wallpaper-2880x1800-windows-xp.jpg"
+  },
+  {
+    "id": "cute-white-cat-closeup",
+    "name": "White Cat Close-up",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/8/8/d/468525-cute-baby-animal-wallpaper-1920x1080-notebook.jpg"
+  },
+  {
+    "id": "cute-puppy-and-kitten-garden",
+    "name": "Puppy and Kitten in Garden",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/a/7/d/468526-most-popular-cute-baby-animal-wallpaper-1920x1200-phone.jpg"
+  },
+  {
+    "id": "cute-panda-cub-closeup",
+    "name": "Panda Cub Close-up",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/a/b/c/468527-cute-baby-animal-wallpaper-1080x1920-macbook.jpg"
+  },
+  {
+    "id": "cute-white-puppy-running",
+    "name": "White Puppy Running",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/4/e/1/468528-cute-baby-animal-wallpaper-1920x1200-for-phone.jpg"
+  },
+  {
+    "id": "cute-red-fox-portrait",
+    "name": "Red Fox Portrait",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/9/4/4/468529-vertical-cute-baby-animal-wallpaper-1920x1080-for-iphone-5s.jpg"
+  },
+  {
+    "id": "cute-kitten-in-hammock",
+    "name": "Kitten Relaxing in Hammock",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/5/1/1/468530-top-cute-baby-animal-wallpaper-2400x1800-4k.jpg"
+  },
+  {
+    "id": "cute-grey-kitten-walking",
+    "name": "Grey Kitten Walking",
+    "cat": "cute",
+    "url": "https://wallpapertag.com/wallpaper/full/c/a/1/468531-cute-baby-animal-wallpaper-2560x1600-image.jpg"
   }
 ];
 
