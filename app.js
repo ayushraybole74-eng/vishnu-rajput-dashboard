@@ -2602,6 +2602,30 @@ const LEVEL_GALLERY=[
     "name": "Final Fantasy VII — Zack and Cloud",
     "cat": "games",
     "url": "https://r4.wallpaperflare.com/wallpaper/929/429/298/zack-fair-cloud-strife-final-fantasy-vii-video-game-characters-hd-wallpaper-b8662dd870a03c88804cf1ee48c2240a.jpg"
+  },
+  {
+    "id": "movies-streaming-hits-collage-03",
+    "name": "Streaming Hits Movie and Series Collage",
+    "cat": "movies",
+    "url": "https://images.perthnow.com.au/publication/C-17802878/e2c9eb1049b6522c43fbba2b4b2ccb1080d86390-16x9-x0y286w2896h1629.jpg"
+  },
+  {
+    "id": "games-video-game-characters-wallpaper-03",
+    "name": "Video Game Characters Wallpaper",
+    "cat": "games",
+    "url": "https://cdn.wallpapersafari.com/54/27/nluZwYK.jpg"
+  },
+  {
+    "id": "games-video-game-character-collage-04",
+    "name": "Video Game Character Collage",
+    "cat": "games",
+    "url": "https://images2.alphacoders.com/141/thumb-1920-141972.jpg"
+  },
+  {
+    "id": "discord-community-network-purple-05",
+    "name": "Discord Community Network",
+    "cat": "discord",
+    "url": "https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt6fbdb1e9ed7829fb/6ab3fadacc9371b224931b5d/New_Project%2844%29.png?auto=webp&disable=upscale&quality=80&width=1400"
   }
 ];
 
