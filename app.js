@@ -2506,6 +2506,42 @@ const LEVEL_GALLERY=[
     "name": "Las Vegas Strip at Night",
     "cat": "city-night",
     "url": "https://wallpapertag.com/wallpaper/full/8/3/1/745158-cityscape-desktop-wallpaper-2000x1303-for-samsung.jpg"
+  },
+  {
+    "id": "movies-popular-film-tv-poster-mosaic-01",
+    "name": "Popular Movies and Series Poster Mosaic",
+    "cat": "movies",
+    "url": "https://images.squarespace-cdn.com/content/v1/610c0b8e6021504c9c302cdb/28959310-c340-4493-8e4e-40c12e06ecc8/North%2BAmerica%2Bpage%2Btitles.png?format=1000w"
+  },
+  {
+    "id": "movies-classic-modern-poster-grid-01",
+    "name": "Classic and Modern Movie Poster Grid",
+    "cat": "movies",
+    "url": "https://wallpaperflare.com/massive-grid-of-classic-and-modern-movie-posters-arranged-in-a-dense-collage-wallpaper-jcdbf"
+  },
+  {
+    "id": "games-iconic-heroes-crossover-01",
+    "name": "Iconic Video Game Heroes Crossover",
+    "cat": "games",
+    "url": "https://wallpapercrafter.com/desktop3/907707-Noctis-Final-Fantasy-XV-Kratos-God-of-War-Halo.jpg"
+  },
+  {
+    "id": "games-assassins-creed-character-collage-01",
+    "name": "Video Game Character Collage",
+    "cat": "games",
+    "url": "https://www.wallpaperflare.com/static/806/957/81/gordon-man-dante-ezio-auditore-da-firenze-samus-aran-wallpaper.jpg"
+  },
+  {
+    "id": "space-cosmic-nebula-01",
+    "name": "Cosmic Nebula",
+    "cat": "space",
+    "url": "https://wallpapers.com/images/hd/cosmic-4k-9c9o1lqn9n9bt2pf.jpg"
+  },
+  {
+    "id": "landscapes-alpine-mountain-lake-01",
+    "name": "Alpine Mountain Lake Reflection",
+    "cat": "landscapes",
+    "url": "https://images7.alphacoders.com/108/1080598.jpg"
   }
 ];
 
