@@ -1654,6 +1654,84 @@ const LEVEL_GALLERY=[
     "name": "Cute Animals — Baby Panda on Tree Branch",
     "cat": "cute",
     "url": "https://www.sqorebda3.com/vb/attachments/27756/"
+  },
+  {
+    "id": "cute-puppy-white-floor-22",
+    "name": "Cute Animals — Brown and White Puppy",
+    "cat": "cute",
+    "url": "https://wallpapers.com/images/hd/puppy-dog-on-white-wooden-floor-u8rfnwgfbpv7tgw2.jpg"
+  },
+  {
+    "id": "cute-baby-koala-23",
+    "name": "Cute Animals — Baby Koala Portrait",
+    "cat": "cute",
+    "url": "https://pethelpful.com/.image/c_fill%2Cw_1200%2Ch_900%2Cg_xy_center%2Cx_720%2Cy_312/NDowMDAwMDAwMDAwMjA3MTgw/a-close-up-of-a-baby-koala.jpg"
+  },
+  {
+    "id": "cute-furry-rabbit-24",
+    "name": "Cute Animals — Fluffy White and Tan Rabbit",
+    "cat": "cute",
+    "url": "https://s2.best-wallpaper.net/wallpaper/2880x1800/2008/Cute-furry-rabbit-look-pet_2880x1800.jpg"
+  },
+  {
+    "id": "cute-baby-otter-25",
+    "name": "Cute Animals — Baby Otter Portrait",
+    "cat": "cute",
+    "url": "https://wallpapers.com/images/hd/cute-baby-otter-picture-h19aik40flus1k94.jpg"
+  },
+  {
+    "id": "cute-tabby-kitten-26",
+    "name": "Cute Animals — Tabby Kitten on White Blanket",
+    "cat": "cute",
+    "url": "https://wallpapers.com/images/hd/cute-kitten-sitting-straight-l70nrdhpwvnqbhyc.jpg"
+  },
+  {
+    "id": "cute-bengal-tiger-cub-27",
+    "name": "Cute Animals — Bengal Tiger Cub",
+    "cat": "cute",
+    "url": "https://getwallpapers.com/wallpaper/full/c/7/7/1156837-full-size-cute-baby-tiger-wallpaper-1920x1200-for-iphone-6.jpg"
+  },
+  {
+    "id": "cute-red-panda-cub-28",
+    "name": "Cute Animals — Baby Red Panda",
+    "cat": "cute",
+    "url": "https://www.technocrazed.com/wp-content/uploads/2013/10/Cute-baby-animals-50.jpg"
+  },
+  {
+    "id": "landscape-desert-dunes-16",
+    "name": "Landscapes — Golden Desert Dunes",
+    "cat": "landscapes",
+    "url": "https://images.wallpapersden.com/image/download/hd-desert-photography-2022_bWplbW6UmZqaraWkpJRoZ2ZqrWZtZW4.jpg"
+  },
+  {
+    "id": "landscape-snowy-mountain-peaks-17",
+    "name": "Landscapes — Snowy Mountain Peaks",
+    "cat": "landscapes",
+    "url": "https://www.10wallpaper.com/wallpaper/1920x1440/1202/snowy_mountain_peaks-Beautiful_mountain_scenery_picture_1920x1440.jpg"
+  },
+  {
+    "id": "landscape-tropical-palm-beach-18",
+    "name": "Landscapes — Tropical Palm Beach",
+    "cat": "landscapes",
+    "url": "https://wallpaper.dog/large/17170798.jpg"
+  },
+  {
+    "id": "landscape-coastal-cliffs-ocean-19",
+    "name": "Landscapes — Coastal Cliffs Over Ocean",
+    "cat": "landscapes",
+    "url": "https://images7.alphacoders.com/937/937974.jpg"
+  },
+  {
+    "id": "landscape-rainforest-waterfall-20",
+    "name": "Landscapes — Rainforest Waterfall",
+    "cat": "landscapes",
+    "url": "https://www.zastavki.com/pictures/originals/2014/Nature___Waterfalls____Waterfall_in_the_rainforest_071165_.jpg"
+  },
+  {
+    "id": "landscape-autumn-forest-sunlight-21",
+    "name": "Landscapes — Autumn Forest Sunlight",
+    "cat": "landscapes",
+    "url": "https://www.papierpeintpanoramique.fr/media/catalog/product/cache/296967dd00486cb8867f6b6fbb192224/w/0/w05292-small.jpg"
   }
 ];
 
