@@ -985,7 +985,33 @@ const LEVEL_GALLERY=[
     "cat": "games",
     "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2020/03/Ori-and-the-Will-of-the-Wisps_Horiz_RGB_Key-Art_XboxWire.jpg"
   }
-];
+,
+  {
+    "id": "city-night-waterfront-04",
+    "name": "City and night — Nighttime Urban Reflection",
+    "cat": "city-night",
+    "subcat": "night",
+    "url": "https://images.unsplash.com/photo-1602940659697-ec0ffdafb09d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080"
+  },
+  {
+    "id": "cute-kitten-puppy-friends-04",
+    "name": "Cute Animals — Puppy and Kitten",
+    "cat": "cute",
+    "url": "https://m.netinfo.bg/media/images/32666/32666401/orig-orig-kotka.jpg"
+  },
+  {
+    "id": "landscape-mountain-lake-05",
+    "name": "Landscapes — Forest Mountain Lake",
+    "cat": "landscapes",
+    "url": "https://imagini.ha-ha.ro/imagini/natura/splendoarea_naturii.jpg"
+  },
+  {
+    "id": "games-baldurs-gate-03",
+    "name": "Video Games — Baldur’s Gate III Key Art",
+    "cat": "games",
+    "url": "https://imgheybox.max-c.com/bbs/2023/10/16/4a59eddcc52806ca5cc12fe9716cc5b5/thumb.jpeg"
+  }
+;
 function levelColors(t){const item=LEVEL_GALLERY.find(x=>x.id===t);return item?.colors||["#182d5c","#7353bd"];}
 function renderLevelGallery(){
  const host=$("level-image-gallery");if(!host)return;
