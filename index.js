@@ -9,7 +9,7 @@ const { PermissionsBitField } = require("discord.js");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
 const DISCORD_API = "https://discord.com/api/v10";
 const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
@@ -19,7 +19,9 @@ const guildListCache = new Map();
 const GUILD_CACHE_TTL_MS = 5 * 60 * 1000;
 // Keep Discord 429 cooldowns in memory so repeated browser requests do not
 // amplify a provider rate limit. OAuth authorization codes are single-use.
-let oauthRateLimitUntil = 0;
+const OAUTH_COOLDOWN_FILE = path.join(DATA_DIR, "oauth-rate-limit.json");
+let oauthRateLimitUntil = (() => { try { return Math.max(0, Number(JSON.parse(fs.readFileSync(OAUTH_COOLDOWN_FILE, "utf8")).until) || 0); } catch { return 0; } })();
+function persistOAuthCooldown(until) { const temp = OAUTH_COOLDOWN_FILE + ".tmp"; fs.writeFileSync(temp, JSON.stringify({ until })); fs.renameSync(temp, OAUTH_COOLDOWN_FILE); }
 const oauthCodeRequests = new Map();
 
 for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET"]) {
@@ -311,8 +313,9 @@ app.get("/auth/callback", async (req, res) => {
       oauthError.status = tokenResponse.status;
       oauthError.retryAfter = retryAfter;
       if (tokenResponse.status === 429) {
-        const seconds = Math.max(1, Math.ceil(Number(retryAfter) || 60));
+        const seconds = retryDelaySeconds(tokenResponse, tokenData);
         oauthRateLimitUntil = Date.now() + seconds * 1000;
+        try { persistOAuthCooldown(oauthRateLimitUntil); } catch (persistError) { console.error("Could not persist OAuth cooldown:", persistError.message); }
         // Avoid immediately retrying the same user's guild list after a token
         // exchange rate limit; the provider cooldown applies to this service.
         guildListCache.clear();
@@ -524,6 +527,9 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
         color: /^#[0-9a-fA-F]{6}$/.test(body.goodbyeImageConfig.color || "") ? body.goodbyeImageConfig.color : "#5865F2",
         footer: String(body.goodbyeImageConfig.footer || "").slice(0, 2048),
         footerIcon: String(body.goodbyeImageConfig.footerIcon || "").slice(0, 500),
+        dynamicImageEnabled: body.goodbyeImageConfig.dynamicImageEnabled === true,
+        dynamicImageBackground: String(body.goodbyeImageConfig.dynamicImageBackground || "").slice(0, 500),
+        dynamicImageDesign: body.goodbyeImageConfig.dynamicImageDesign && typeof body.goodbyeImageConfig.dynamicImageDesign === "object" ? body.goodbyeImageConfig.dynamicImageDesign : previous.goodbyeImageConfig?.dynamicImageDesign || {},
         timestamp: body.goodbyeImageConfig.timestamp !== false
       } : previous.goodbyeImageConfig || {}
     } : {}),
@@ -561,7 +567,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
     ...(Object.prototype.hasOwnProperty.call(body, "autorolesEnabled") ? {
       autorolesEnabled: Boolean(body.autorolesEnabled), autoroleIds: Array.isArray(body.autoroleIds) ? body.autoroleIds.map(String).slice(0, 20) : []
     } : {}),
-    ...(Object.prototype.hasOwnProperty.call(body,"leveling")?{leveling:(()=>{const x=body.leveling||{};return {enabled:x.enabled===true,template:["aurora","sunset","midnight","emerald"].includes(x.template)?x.template:"aurora",textColor:/^#[0-9a-fA-F]{6}$/.test(x.textColor||"")?x.textColor:"#ffffff",xpColor:/^#[0-9a-fA-F]{6}$/.test(x.xpColor||"")?x.xpColor:"#7c8cff",xpBgColor:/^#[0-9a-fA-F]{6}$/.test(x.xpBgColor||"")?x.xpBgColor:"#29334a",bgColor:/^#[0-9a-fA-F]{6}$/.test(x.bgColor||"")?x.bgColor:"#182238",font:["Arial","Georgia","Verdana","Trebuchet MS"].includes(x.font)?x.font:"Arial",xpRate:Math.max(.25,Math.min(3,Number(x.xpRate)||1)),cooldown:Math.max(5,Math.min(300,Number(x.cooldown)||60)),message:String(x.message||"").slice(0,1500),channelId:String(x.channelId||""),roleRewards:Array.isArray(x.roleRewards)?x.roleRewards.slice(0,50).map(r=>({roleId:String(r.roleId||""),level:Math.max(1,Math.min(5000,Number(r.level)||1))})).filter(r=>r.roleId):[],stackRoles:x.stackRoles!==false};})()}: {})
+    ...(Object.prototype.hasOwnProperty.call(body, "leveling") ? { leveling: (() => { const x = body.leveling || {}; const hex = (v, d) => /^#[0-9a-fA-F]{6}$/.test(String(v || "")) ? String(v) : d; const ids = v => Array.isArray(v) ? v.map(String).slice(0,100) : []; return { enabled:x.enabled===true, template:["aurora","sunset","midnight","emerald"].includes(x.template)?x.template:"aurora", layout:["classic","left","right"].includes(x.layout)?x.layout:"classic", textColor:hex(x.textColor,"#ffffff"), rankColor:hex(x.rankColor,"#ffffff"), xpColor:hex(x.xpColor,"#7c8cff"), xpBgColor:hex(x.xpBgColor,"#29334a"), bgColor:hex(x.bgColor,"#182238"), font:["Arial","Georgia","Verdana","Trebuchet MS"].includes(x.font)?x.font:"Arial", backgroundImage:String(x.backgroundImage||"").slice(0,500), overlay:["none","dark","light"].includes(x.overlay)?x.overlay:"none", overlayOpacity:Math.max(0,Math.min(100,Number(x.overlayOpacity)||35)), xpRate:Math.max(.25,Math.min(3,Number(x.xpRate)||1)), cooldown:Math.max(5,Math.min(300,Number(x.cooldown)||60)), message:String(x.message||"").slice(0,1500), channelId:String(x.channelId||""), roleRewards:Array.isArray(x.roleRewards)?x.roleRewards.slice(0,50).map(r=>({roleId:String(r.roleId||""),level:Math.max(1,Math.min(5000,Number(r.level)||1))})).filter(r=>r.roleId):[], stackRoles:x.stackRoles!==false, removeRolesOnLevelDown:x.removeRolesOnLevelDown===true, voiceXp:x.voiceXp===true, resetOnLeave:x.resetOnLeave!==false, includeChannels:ids(x.includeChannels), excludeChannels:ids(x.excludeChannels), excludeRoles:ids(x.excludeRoles) }; })() } : {}),
   };
   if (settings.logsEnabled && !settings.logsChannelId) {
     return res.status(400).json({ error: "Choose a logging channel first." });
