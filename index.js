@@ -241,7 +241,7 @@ app.get("/auth/discord", async (req, res, next) => {
 app.get("/auth/invite", requireLogin, async (req, res) => {
   try {
     const guildId = String(req.query.guild_id || "");
-    if (!/^\\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
+    if (!/^\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
     const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
     const guild = userGuilds.find(item => item.id === guildId);
     if (!guild || !canManageGuild(guild)) return res.status(403).send("Manage Server permission is required to add the bot.");
