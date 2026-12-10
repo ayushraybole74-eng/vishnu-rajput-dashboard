@@ -1,6 +1,6 @@
 # Vishnu Rajput Bot — Dashboard starter
 
-This is the first working dashboard foundation: Discord OAuth login, server selection, and a Welcome module. It is deliberately honest about scope: the other sidebar modules are visual placeholders and are not functional yet.
+This repository contains the Vishnu Rajput dashboard service. The Discord bot runs separately in `vishnu-rajput-bot` and receives settings through the authenticated internal API.
 
 ## Requirements
 - Node.js 18.18 or newer
@@ -29,7 +29,9 @@ Copy `.env.example` values into your hosting provider's Environment / Secrets se
 - `DISCORD_CLIENT_ID` = `1576950460055691329`
 - `DISCORD_CLIENT_SECRET` = your OAuth2 client secret
 - `DISCORD_REDIRECT_URI` = exact HTTPS callback URL above
-- `DISCORD_BOT_TOKEN` = your bot token
+- `BOT_SERVICE_URL` = the separate bot service base URL
+- `BOT_SYNC_SECRET` = the same long random secret configured on the bot service
+- `DATA_DIR` = persistent disk mount path (for Render, commonly `/var/data` when a disk is mounted)
 - `SESSION_SECRET` = a long random secret
 - `NODE_ENV` = `production`
 - `PORT` is usually supplied by the host
@@ -58,12 +60,13 @@ Message variables:
 - `{count}` — current member count
 
 ## Important hosting note
-This starter stores settings in `data/settings.json`. On hosts with an ephemeral filesystem, settings can reset on redeploy/restart. Attach a persistent disk or replace this JSON store with a database before relying on it long-term. The default Express session store is also in-memory, so users may need to login again after a restart; use a persistent session store for production.
+The dashboard stores settings, file-backed sessions, and the OAuth cooldown state under `DATA_DIR`. On Render, attach a persistent disk to the dashboard service and set `DATA_DIR` to its exact mount path (for example `/var/data`). Without a persistent disk, settings and sessions can be lost on restart or redeploy. The bot service is separate and must have `DASHBOARD_SYNC_URL` and the same `BOT_SYNC_SECRET` configured.
 
 ## Current feature status
-- Discord OAuth login: implemented
+- Discord OAuth login: implemented (subject to Discord-side rate limits)
+- Dashboard-to-bot authenticated settings sync: implemented
 - Manageable server list: implemented
 - Bot-present check: implemented
 - Welcome settings and test message: implemented
 - Automatic welcome on member join: implemented
-- Goodbye, moderation, AutoMod, logs, tickets, reaction roles, leveling, economy, giveaways, custom commands, analytics: not implemented yet
+- Feature availability depends on the current implementation in `app.js` and the bot event handlers; verify each module in a test server before production use.
