@@ -214,6 +214,12 @@ app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=Stri
 
 app.get("/auth/discord", async (req, res, next) => {
   try {
+    // Avoid creating one-time OAuth codes while this service is in a known provider cooldown.
+    if (oauthRateLimitUntil > Date.now()) {
+      const waitSeconds = Math.ceil((oauthRateLimitUntil - Date.now()) / 1000);
+      res.set("Retry-After", String(waitSeconds));
+      return res.status(429).send("Discord has temporarily rate-limited dashboard login. Please wait " + waitSeconds + " seconds before starting login again.");
+    }
     const state = crypto.randomBytes(24).toString("hex");
     req.session.oauthState = state;
     // Persist state before leaving the dashboard for Discord. This is
@@ -232,17 +238,29 @@ app.get("/auth/discord", async (req, res, next) => {
   }
 });
 
-app.get("/auth/invite", requireLogin, (req, res) => {
-  const guildId = String(req.query.guild_id || "");
-  if (!/^\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
-  const params = new URLSearchParams({
-    client_id: process.env.DISCORD_CLIENT_ID,
-    scope: "bot applications.commands",
-    permissions: "0",
-    guild_id: guildId,
-    disable_guild_select: "true"
-  });
-  res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
+app.get("/auth/invite", requireLogin, async (req, res) => {
+  try {
+    const guildId = String(req.query.guild_id || "");
+    if (!/^\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
+    const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
+    const guild = userGuilds.find(item => item.id === guildId);
+    if (!guild || !canManageGuild(guild)) return res.status(403).send("Manage Server permission is required to add the bot.");
+    const params = new URLSearchParams({
+      client_id: process.env.DISCORD_CLIENT_ID,
+      scope: "bot applications.commands",
+      permissions: "0",
+      guild_id: guildId,
+      disable_guild_select: "true"
+    });
+    res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
+  } catch (error) {
+    if (error.status === 429) {
+      if (error.retryAfterSeconds) res.set("Retry-After", String(error.retryAfterSeconds));
+      return res.status(429).send(error.message);
+    }
+    console.error("Bot invite permission check failed:", error);
+    return res.status(502).send("Could not verify your server permissions. Please try again later.");
+  }
 });
 
 app.get("/auth/callback", async (req, res) => {
@@ -374,20 +392,27 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     }
     // Return every server granted by Discord OAuth so the picker is never
     // blank just because a member lacks Manage Server permission.
-    res.json(userGuilds.map(g => ({
-      id: g.id,
-      name: g.name,
-      icon: g.icon,
-      canManage: canManageGuild(g),
-      botPresent: botMap.has(String(g.id)),
-      botServiceAvailable,
-      settings: getGuildSettings(g.id)
-    })));
+    res.json(userGuilds.map(g => {
+      const canManage = canManageGuild(g);
+      return {
+        id: g.id,
+        name: g.name,
+        icon: g.icon,
+        canManage,
+        botPresent: botMap.has(String(g.id)),
+        botServiceAvailable,
+        settings: canManage ? getGuildSettings(g.id) : null
+      };
+    }));
   } catch (error) {
     console.error("Guild list error:", error);
     const message = /rate-limit/i.test(error.message)
       ? error.message
       : "Could not load your Discord servers. Please log out and login again.";
+    if (error.status === 429 && error.retryAfterSeconds) {
+      res.set("Retry-After", String(error.retryAfterSeconds));
+      return res.status(429).json({ error: message, retryAfter: error.retryAfterSeconds });
+    }
     res.status(502).json({ error: message });
   }
 });
