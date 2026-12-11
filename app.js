@@ -257,7 +257,7 @@ async function openGuildInternal(id){
   ]);
   const results=await Promise.allSettled([
    requestWithDeadline(`/api/guilds/${id}/settings`,12000),
-   requestWithDeadline(`/api/guilds/${id}/channels`,16000),
+   requestWithDeadline(`/api/guilds/${id}/channels`,40000),
    requestWithDeadline(`/api/guilds/${id}/roles`,12000)
   ]);
   const settings=results[0].status==="fulfilled"?results[0].value:{};
