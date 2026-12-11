@@ -36,21 +36,16 @@
 <main class="main">
 <header class="topbar">
  <div class="topbar-left"><div class="breadcrumb">VISHNU RAJBOT <span>/</span> <b id="page-title">Overview</b></div><h1 id="heading-title">Overview</h1></div>
- <div class="topbar-right"><div class="top-server"><span class="top-server-dot"></span><span id="top-server-name">No server selected</span></div><div class="top-guild-picker" id="top-guild-picker"><button type="button" class="top-guild-trigger" id="top-guild-trigger"><span class="top-guild-trigger-icon">▦</span><span id="top-guild-trigger-name">Servers</span><span class="top-guild-chevron">⌄</span></button><div class="top-guild-menu hidden" id="top-guild-menu"><div class="top-guild-menu-title">YOUR SERVERS</div><div id="top-guild-list" class="top-guild-list"></div></div></div><div class="user-area" id="user-area"><span class="login-hint" id="login-mode-hint">Discord sign-in</span></div></div>
+ <div class="topbar-right"><div class="top-server"><span class="top-server-dot"></span><span id="top-server-name">No server selected</span></div><div class="top-guild-picker" id="top-guild-picker"><button type="button" class="top-guild-trigger" id="top-guild-trigger"><span class="top-guild-trigger-icon">▦</span><span id="top-guild-trigger-name">Servers</span><span class="top-guild-chevron">⌄</span></button><div class="top-guild-menu hidden" id="top-guild-menu"><div class="top-guild-menu-title">YOUR SERVERS</div><div id="top-guild-list" class="top-guild-list"></div></div></div><div class="user-area" id="user-area"><a class="login" href="/auth/discord">Login with Discord</a></div></div>
 </header>
 <section id="login-panel" class="login-panel">
  <div class="login-copy">
   <span class="eyebrow">VISHNU RAJBOT / COMMUNITY BOT</span>
   <h2>Welcome to your<br><span>Control Panel.</span></h2>
-  <p id="login-description">Sign in with Discord to view your servers and manage your community settings from one place.</p>
-  <a id="discord-login-button" class="login primary" href="/auth/discord">Login with Discord</a>
-  <form id="temp-login-form" class="temp-login-form hidden">
-   <label class="sr-only" for="temp-dashboard-password">Dashboard password</label>
-   <input id="temp-dashboard-password" type="password" name="password" autocomplete="current-password" minlength="16" maxlength="256" placeholder="Enter dashboard password" required>
-   <button id="server-login-button" class="login primary" type="submit">Open Dashboard</button>
-  </form>
+  <p>Sign in with Discord to view your servers and manage your community settings from one place.</p>
+  <a id="server-login-button" class="login primary" href="/auth/discord">Login with Discord</a>
   <p id="login-status" class="login-disclosure" role="status" aria-live="polite"></p>
-  <p class="login-disclosure" id="login-disclosure-copy">Discord securely handles sign-in authorization. Vishnu Rajbot is an independent third-party service and is not affiliated with Discord Inc.</p>
+  <p class="login-disclosure">Discord securely handles sign-in authorization. Vishnu Rajbot is an independent third-party service and is not affiliated with Discord Inc.</p>
  </div>
  <div class="login-art"><div class="art-logo">VR</div></div>
 </section>
