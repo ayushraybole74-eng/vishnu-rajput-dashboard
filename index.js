@@ -414,7 +414,7 @@ app.post("/auth/logout", (req, res) => {
 });
 app.get("/api/me", (req, res) => {
   res.set("Cache-Control", "no-store");
-  res.json({ user: req.session.user || null });
+  res.json({ user: req.session.user || null, authMode: TEMP_PASSWORD_MODE ? "password" : "discord" });
 });
 
 app.get("/api/guilds", requireLogin, async (req, res) => {
