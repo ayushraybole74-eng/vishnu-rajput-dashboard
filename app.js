@@ -2991,7 +2991,6 @@ const LEVEL_GALLERY=[
   {"id":"level-gallery-498","name":"Blue Pink Orange Gradient","cat":"gradients","url":"https://images.unsplash.com/photo-1667209670827-53739c7a63a5?auto=format&fit=crop&w=2400&q=85"},
   {"id":"level-gallery-499","name":"Teal Purple Gradient Waves","cat":"gradients","url":"https://images.pling.com/img/00/00/49/90/47/2078392/gradient-wallpaper-without-logo.png"},
   {"id":"level-gallery-500","name":"Infosys Teal Purple Abstract Waves","cat":"gradients","url":"https://www.infosys.com/content/dam/infosys-web/en/global-resource/25/enhancing-payer-customer-service-ai.jpg"},
-,
   {"id":"level-gallery-501","name":"Gaming Community Setup","cat":"games","url":"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2400&q=85"},
   {"id":"level-gallery-502","name":"Spring Blossom Garden","cat":"seasons","url":"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2400&q=85"},
   {"id":"level-gallery-503","name":"Spring Cherry Blossoms","cat":"seasons","url":"https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=2400&q=85"},
