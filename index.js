@@ -13,6 +13,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
 const DISCORD_API = "https://discord.com/api/v10";
 const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
+const TEMP_PASSWORD_MODE = Boolean(process.env.TEMP_DASHBOARD_PASSWORD);
 // Cache the OAuth guild list briefly and share in-flight requests. Server selection
 // loads settings and channels together, so both checks must not hit Discord separately.
 const guildListCache = new Map();
@@ -23,12 +24,19 @@ const OAUTH_COOLDOWN_FILE = path.join(DATA_DIR, "oauth-rate-limit.json");
 let oauthRateLimitUntil = (() => { try { return Math.max(0, Number(JSON.parse(fs.readFileSync(OAUTH_COOLDOWN_FILE, "utf8")).until) || 0); } catch { return 0; } })();
 function persistOAuthCooldown(until) { const temp = OAUTH_COOLDOWN_FILE + ".tmp"; fs.writeFileSync(temp, JSON.stringify({ until })); fs.renameSync(temp, OAUTH_COOLDOWN_FILE); }
 const oauthCodeRequests = new Map();
+const passwordLoginAttempts = new Map();
 
-for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET"]) {
+const requiredEnvironment = ["SESSION_SECRET"];
+if (!TEMP_PASSWORD_MODE) requiredEnvironment.push("DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI");
+for (const key of requiredEnvironment) {
   if (!process.env[key]) {
     console.error(`Missing required environment variable: ${key}`);
     process.exit(1);
   }
+}
+if (TEMP_PASSWORD_MODE && process.env.TEMP_DASHBOARD_PASSWORD.length < 16) {
+  console.error("TEMP_DASHBOARD_PASSWORD must contain at least 16 characters.");
+  process.exit(1);
 }
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -95,8 +103,9 @@ function requireBotSecret(req, res, next) {
   next();
 }
 function requireLogin(req, res, next) {
-  if (!req.session.user || !req.session.accessToken) {
-    return res.status(401).json({ error: "Please login with Discord first." });
+  const passwordSession = TEMP_PASSWORD_MODE && req.session.tempPasswordAuth === true;
+  if (!req.session.user || (!passwordSession && !req.session.accessToken)) {
+    return res.status(401).json({ error: "Please sign in to the dashboard first." });
   }
   next();
 }
@@ -212,7 +221,43 @@ app.get("/internal/settings", requireBotSecret, (req, res) => {
 });
 app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^\d{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const all=readSettings(),g=all[guildId]||getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};all[guildId]=g;writeSettings(all);res.json({ok:true});});
 
+app.post("/auth/password", (req, res) => {
+  if (!TEMP_PASSWORD_MODE) return res.status(404).json({ error: "Temporary password login is disabled." });
+  const ip = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  let attempt = passwordLoginAttempts.get(ip);
+  if (attempt && attempt.blockedUntil > now) {
+    const waitSeconds = Math.ceil((attempt.blockedUntil - now) / 1000);
+    res.set("Retry-After", String(waitSeconds));
+    return res.status(429).json({ error: `Too many attempts. Try again in ${waitSeconds} seconds.` });
+  }
+  if (!attempt || now - attempt.windowStart > 15 * 60 * 1000) {
+    attempt = { failures: 0, windowStart: now, blockedUntil: 0 };
+  }
+  if (!safeEqual(req.body?.password, process.env.TEMP_DASHBOARD_PASSWORD)) {
+    attempt.failures += 1;
+    if (attempt.failures >= 8) attempt.blockedUntil = now + 15 * 60 * 1000;
+    passwordLoginAttempts.set(ip, attempt);
+    if (attempt.blockedUntil > now) {
+      res.set("Retry-After", "900");
+      return res.status(429).json({ error: "Too many incorrect passwords. Try again in 15 minutes." });
+    }
+    return res.status(401).json({ error: "Incorrect dashboard password." });
+  }
+  passwordLoginAttempts.delete(ip);
+  req.session.regenerate(error => {
+    if (error) return res.status(500).json({ error: "Could not start a secure dashboard session." });
+    req.session.tempPasswordAuth = true;
+    req.session.user = { id: "temporary-dashboard-admin", username: "Dashboard Admin", avatar: null };
+    req.session.save(saveError => {
+      if (saveError) return res.status(500).json({ error: "Could not save the dashboard session." });
+      res.json({ ok: true, user: req.session.user });
+    });
+  });
+});
+
 app.get("/auth/discord", async (req, res, next) => {
+  if (TEMP_PASSWORD_MODE) return res.status(404).send("Discord OAuth is temporarily disabled.");
   try {
     // Avoid creating one-time OAuth codes while this service is in a known provider cooldown.
     if (oauthRateLimitUntil > Date.now()) {
@@ -239,6 +284,7 @@ app.get("/auth/discord", async (req, res, next) => {
 });
 
 app.get("/auth/invite", requireLogin, async (req, res) => {
+  if (req.session.tempPasswordAuth) return res.status(403).send("Bot invites are unavailable during temporary password login.");
   try {
     const guildId = String(req.query.guild_id || "");
     if (!/^\d{17,20}$/.test(guildId)) return res.status(400).send("Invalid server ID.");
@@ -264,6 +310,7 @@ app.get("/auth/invite", requireLogin, async (req, res) => {
 });
 
 app.get("/auth/callback", async (req, res) => {
+  if (TEMP_PASSWORD_MODE) return res.status(404).send("Discord OAuth is temporarily disabled.");
   try {
     const { code, state } = req.query;
     if (!code || !state || !safeEqual(state, req.session.oauthState)) {
@@ -367,14 +414,28 @@ app.post("/auth/logout", (req, res) => {
 });
 app.get("/api/me", (req, res) => {
   res.set("Cache-Control", "no-store");
-  res.json({ user: req.session.user || null });
+  res.json({ user: req.session.user || null, authMode: TEMP_PASSWORD_MODE ? "password" : "discord" });
 });
 
 app.get("/api/guilds", requireLogin, async (req, res) => {
   res.set("Cache-Control", "no-store");
   try {
-    // Load the user's Discord servers independently from the bot service.
-    // A temporary bot/API outage must not hide the server picker after login.
+    if (req.session.tempPasswordAuth) {
+      const config = botConfig();
+      if (!config) return res.status(503).json({ error: "Bot connection is not configured yet." });
+      const botData = await botRequest(config, "/internal/guilds");
+      const connectedGuilds = Array.isArray(botData.guilds) ? botData.guilds : [];
+      return res.json(connectedGuilds.map(g => ({
+        id: String(g.id),
+        name: String(g.name || "Discord server"),
+        icon: g.icon || null,
+        canManage: true,
+        botPresent: true,
+        botServiceAvailable: true,
+        settings: getGuildSettings(String(g.id))
+      })));
+    }
+    // OAuth mode lists only servers the signed-in Discord user can manage.
     const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
     let botMap = new Map();
     let botServiceAvailable = false;
@@ -421,11 +482,14 @@ async function checkGuildAccess(req, res, next) {
   try {
     const config = botConfig();
     if (!config) return res.status(503).json({ error: "Bot connection is not configured yet." });
-    const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
-    const userGuild = userGuilds.find(g => g.id === req.params.guildId);
-    if (!userGuild || !canManageGuild(userGuild)) {
-      return res.status(403).json({ error: "Manage Server permission is required." });
+    if (!req.session.tempPasswordAuth) {
+      const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
+      const userGuild = userGuilds.find(g => g.id === req.params.guildId);
+      if (!userGuild || !canManageGuild(userGuild)) {
+        return res.status(403).json({ error: "Manage Server permission is required." });
+      }
     }
+    // Temporary password sessions can manage only servers where the bot is installed.
     await botRequest(config, `/internal/guilds/${encodeURIComponent(req.params.guildId)}`);
     req.botConfig = config;
     next();
@@ -632,6 +696,7 @@ app.post("/api/guilds/:guildId/profile", requireLogin, checkGuildAccess, async (
 });
 
 app.post("/api/guilds/:guildId/test-dm-welcome", requireLogin, checkGuildAccess, async (req,res)=>{
+ if(req.session.tempPasswordAuth)return res.status(403).json({error:"Test DM requires Discord OAuth so the dashboard knows which user to message."});
  try{
 const settings=req.body?.settings||{};
 await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/test-dm-welcome`,{method:"POST",body:JSON.stringify({settings,userId:req.session.user.id}),signal:AbortSignal.timeout(12000)});
@@ -639,6 +704,7 @@ res.json({ok:true});
 }catch(error){res.status(502).json({error:error.message||"Could not send test DM."});}
 });
 app.post("/api/guilds/:guildId/test-welcome", requireLogin, checkGuildAccess, async (req, res) => {
+  if(req.session.tempPasswordAuth)return res.status(403).json({error:"Welcome test requires Discord OAuth to identify the test member."});
   try {
     const settings = getGuildSettings(req.params.guildId);
     if (!settings.welcomeChannelId) return res.status(400).json({ error: "Save a welcome channel first." });

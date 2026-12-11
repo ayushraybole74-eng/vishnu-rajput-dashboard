@@ -90,6 +90,20 @@ async function api(url, options={}) {
  if(!response.ok) throw new Error(data.error||"Request failed");
  return data;
 }
+$("temp-login-form")?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const password=$("temp-dashboard-password")?.value||"";
+ const status=$("login-status"),button=$("server-login-button");
+ if(status)status.textContent="Signing in…";
+ if(button)button.disabled=true;
+ try{
+  await api("/auth/password",{method:"POST",body:JSON.stringify({password})});
+  location.reload();
+ }catch(error){
+  if(status)status.textContent=error.message;
+  if(button)button.disabled=false;
+ }
+});
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
@@ -154,11 +168,18 @@ document.addEventListener("click",event=>{
 async function init(){
  try{
   const data=await api("/api/me");
+  const passwordMode=data.authMode==="password";
+  $("temp-login-form")?.classList.toggle("hidden",!passwordMode);
+  $("discord-login-button")?.classList.toggle("hidden",passwordMode);
+  if($("login-description"))$("login-description").textContent=passwordMode?"Enter your temporary dashboard password to manage every server where Vishnu Rajbot is connected.":"Sign in with Discord to view your servers and manage your community settings from one place.";
+  if($("login-disclosure-copy"))$("login-disclosure-copy").textContent=passwordMode?"Temporary admin access is enabled. Keep this password private and share it only with trusted administrators.":"Discord securely handles sign-in authorization. Vishnu Rajbot is an independent third-party service and is not affiliated with Discord Inc.";
+  if($("login-mode-hint"))$("login-mode-hint").textContent=passwordMode?"Temporary password access":"Discord sign-in";
   if(data.user){welcomePreviewAvatarUrl=data.user.avatar||"https://cdn.discordapp.com/embed/avatars/0.png";welcomePreviewUsername=data.user.username||"New Member";}
-  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("server-login-button").classList.remove("hidden");$("guild-grid").innerHTML='<div class="empty">Login with Discord to load your servers.</div>';return;}
+  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("guild-grid").innerHTML=passwordMode?'<div class="empty">Enter the temporary dashboard password to load bot-connected servers.</div>':'<div class="empty">Login with Discord to load your servers.</div>';return;}
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
   showServerSelection();
-  $("server-login-button").classList.add("hidden");
+  $("temp-login-form")?.classList.add("hidden");
+  $("discord-login-button")?.classList.add("hidden");
   $("app-content").classList.remove("hidden");
   $("user-area").innerHTML=`<div class="profile-chip">${data.user.avatar?`<img src="${data.user.avatar}" alt="">`:`<span class="profile-fallback">${escapeHtml(String(data.user.username||"U").slice(0,1).toUpperCase())}</span>`}<span class="profile-name">${escapeHtml(data.user.username)}</span></div><button class="profile-logout" id="logout" type="button" title="Logout">↪</button>`;
   $("logout").addEventListener("click",async()=>{await api("/auth/logout",{method:"POST"});location.reload();});
