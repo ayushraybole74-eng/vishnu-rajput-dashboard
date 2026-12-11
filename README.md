@@ -38,6 +38,9 @@ Copy `.env.example` values into your hosting provider's Environment / Secrets se
 
 Never put real tokens or secrets in GitHub, screenshots, or chat.
 
+## Temporary password login (optional)
+Set `TEMP_DASHBOARD_PASSWORD` to a unique password of at least 16 characters in the dashboard host environment. When this variable is set, the dashboard shows password login instead of Discord OAuth and lists every server where the bot is currently installed. The password is checked server-side, login attempts are throttled, and settings APIs remain session-protected. The password grants access to all bot-connected servers, so share it only with trusted administrators. Test DM and welcome-test actions that require a real signed-in Discord user remain unavailable in this mode. Remove/unset `TEMP_DASHBOARD_PASSWORD` to restore the existing Discord OAuth login; the OAuth implementation is retained.
+
 ## 3. Deploy
 - Upload/push the project files to your GitHub repository.
 - On your Node.js host, connect that repository.
