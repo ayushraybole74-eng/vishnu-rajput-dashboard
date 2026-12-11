@@ -90,6 +90,20 @@ async function api(url, options={}) {
  if(!response.ok) throw new Error(data.error||"Request failed");
  return data;
 }
+$("temp-login-form")?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const password=$("temp-dashboard-password")?.value||"";
+ const status=$("login-status"),button=$("server-login-button");
+ if(status)status.textContent="Signing in…";
+ if(button)button.disabled=true;
+ try{
+  await api("/auth/password",{method:"POST",body:JSON.stringify({password})});
+  location.reload();
+ }catch(error){
+  if(status)status.textContent=error.message;
+  if(button)button.disabled=false;
+ }
+});
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
@@ -155,7 +169,7 @@ async function init(){
  try{
   const data=await api("/api/me");
   if(data.user){welcomePreviewAvatarUrl=data.user.avatar||"https://cdn.discordapp.com/embed/avatars/0.png";welcomePreviewUsername=data.user.username||"New Member";}
-  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("server-login-button").classList.remove("hidden");$("guild-grid").innerHTML='<div class="empty">Login with Discord to load your servers.</div>';return;}
+  if(!data.user){document.body.classList.add("logged-out");document.body.classList.remove("logged-in");$("app-content").classList.add("hidden");$("server-login-button").classList.remove("hidden");$("guild-grid").innerHTML='<div class="empty">Enter the temporary dashboard password to load bot-connected servers.</div>';return;}
   document.body.classList.remove("logged-out");document.body.classList.add("logged-in");
   showServerSelection();
   $("server-login-button").classList.add("hidden");
