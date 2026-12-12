@@ -726,6 +726,30 @@ $("save-automod").addEventListener("click",async()=>{
  try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify(settings)});$("automod-status").textContent="Auto Moderation settings saved.";}catch(e){$("automod-status").textContent=e.message;}
 });
 $("save-goodbye").addEventListener("click",async()=>{if(!selectedGuild)return;$("goodbye-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({goodbyeEnabled:$("goodbye-enabled").checked,goodbyeChannelId:$("goodbye-channel").value,goodbyeMessage:$("goodbye-message").value,goodbyeEmbed:$("goodbye-embed").checked,goodbyeImageConfig:{image:$("goodbye-image").value,thumbnail:$("goodbye-thumbnail").value,color:$("goodbye-color").value,footer:$("goodbye-footer").value,footerIcon:$("goodbye-footer-icon").value,timestamp:true,dynamicImageEnabled:$("goodbye-dynamic-enabled").checked,dynamicImageBackground:$("goodbye-dynamic-background").value,dynamicImageDesign:readGoodbyeDesign()}})});$("goodbye-status").textContent="Goodbye settings saved.";}catch(e){$("goodbye-status").textContent=e.message;}});
+
+$("test-goodbye")?.addEventListener("click",async()=>{
+ if(!selectedGuild)return;
+ const status=$("goodbye-status");status.textContent="Sending test…";
+ try{
+  await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({
+   goodbyeEnabled:$("goodbye-enabled").checked,
+   goodbyeChannelId:$("goodbye-channel").value,
+   goodbyeMessage:$("goodbye-message").value,
+   goodbyeEmbed:$("goodbye-embed").checked,
+   goodbyeImageConfig:{
+    image:$("goodbye-image").value,thumbnail:$("goodbye-thumbnail").value,
+    color:$("goodbye-color").value,footer:$("goodbye-footer").value,
+    footerIcon:$("goodbye-footer-icon").value,timestamp:true,
+    dynamicImageEnabled:$("goodbye-dynamic-enabled").checked,
+    dynamicImageBackground:$("goodbye-dynamic-background").value,
+    dynamicImageDesign:readGoodbyeDesign()
+   }
+  })});
+  await api(`/api/guilds/${selectedGuild.id}/test-goodbye`,{method:"POST"});
+  status.textContent="Goodbye test sent.";
+ }catch(e){status.textContent=e.message;}
+});
+
 $("save-autoroles").addEventListener("click",async()=>{if(!selectedGuild)return;$("autoroles-status").textContent="Saving…";try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({autorolesEnabled:$("autoroles-enabled").checked,autoroleIds:[...selectedAutoRoleIds]})});$("autoroles-status").textContent="Auto Roles settings saved.";}catch(e){$("autoroles-status").textContent=e.message;}});
 
 function readGoodbyeDesign(){const v=readVisualStyle("goodbye-style");const x=id=>alignmentX($(id)?.value||"center");return {showAvatar:$("goodbye-show-avatar")?.checked!==false,showUsername:$("goodbye-show-username")?.checked!==false,showWelcomeText:$("goodbye-show-welcome-text")?.checked!==false,showMemberCount:$("goodbye-show-member-count")?.checked!==false,avatarX:x("goodbye-align-avatar"),avatarY:29,usernameX:x("goodbye-align-username"),usernameY:53,welcomeX:x("goodbye-align-welcome"),welcomeY:69,memberCountX:x("goodbye-align-member-count"),memberCountY:84,...v};}
