@@ -647,7 +647,7 @@ app.post("/api/guilds/:guildId/test-welcome", requireLogin, checkGuildAccess, as
     await botRequest(req.botConfig, `/internal/guilds/${encodeURIComponent(req.params.guildId)}/test-welcome`, {
       method: "POST",
       body: JSON.stringify({ settings, userId: req.session.user.id }),
-      signal: AbortSignal.timeout(90000)
+      signal: AbortSignal.timeout(10000)
     });
     res.json({ ok: true });
   } catch (error) {
