@@ -642,9 +642,12 @@ app.post("/api/guilds/:guildId/test-welcome", requireLogin, checkGuildAccess, as
   try {
     const settings = getGuildSettings(req.params.guildId);
     if (!settings.welcomeChannelId) return res.status(400).json({ error: "Save a welcome channel first." });
+    // Welcome tests can render a full dynamic image before sending. Give this
+    // one operation a longer deadline instead of the generic 15-second API limit.
     await botRequest(req.botConfig, `/internal/guilds/${encodeURIComponent(req.params.guildId)}/test-welcome`, {
       method: "POST",
-      body: JSON.stringify({ settings, userId: req.session.user.id })
+      body: JSON.stringify({ settings, userId: req.session.user.id }),
+      signal: AbortSignal.timeout(90000)
     });
     res.json({ ok: true });
   } catch (error) {
