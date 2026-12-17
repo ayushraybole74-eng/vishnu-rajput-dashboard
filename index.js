@@ -219,7 +219,7 @@ app.post("/internal/leveling/xp",requireBotSecret,async(req,res)=>{const guildId
 
 app.get("/auth/discord", async (req, res, next) => {
   try {
-    if (!process.env.DISCORD_CLIENT_ID || !process.env.DISCORD_REDIRECT_URI || !process.env.SESSION_SECRET) return res.status(503).send("Discord OAuth is not configured for this Vercel preview yet.");
+    if (!process.env.DISCORD_CLIENT_ID || !process.env.DISCORD_CLIENT_SECRET || !process.env.DISCORD_REDIRECT_URI || !process.env.SESSION_SECRET) return res.status(503).send("Discord OAuth is not fully configured for this Vercel preview yet.");
     // Avoid creating one-time OAuth codes while this service is in a known provider cooldown.
     if (await getOAuthCooldown() > Date.now()) {
       const waitSeconds = Math.ceil((oauthRateLimitUntil - Date.now()) / 1000);
