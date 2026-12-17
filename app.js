@@ -460,7 +460,7 @@ function renderKoyaStyleImagePreview(prefix,kind){
  place(count,"count",d.showMemberCount,"memberCount");
  if(avatar){
   avatar.src=welcomePreviewAvatarUrl;avatar.style.width=layout==="text"?"clamp(76px,20%,132px)":"clamp(76px,20%,136px)";
-  avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";
+  avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";avatar.style.display="block";avatar.style.boxSizing="border-box";
   avatar.style.borderRadius=d.avatarShape==="square"?"0":d.avatarShape==="rounded"?"20%":"50%";
   avatar.style.border="3px solid "+(d.avatarRingColor||"#ffffff");avatar.style.boxShadow="0 4px 18px rgba(0,0,0,.45)";
  }
