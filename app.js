@@ -422,7 +422,7 @@ function renderKoyaStyleImagePreview(prefix,kind){
  const bg=($(prefix+"-dynamic-background")?.value||"").trim(),safeBg=/^https?:/i.test(bg);
  const d=kind==="welcome"?readDynamicDesign():readGoodbyeDesign();
  const opacity=Math.max(0,Math.min(100,Number(d.overlayOpacity??42)))/100,overlay=d.overlayColor||"#080c1c";
- panel.style.aspectRatio="16 / 9";panel.style.minHeight="0";panel.style.width="100%";panel.style.padding="0";
+ panel.style.aspectRatio="16 / 9";panel.style.minHeight="0";panel.style.width="100%";panel.style.padding="0";panel.style.containerType="inline-size";
  panel.style.backgroundColor=d.backgroundColor||"#243c63";
  panel.style.backgroundImage=safeBg
   ?"linear-gradient("+overlayHexToRgba(overlay,opacity)+","+overlayHexToRgba(overlay,Math.max(0,opacity*.38))+"),url("+JSON.stringify(bg)+")"
