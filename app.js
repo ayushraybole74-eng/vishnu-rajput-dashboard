@@ -332,7 +332,6 @@ async function openGuildInternal(id){
   $("autoroles-enabled").checked=!!settings.autorolesEnabled;
   const autoRoleStatus=$("autoroles-status");
   if(autoRoleStatus){
-   const assignable=autoRoleCatalog.filter(role=>Number(role.position||0)<Number(selectedGuild.botHighestRolePosition||0)).length;
    autoRoleStatus.textContent=autoRoleCatalog.length
     ? "Loaded "+autoRoleCatalog.length+" roles. Select roles and save. The bot role must be above each selected role and have Manage Roles permission."
     : "No assignable roles were returned. Check the bot role permissions and hierarchy.";
