@@ -687,7 +687,7 @@ app.post("/api/guilds/:guildId/test-level-card", requireLogin, checkGuildAccess,
   const leveling=req.body?.leveling||{};
   if(!leveling.channelId)return res.status(400).json({error:"Choose a Level Up announcement channel first."});
   const userId=String(req.session.user?.id||"");
-  if(!/^\\d{17,20}$/.test(userId))return res.status(401).json({error:"Your Discord session expired. Log in again and retry."});
+  if(!/^[0-9]{17,20}$/.test(userId))return res.status(401).json({error:"Your Discord session expired. Log in again and retry."});
   await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-level-card",{method:"POST",body:JSON.stringify({leveling,userId}),signal:AbortSignal.timeout(30000)});
   res.json({ok:true});
  }catch(e){res.status(502).json({error:e.message||"Could not send rank-card test."});}
