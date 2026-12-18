@@ -460,14 +460,14 @@ function renderKoyaStyleImagePreview(prefix,kind){
  place(heading,"welcome",d.showWelcomeText);
  place(count,"count",d.showMemberCount,"memberCount");
  if(avatar){
-  avatar.src=welcomePreviewAvatarUrl;avatar.style.width=layout==="text"?"clamp(76px,20%,132px)":"clamp(76px,20%,136px)";
+  avatar.src=welcomePreviewAvatarUrl;avatar.style.width="20cqw";
   avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";avatar.style.display="block";avatar.style.boxSizing="border-box";
   avatar.style.borderRadius=d.avatarShape==="square"?"0":d.avatarShape==="rounded"?"20%":"50%";
-  avatar.style.border="3px solid "+(d.avatarRingColor||"#ffffff");avatar.style.boxShadow="0 4px 18px rgba(0,0,0,.45)";
+  avatar.style.border=(0.9)+"cqw solid "+(d.avatarRingColor||"#ffffff");avatar.style.boxShadow="0 .21cqw .94cqw rgba(0,0,0,.45)";
  }
- if(username){username.textContent=welcomePreviewUsername||"NewMember";username.style.fontFamily=d.fontFamily||"Anton";username.style.fontWeight="900";username.style.fontSize="clamp(18px,4.2vw,32px)";username.style.lineHeight="1";username.style.letterSpacing=".015em";username.style.textTransform="uppercase";username.style.textShadow="0 3px 8px rgba(0,0,0,.55)";username.style.color=d.usernameColor||"#ffffff";}
- if(heading){heading.textContent=d.headingText||(kind==="welcome"?"WELCOME TO THE SERVER":"GOODBYE FROM THE SERVER");heading.style.fontFamily=d.fontFamily||"Anton";heading.style.fontWeight="900";heading.style.fontSize="clamp(22px,5.4vw,42px)";heading.style.lineHeight="1";heading.style.letterSpacing=".005em";heading.style.textTransform="uppercase";heading.style.textShadow="0 3px 10px rgba(0,0,0,.6)";heading.style.color=d.titleColor||"#ffd166";}
- if(count){count.textContent=kind==="welcome"?"MEMBER #"+(selectedGuild?.memberCount||1):"MEMBER LEFT";count.style.fontFamily=d.fontFamily||"Anton";count.style.fontWeight="800";count.style.fontSize="clamp(13px,2.8vw,21px)";count.style.lineHeight="1";count.style.letterSpacing=".04em";count.style.textTransform="uppercase";count.style.textShadow="0 2px 8px rgba(0,0,0,.55)";count.style.color=d.messageColor||"#ffd166";}
+ if(username){username.textContent=welcomePreviewUsername||"NewMember";username.style.fontFamily=d.fontFamily||"Anton";username.style.fontWeight="900";username.style.fontSize="4.2cqw";username.style.lineHeight="1";username.style.letterSpacing=".015em";username.style.textTransform="uppercase";username.style.textShadow="0 .16cqw .42cqw rgba(0,0,0,.55)";username.style.color=d.usernameColor||"#ffffff";}
+ if(heading){heading.textContent=d.headingText||(kind==="welcome"?"WELCOME TO THE SERVER":"GOODBYE FROM THE SERVER");heading.style.fontFamily=d.fontFamily||"Anton";heading.style.fontWeight="900";heading.style.fontSize="5.333cqw";heading.style.lineHeight="1";heading.style.letterSpacing=".005em";heading.style.textTransform="uppercase";heading.style.textShadow="0 .16cqw .52cqw rgba(0,0,0,.6)";heading.style.color=d.titleColor||"#ffffff";}
+ if(count){count.textContent=kind==="welcome"?"MEMBER #"+(selectedGuild?.memberCount||1):"MEMBER LEFT";count.style.fontFamily=d.fontFamily||"Anton";count.style.fontWeight="800";count.style.fontSize="2.8cqw";count.style.lineHeight="1";count.style.letterSpacing=".04em";count.style.textTransform="uppercase";count.style.textShadow="0 .1cqw .42cqw rgba(0,0,0,.55)";count.style.color=d.messageColor||"#ffffff";}
 }
 function overlayHexToRgba(hex,alpha){const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||"");return m?"rgba("+parseInt(m[1],16)+","+parseInt(m[2],16)+","+parseInt(m[3],16)+","+alpha+")":"rgba(8,12,28,"+alpha+")";}
 function updateDynamicImagePreview(){renderKoyaStyleImagePreview("welcome","welcome");}
