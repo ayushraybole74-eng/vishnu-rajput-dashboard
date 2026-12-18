@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="M_gkwKtdYDQqcGRBpmG5ANkdgfUT9a52LwNztsjBqqc" />
+<meta name="theme-color" content="#0d1320"><title>Vishnu Rajput • Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=56">
+</head>
+<body class="logged-out">
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">VR</span><span class="brand-copy"><b>VISHNU RAJBOT</b><small>COMMUNITY BOT</small></span></a>
+  <button class="nav active" data-page="overview"><i>⌂</i><span>Home</span></button>
+  <button class="nav" data-page="general"><i>⚙</i><span>General Settings</span></button>
+  <button class="nav" data-page="commands"><i>▣</i><span>Commands</span></button>
+  <button class="nav" data-page="messages"><i>▤</i><span>Messages</span></button>
+  <button class="nav" data-page="botprofile"><i>✦</i><span>Server Bot Profile</span></button>
+  <button class="nav" data-page="branding"><i>✧</i><span>Custom Branding</span></button>
+  <div class="side-label">CUSTOMIZATIONS</div>
+  <div class="side-label">MODULES</div>
+  <button class="nav" data-page="automod"><i>◈</i><span>Auto Moderation</span></button>
+  <button class="nav" data-page="moderation"><i>◆</i><span>Moderation</span></button>
+  <button class="nav" data-page="social"><i>♧</i><span>Social Notifications</span></button>
+  <button class="nav" data-page="joinroles"><i>♟</i><span>Join Roles</span></button>
+  <button class="nav" data-page="reactionroles"><i>◎</i><span>Reaction Roles</span></button>
+  <button class="nav" data-page="welcome"><i>✋</i><span>Welcome Messages</span></button>
+  <button class="nav" data-page="goodbye"><i>↗</i><span>Goodbye Messages</span></button>
+  <button class="nav" data-page="autoroles"><i>♙</i><span>Auto Roles</span></button>
+  <button class="nav" data-page="roleconnections"><i>↔</i><span>Role Connections</span></button>
+  <button class="nav" data-page="logs"><i>▤</i><span>Logging</span></button>
+  <button class="nav" data-page="leveling"><i>✧</i><span>Leveling</span></button>
+  <div class="sidebar-bottom"><span class="online-dot"></span><span>Bot connection active</span><small>VISHNU RAJBOT</small></div>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div class="topbar-left"><div class="breadcrumb">VISHNU RAJBOT <span>/</span> <b id="page-title">Overview</b></div><h1 id="heading-title">Overview</h1></div>
+ <div class="topbar-right"><div class="top-server"><span class="top-server-dot"></span><span id="top-server-name">No server selected</span></div><div class="top-guild-picker" id="top-guild-picker"><button type="button" class="top-guild-trigger" id="top-guild-trigger"><span class="top-guild-trigger-icon">▦</span><span id="top-guild-trigger-name">Servers</span><span class="top-guild-chevron">⌄</span></button><div class="top-guild-menu hidden" id="top-guild-menu"><div class="top-guild-menu-title">YOUR SERVERS</div><div id="top-guild-list" class="top-guild-list"></div></div></div><div class="user-area" id="user-area"><a class="login" href="/auth/discord">Login with Discord</a></div></div>
+</header>
+<section id="login-panel" class="login-panel">
+ <div class="login-copy">
+  <span class="eyebrow">VISHNU RAJBOT / COMMUNITY BOT</span>
+  <h2>Welcome to your<br><span>Control Panel.</span></h2>
+  <p>Sign in with Discord to view your servers and manage your community settings from one place.</p>
+  <a id="server-login-button" class="login primary" href="/auth/discord">Login with Discord</a>
+  <p id="login-status" class="login-disclosure" role="status" aria-live="polite"></p>
+  <p class="login-disclosure">Discord securely handles sign-in authorization. Vishnu Rajbot is an independent third-party service and is not affiliated with Discord Inc.</p>
+ </div>
+ <div class="login-art"><div class="art-logo">VR</div></div>
+</section>
+<section id="app-content" class="hidden">
+ <section id="server-access-panel" class="server-access-panel">
+  <div class="server-access-heading"><div><span class="eyebrow">VISHNU RAJBOT / SERVER ACCESS</span><h2>Your Discord servers</h2><p>Select a server card to open its dashboard and settings.</p></div><button class="ghost" id="refresh-servers-select" type="button">↻ Refresh servers</button></div>
+  <div class="server-access-list"><div id="guild-grid" class="guild-grid"><div class="loading">Loading your servers…</div></div></div>
+ </section>
+ <div id="overview-page">
+  <div class="page-intro"><div><div class="eyebrow">CONTROL CENTER</div><h2>Manage your community</h2><p>Choose a server to configure your Vishnu Rajbot modules.</p></div><button class="ghost" id="refresh">↻ Refresh servers</button></div>
+  <section class="dashboard-welcome">
+   <div class="dashboard-welcome-copy"><span class="eyebrow">VISHNU RAJBOT / CONTROL PANEL</span><h2>Welcome back<span>.</span></h2><p>Your community settings, all in one place. Select a server below to open its modules.</p></div>
+   <div class="dashboard-welcome-mark"><span>VR</span><small>CONTROL CENTER</small></div>
+  </section>
+  <div class="stats-grid">
+   <article class="stat-card"><span class="stat-icon">▦</span><div><small>YOUR SERVERS</small><b id="server-count">—</b><p>Servers you can manage</p></div></article>
+   <article class="stat-card"><span class="stat-icon green">●</span><div><small>BOT STATUS</small><b class="live-text">Online</b><p>Connection to Discord</p></div></article>
+   <article class="stat-card"><span class="stat-icon purple">✧</span><div><small>AVAILABLE MODULES</small><b>09</b><p>Community tools</p></div></article>
+  </div>
+
+ </div>
+ <div id="welcome-page" class="page-panel hidden">
+  <div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / WELCOME</div><h2>Welcome messages</h2><p>Configure the message sent when someone joins your server.</p></div><div class="actions"><button class="ghost" id="back">← All servers</button></div></div>
+  <div class="welcome-layout">
+   <div class="module-card">
+    <div class="module-title"><span class="module-icon">✦</span><div><h3>Welcome module</h3><p>Server: <b id="selected-name">your server</b></p></div><label class="switch"><input type="checkbox" id="welcome-enabled"><span></span></label></div>
+    <div class="field"><label for="welcome-channel">SEND TO CHANNEL</label><select id="welcome-channel"><option value="">Choose a text channel</option></select></div>
+    <div class="field"><label for="welcome-message">MESSAGE CONTENT</label><textarea id="welcome-message" rows="8" maxlength="1800">Welcome ${usermention} to **${guildname}**! You are member #${guildmembercount}.</textarea><small>Use the Variables panel to insert live member and server details. ${variable} and legacy {variable} formats are supported.</small></div>
+    <section class="welcome-variable-panel"><div class="welcome-builder-heading"><div><h3>Variables</h3><p>Click a variable to insert it at the cursor.</p></div><input id="welcome-variable-search" type="search" placeholder="Search variables…"></div><div id="welcome-variable-list" class="welcome-variable-list"></div></section>
+    <label class="check-row"><input type="checkbox" id="welcome-embed" checked><span>Send as an embed</span></label>
+    <section class="welcome-embed-builder"><div class="welcome-builder-heading"><div><h3>Embed Builder</h3><p>Use variables in every text or image URL field. Direct GIF URLs are supported.</p></div></div><div class="welcome-embed-grid">
+      <div class="field"><label for="welcome-author">AUTHOR NAME</label><input id="welcome-author" maxlength="256" placeholder="Welcome, ${username}!"></div>
+      <div class="field"><label for="welcome-author-icon">AUTHOR ICON URL</label><input id="welcome-author-icon" placeholder="${useravatar}"></div>
+      <div class="field"><label for="welcome-title">EMBED TITLE</label><input id="welcome-title" maxlength="256" placeholder="Welcome to ${guildname}"></div>
+      <div class="field"><label for="welcome-color">EMBED COLOR</label><input id="welcome-color" type="color" value="#5865F2"></div>
+      <div class="field"><label for="welcome-thumbnail">THUMBNAIL URL</label><input id="welcome-thumbnail" placeholder="${useravatar}"></div>
+      <div class="field"><label for="welcome-image">MAIN IMAGE / GIF URL</label><input id="welcome-image" placeholder="https://example.com/welcome.gif"></div>
+      <label class="koya-image-toggle welcome-dynamic-toggle"><span class="koya-image-toggle-copy"><b>Image</b><small>Enable or disable the welcome background image</small></span><input type="checkbox" id="welcome-dynamic-enabled"><span class="koya-toggle-track"></span></label>
+      <div class="field"><label for="welcome-dynamic-background">DYNAMIC IMAGE BACKGROUND URL</label><input id="welcome-dynamic-background" placeholder="Choose a gallery background, or paste a custom URL"><small>Select a background for the generated welcome image. Member details are added automatically.</small></div><section class="shared-image-gallery koya-gallery-launcher" id="welcome-image-gallery" aria-label="Dynamic welcome background gallery"></section>
+      <div class="simple-image-layers">
+       <div class="simple-layer-row"><label><input type="checkbox" id="dynamic-show-avatar" checked> User Avatar</label><select id="dynamic-align-avatar"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+       <div class="simple-layer-row"><label><input type="checkbox" id="dynamic-show-username" checked> Username</label><select id="dynamic-align-username"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+       <div class="simple-layer-row"><label><input type="checkbox" id="dynamic-show-welcome-text" checked> Welcome Text</label><select id="dynamic-align-welcome"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+       <div class="simple-layer-row"><label><input type="checkbox" id="dynamic-show-member-count" checked> Member Count</label><select id="dynamic-align-member-count"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+      </div>
+
+<section class="video-style-editor">
+ <div class="welcome-builder-heading"><div><h3>Welcome Image Editor</h3><p>Customize the background, layout, avatar and text. Preview updates as you edit.</p></div></div>
+ <div class="video-style-grid">
+  <div class="field koya-layout-field"><label>LAYOUT</label><div class="koya-layout-buttons" data-koya-layout-for="welcome-style-layout"><button type="button" data-koya-layout="classic" class="active">Classic</button><button type="button" data-koya-layout="left">Left</button><button type="button" data-koya-layout="right">Right</button></div><select id="welcome-style-layout" class="koya-native-layout"><option value="classic">Classic</option><option value="text">Text focused</option><option value="left">Avatar left</option><option value="right">Avatar right</option></select></div>
+  <div class="field"><label>FONT FAMILY</label><input id="welcome-style-font-search" type="search" placeholder="Search fonts…" autocomplete="off"><select id="welcome-style-font-family"><optgroup label="Modern & Clean"><option value="Poppins">Poppins</option><option value="Montserrat">Montserrat</option><option value="Roboto">Roboto</option><option value="Open Sans">Open Sans</option><option value="Lato">Lato</option><option value="Nunito">Nunito</option><option value="Nunito Sans">Nunito Sans</option><option value="Raleway">Raleway</option><option value="Inter">Inter</option><option value="DM Sans">DM Sans</option><option value="Manrope">Manrope</option><option value="Work Sans">Work Sans</option><option value="Ubuntu">Ubuntu</option><option value="Rubik">Rubik</option><option value="Barlow">Barlow</option><option value="Barlow Condensed">Barlow Condensed</option><option value="Oswald">Oswald</option><option value="Roboto Condensed">Roboto Condensed</option></optgroup><optgroup label="Serif & Editorial"><option value="Roboto Slab">Roboto Slab</option><option value="Merriweather">Merriweather</option><option value="Playfair Display">Playfair Display</option><option value="Lora">Lora</option><option value="PT Sans">PT Sans</option><option value="PT Serif">PT Serif</option><option value="Source Sans 3">Source Sans 3</option><option value="Source Serif 4">Source Serif 4</option><option value="Noto Sans">Noto Sans</option><option value="Noto Serif">Noto Serif</option><option value="Fira Sans">Fira Sans</option><option value="Fira Code">Fira Code</option><option value="JetBrains Mono">JetBrains Mono</option><option value="Space Grotesk">Space Grotesk</option><option value="Space Mono">Space Mono</option><option value="Rajdhani">Rajdhani</option></optgroup><optgroup label="Stylish & Display"><option value="Exo 2">Exo 2</option><option value="Orbitron">Orbitron</option><option value="Audiowide">Audiowide</option><option value="Michroma">Michroma</option><option value="Bebas Neue">Bebas Neue</option><option value="Anton" selected>Anton</option><option value="Bangers">Bangers</option><option value="Bungee">Bungee</option><option value="Righteous">Righteous</option><option value="Black Ops One">Black Ops One</option><option value="Press Start 2P">Press Start 2P</option><option value="Creepster">Creepster</option><option value="Monoton">Monoton</option><option value="Lobster">Lobster</option><option value="Pacifico">Pacifico</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Satisfy">Satisfy</option><option value="Caveat">Caveat</option><option value="Permanent Marker">Permanent Marker</option><option value="Shadows Into Light">Shadows Into Light</option><option value="Amatic SC">Amatic SC</option><option value="Special Elite">Special Elite</option><option value="Cinzel">Cinzel</option><option value="Bodoni Moda">Bodoni Moda</option><option value="Abril Fatface">Abril Fatface</option><option value="Fjalla One">Fjalla One</option><option value="Teko">Teko</option><option value="Archivo Black">Archivo Black</option><option value="Chakra Petch">Chakra Petch</option><option value="Comfortaa">Comfortaa</option><option value="Quicksand">Quicksand</option><option value="M PLUS Rounded 1c">M PLUS Rounded 1c</option></optgroup><optgroup label="Classic & System"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Courier New">Courier New</option><option value="Impact">Impact</option><option value="system-ui">system-ui</option></optgroup></select></div>
+  <div class="field"><label>AVATAR SHAPE</label><select id="welcome-style-avatar-shape"><option value="circle">Circle</option><option value="square">Square</option><option value="rounded">Rounded square</option></select></div>
+  <div class="field"><label>POSITION IN MESSAGE</label><select id="welcome-style-output-mode"><option value="automatic">Automatic</option><option value="attachment">Attachment</option><option value="embed">In an embed</option></select></div>
+  <div class="field"><label>BACKGROUND COLOUR</label><input id="welcome-style-background-color" type="color" value="#243c63"></div>
+  <div class="field"><label>OVERLAY COLOUR</label><input id="welcome-style-overlay-color" type="color" value="#080c1c"></div>
+  <div class="field video-style-range"><label>OVERLAY OPACITY <output id="welcome-style-overlay-opacity-value">42%</output></label><input id="welcome-style-overlay-opacity" type="range" min="0" max="85" value="42"></div>
+  <div class="field"><label>TITLE COLOUR</label><input id="welcome-style-title-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>USERNAME COLOUR</label><input id="welcome-style-username-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>MESSAGE COLOUR</label><input id="welcome-style-message-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>AVATAR RING COLOUR</label><input id="welcome-style-avatar-ring-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>MESSAGE HEADING</label><input id="welcome-style-heading-text" maxlength="100" placeholder="WELCOME TO THE SERVER"></div>
+ </div>
+</section>
+      <div class="field"><label for="welcome-footer">FOOTER TEXT</label><input id="welcome-footer" maxlength="2048" placeholder="${guildname} • Member #${guildmembercount}"></div>
+      <div class="field"><label for="welcome-footer-icon">FOOTER ICON URL</label><input id="welcome-footer-icon" placeholder="${guildicon}"></div>
+     </div><label class="check-row"><input type="checkbox" id="welcome-timestamp" checked><span>Show timestamp</span></label></section>
+    <div class="actions"><button class="primary" id="save-welcome">Save changes</button><button class="ghost" id="test-welcome">Send test</button><button class="ghost" id="reset-welcome" type="button">Reset editor</button><span id="save-status" class="status"></span></div>
+   </div>
+   <aside class="preview-card"><div class="preview-head"><span>LIVE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Today at 12:00</small></div><div class="preview-embed" id="welcome-preview-embed">
+ <div class="preview-embed-author-row" id="welcome-preview-author-row"><img id="welcome-preview-author-icon" class="hidden" alt=""><span id="welcome-preview-author"></span></div>
+ <div class="preview-embed-main"><div class="preview-embed-copy"><strong id="welcome-preview-title" class="hidden"></strong><p id="welcome-preview-text">Welcome @NewMember to your server! You are member #1.</p></div><img id="welcome-preview-thumbnail" class="preview-embed-thumbnail hidden" alt=""></div>
+ <img id="welcome-preview-image" class="preview-embed-image hidden" alt="Embed image preview">
+ <div class="preview-footer-row"><img id="welcome-preview-footer-icon" class="hidden" alt=""><span class="preview-footer" id="welcome-preview-footer">Vishnu Rajbot • Welcome</span><span id="welcome-preview-timestamp" class="preview-timestamp">Today at 12:00</span></div>
+</div>
+<div id="welcome-preview-plain" class="preview-plain hidden"></div><div id="welcome-dynamic-preview" class="dynamic-image-preview hidden"><div class="dynamic-preview-shade"></div><div class="dynamic-preview-content"><img class="dynamic-preview-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sample member avatar"><div class="dynamic-preview-name">Username</div><div class="dynamic-preview-welcome">WELCOME TO THE SERVER</div><div class="dynamic-preview-count">MEMBER #1</div></div><span class="dynamic-preview-label">DYNAMIC IMAGE PREVIEW</span></div></div></div><p class="preview-note">Preview is illustrative. Actual Discord formatting is applied when the bot sends the message.</p></aside>
+  </div>
+  <div class="note"><b>Required permissions</b><p>Give the bot View Channel, Send Messages and Embed Links in the selected channel. Server Members Intent must be enabled in the Discord Developer Portal.</p></div>
+ <section class="module-card dm-welcome-card">
+ <div class="module-title"><span class="module-icon">✉</span><div><h3>DM Welcome</h3><p>Send a private welcome message when a member joins.</p></div><label class="switch"><input type="checkbox" id="dm-welcome-enabled"><span></span></label></div>
+ <div class="field"><label for="dm-welcome-message">DIRECT MESSAGE</label><textarea id="dm-welcome-message" rows="5" maxlength="1800">Welcome to ${guildname}, ${username}!</textarea></div>
+ <label class="check-row"><input type="checkbox" id="dm-welcome-embed" checked><span>Send as an embed</span></label>
+ <section class="dm-koya-image-editor">
+  <h3>Dynamic DM Image</h3><p class="preview-note">Koya-style member card with avatar, username and welcome text.</p>
+  <label class="koya-image-toggle"><span class="koya-image-toggle-copy"><b>Use image card in DM</b><small>Background image + member details</small></span><input type="checkbox" id="dm-welcome-dynamic-enabled"><span class="koya-toggle-track"></span></label>
+  <div class="field"><label for="dm-welcome-dynamic-background">BACKGROUND IMAGE URL</label><input id="dm-welcome-dynamic-background" placeholder="Paste background image URL"></div>
+  <div class="dm-image-controls">
+   <div class="field"><label for="dm-welcome-layout">LAYOUT</label><select id="dm-welcome-layout"><option value="classic">Classic / Center</option><option value="left">Avatar Left</option><option value="right">Avatar Right</option><option value="text">Text only</option></select></div>
+   <div class="field"><label for="dm-welcome-font">FONT</label><select id="dm-welcome-font"><option value="gg sans">Discord / gg sans style</option><option value="Arial">Arial</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Verdana">Verdana</option><option value="Georgia">Georgia</option><option value="Impact">Impact</option></select></div>
+   <div class="field"><label for="dm-welcome-heading">IMAGE HEADING</label><input id="dm-welcome-heading" value="WELCOME TO THE SERVER" maxlength="100"></div>
+   <label class="check-row"><input id="dm-welcome-show-avatar" type="checkbox" checked><span>Show avatar</span></label>
+   <label class="check-row"><input id="dm-welcome-show-username" type="checkbox" checked><span>Show username</span></label>
+   <label class="check-row"><input id="dm-welcome-show-heading" type="checkbox" checked><span>Show welcome text</span></label>
+   <label class="check-row"><input id="dm-welcome-show-count" type="checkbox" checked><span>Show member count</span></label>
+  </div>
+ </section>
+ <div class="dynamic-editor-grid"><div class="field"><label for="dm-welcome-title">EMBED TITLE</label><input id="dm-welcome-title" placeholder="Welcome to ${guildname}"></div><div class="field"><label for="dm-welcome-color">EMBED COLOR</label><input id="dm-welcome-color" type="color" value="#5865F2"></div><div class="field"><label for="dm-welcome-image">IMAGE / GIF URL</label><input id="dm-welcome-image" placeholder="https://example.com/welcome.gif"></div><div class="field"><label for="dm-welcome-thumbnail">THUMBNAIL URL</label><input id="dm-welcome-thumbnail" placeholder="${useravatar}"></div><div class="field"><label for="dm-welcome-footer">FOOTER</label><input id="dm-welcome-footer" placeholder="${guildname}"></div></div>
+ <div class="welcome-variable-panel"><div class="welcome-builder-heading"><div><h3>Variables</h3><p>Tap to insert into the DM message.</p></div><input id="dm-welcome-variable-search" type="search" placeholder="Search variables…"></div><div id="dm-welcome-variable-list" class="welcome-variable-list"></div></div>
+ <div class="dm-preview-wrap"><div class="preview-head"><span>DM LIVE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Now · Direct Message</small></div><div class="preview-embed"><strong id="dm-preview-title">Welcome to Your Server</strong><p id="dm-preview-text">Welcome to Your Server, NewMember!</p><img id="dm-preview-thumb" class="preview-embed-thumbnail hidden" alt=""><img id="dm-preview-image" class="preview-embed-image hidden" alt=""><div id="dm-preview-footer" class="preview-footer">Your Server</div></div><div id="dm-preview-plain" class="preview-plain hidden"></div></div></div></div>
+ <div class="actions"><button class="primary" id="save-dm-welcome">Save DM Welcome</button><button class="ghost" id="test-dm-welcome" type="button">Send Test</button><span id="dm-welcome-status" class="status"></span></div><p class="preview-note">Send Test delivers a preview DM to the Discord account currently signed in to this dashboard. No channel is needed.</p>
+</section>
+  </div>
+ 
+ <div id="botprofile-page" class="page-panel hidden">
+  <div class="module-heading"><div><div class="eyebrow">SERVER / BOT PROFILE</div><h2>Server bot profile</h2><p>Change Vishnu Rajbot's profile only inside this server.</p></div><button class="ghost" id="profile-back">← All servers</button></div>
+  <div class="module-card">
+   <div class="field"><label for="bot-profile-nick">SERVER NICKNAME</label><input id="bot-profile-nick" maxlength="32" placeholder="Vishnu Rajbot"></div>
+   <div class="field"><label for="bot-profile-bio">SERVER BIO</label><textarea id="bot-profile-bio" rows="3" maxlength="190" placeholder="Write a short server-specific bio (190 characters max)"></textarea></div>
+   <div class="field"><label for="bot-profile-avatar">SERVER AVATAR</label><input id="bot-profile-avatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPG, WEBP or GIF. Maximum 4 MB.</small></div>
+   <div class="field"><label for="bot-profile-banner">SERVER BANNER</label><input id="bot-profile-banner" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPG, WEBP or GIF. Maximum 4 MB.</small></div>
+   <div class="actions"><button class="primary" id="save-bot-profile">Save server profile</button><span id="bot-profile-status" class="status"></span></div>
+   <p class="preview-note">These changes use Discord's per-server bot member profile. They do not change the bot's global username or avatar.</p>
+  </div>
+ </div>
+ <div id="social-page" class="page-panel hidden">
+  <div class="module-heading"><div><div class="eyebrow">MODULES / SOCIAL</div><h2>YouTube notifications</h2><p>Post a message when your YouTube channel uploads a new video.</p></div><button class="ghost" id="social-back">← All servers</button></div>
+  <div class="module-card">
+   <div class="module-title"><span class="module-icon">▶</span><div><h3>YouTube upload alerts</h3><p>Configure one YouTube channel for this Discord server.</p></div><label class="switch"><input type="checkbox" id="youtube-enabled"><span></span></label></div>
+   <div class="field"><label for="youtube-channel-search">SEARCH YOUTUBE CHANNEL BY NAME</label><div class="youtube-search-row"><input id="youtube-channel-search" maxlength="100" placeholder="Search channel name, e.g. Dark Sarkar"><button class="ghost" id="youtube-channel-search-btn" type="button">Search</button></div><small>Search by channel name, then select the correct channel from the results below.</small><div id="youtube-channel-results" class="youtube-channel-results" aria-live="polite"></div></div><div class="field"><label for="youtube-channel-url">YOUTUBE CHANNEL LINK</label><input id="youtube-channel-url" maxlength="250" placeholder="https://www.youtube.com/channel/UC..."><small>Paste the YouTube channel link. A channel ID link starting with UC is supported.</small></div>
+   <div class="field"><label for="youtube-destination">DISCORD NOTIFICATION CHANNEL</label><select id="youtube-destination"><option value="">Choose a text channel</option></select><a id="youtube-destination-link" href="#" target="_blank" rel="noopener">Choose a channel to see its direct link.</a></div>
+   <div class="field"><label for="youtube-message">NOTIFICATION MESSAGE</label><textarea id="youtube-message" rows="5" maxlength="1500">📢 **{channel}** uploaded a new video!
+**{video.title}**
+{video.url}</textarea><small>Variables: <code>{channel}</code> YouTube channel · <code>{video.title}</code> video title · <code>{video.url}</code> video link.</small></div>
+   <div class="actions"><button class="primary" id="save-youtube">Save YouTube notifications</button><button class="ghost" id="test-youtube">Send Preview</button><span id="youtube-status" class="status"></span></div>
+  </div>
+  <aside class="preview-card social-preview-card"><div class="preview-head"><span>LIVE MESSAGE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Now</small></div><div class="preview-embed"><p id="youtube-preview-text">📢 YouTube Channel uploaded a new video!
+New video title</p><div class="youtube-video-preview"><img id="youtube-preview-thumb" class="youtube-thumb" src="https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg" alt="Sample YouTube video thumbnail"><b id="youtube-preview-title">New video title</b><a id="youtube-preview-url" href="https://www.youtube.com/watch?v=example" target="_blank" rel="noopener">youtube.com/watch?v=example</a></div><div class="preview-footer" id="youtube-preview-channel"># notifications</div></div></div></div><p class="preview-note">Discord will show a video embed with its thumbnail when the notification is posted.</p></aside>
+  <div class="module-card kick-card">
+ <div class="module-title"><span class="module-icon">K</span><div><h3>Kick live notifications</h3><p>Post an alert when your selected Kick channel goes live.</p></div><label class="switch"><input type="checkbox" id="kick-enabled"><span></span></label></div>
+ <div class="field"><label for="kick-channel-url">KICK CHANNEL URL OR USERNAME</label><input id="kick-channel-url" maxlength="250" placeholder="https://kick.com/username"></div>
+ <div class="field"><label for="kick-destination">DISCORD NOTIFICATION CHANNEL</label><select id="kick-destination"><option value="">Choose a text channel</option></select></div>
+ <div class="field"><label for="kick-message">LIVE NOTIFICATION MESSAGE</label><textarea id="kick-message" rows="4" maxlength="1500">🔴 **{channel}** is live on Kick!\n**{title}**\n{url}</textarea><small>Variables: <code>{channel}</code> channel · <code>{title}</code> title · <code>{url}</code> link · <code>{viewers}</code> viewers · <code>{category}</code> category · <code>{streamer}</code> streamer · <code>{thumbnail}</code> thumbnail URL · <code>{startedat}</code> live start time.</small></div>
+ <div class="actions"><button class="primary" id="save-kick">Save Kick notifications</button><button class="ghost" id="test-kick">Send Preview</button><span id="kick-status" class="status"></span></div>
+ <div class="discord-preview kick-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Now</small></div><div class="preview-embed"><p id="kick-preview-text">🔴 Kick Channel is live on Kick!</p><div class="youtube-video-preview"><div class="youtube-thumb kick-thumb-preview" id="kick-preview-thumb">🔴 LIVE<br>STREAM PREVIEW</div><b id="kick-preview-title">Live stream title</b><span id="kick-preview-meta">Just Chatting · 1,250 viewers</span><span id="kick-preview-url">kick.com/username</span><a class="kick-watch-preview" id="kick-preview-watch" href="https://kick.com/username" target="_blank" rel="noopener">▶ Watch Live</a></div></div></div></div>
+</div>
+<div class="note"><b>How it works</b><p>The bot checks your YouTube channel every 5 minutes. When a new upload is found, it posts your custom message and a clickable YouTube video embed in the selected Discord channel. The first check sets a baseline so old uploads are not spammed.</p></div>
+ </div>
+ <div id="goodbye-page" class="page-panel hidden">
+ <div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / GOODBYE</div><h2>Goodbye messages</h2><p>Send a farewell message when a member leaves.</p></div><button class="ghost" id="goodbye-back">← All servers</button></div>
+ <div class="welcome-layout">
+  <div class="module-card"><div class="module-title"><span class="module-icon">⇥</span><div><h3>Goodbye module</h3><p>Configure farewell messages for your server.</p></div><label class="switch"><input type="checkbox" id="goodbye-enabled"><span></span></label></div>
+   <div class="field"><label for="goodbye-channel">SEND TO CHANNEL</label><select id="goodbye-channel"><option value="">Choose a text channel</option></select></div>
+   <div class="field"><label for="goodbye-message">MESSAGE CONTENT</label><textarea id="goodbye-message" rows="6" maxlength="1800">Goodbye ${username}. We hope to see you again!</textarea></div>
+   <label class="check-row"><input type="checkbox" id="goodbye-embed" checked><span>Send as an embed</span></label>
+   <div class="dynamic-editor-grid"><div class="field"><label for="goodbye-image">MAIN IMAGE / GIF URL</label><input id="goodbye-image" placeholder="https://example.com/goodbye.gif"></div><label class="koya-image-toggle"><span class="koya-image-toggle-copy"><b>Image</b><small>Enable or disable the goodbye background image</small></span><input type="checkbox" id="goodbye-dynamic-enabled"><span class="koya-toggle-track"></span></label><div class="field"><label for="goodbye-dynamic-background">DYNAMIC IMAGE BACKGROUND URL</label><input id="goodbye-dynamic-background" placeholder="Choose a gallery background, or paste a custom URL"></div><section class="shared-image-gallery koya-gallery-launcher" id="goodbye-image-gallery" aria-label="Dynamic goodbye background gallery"></section><div class="simple-image-layers goodbye-simple-layers">
+<div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-avatar" checked> User Avatar</label><select id="goodbye-align-avatar"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+<div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-username" checked> Username</label><select id="goodbye-align-username"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+<div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-welcome-text" checked> Goodbye Text</label><select id="goodbye-align-welcome"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+<div class="simple-layer-row"><label><input type="checkbox" id="goodbye-show-member-count" checked> Member Count</label><select id="goodbye-align-member-count"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div></div>
+
+<section class="video-style-editor">
+ <div class="welcome-builder-heading"><div><h3>Goodbye Image Editor</h3><p>Customize the background, layout, avatar and text. Preview updates as you edit.</p></div></div>
+ <div class="video-style-grid">
+  <div class="field koya-layout-field"><label>LAYOUT</label><div class="koya-layout-buttons" data-koya-layout-for="goodbye-style-layout"><button type="button" data-koya-layout="classic" class="active">Classic</button><button type="button" data-koya-layout="left">Left</button><button type="button" data-koya-layout="right">Right</button></div><select id="goodbye-style-layout" class="koya-native-layout"><option value="classic">Classic</option><option value="text">Text focused</option><option value="left">Avatar left</option><option value="right">Avatar right</option></select></div>
+  <div class="field"><label>FONT FAMILY</label><select id="goodbye-style-font-family"><optgroup label="Modern & Clean"><option value="Poppins">Poppins</option><option value="Montserrat">Montserrat</option><option value="Roboto">Roboto</option><option value="Open Sans">Open Sans</option><option value="Lato">Lato</option><option value="Nunito">Nunito</option><option value="Nunito Sans">Nunito Sans</option><option value="Raleway">Raleway</option><option value="Inter">Inter</option><option value="DM Sans">DM Sans</option><option value="Manrope">Manrope</option><option value="Work Sans">Work Sans</option><option value="Ubuntu">Ubuntu</option><option value="Rubik">Rubik</option><option value="Barlow">Barlow</option><option value="Barlow Condensed">Barlow Condensed</option><option value="Oswald">Oswald</option><option value="Roboto Condensed">Roboto Condensed</option></optgroup><optgroup label="Serif & Editorial"><option value="Roboto Slab">Roboto Slab</option><option value="Merriweather">Merriweather</option><option value="Playfair Display">Playfair Display</option><option value="Lora">Lora</option><option value="PT Sans">PT Sans</option><option value="PT Serif">PT Serif</option><option value="Source Sans 3">Source Sans 3</option><option value="Source Serif 4">Source Serif 4</option><option value="Noto Sans">Noto Sans</option><option value="Noto Serif">Noto Serif</option><option value="Fira Sans">Fira Sans</option><option value="Fira Code">Fira Code</option><option value="JetBrains Mono">JetBrains Mono</option><option value="Space Grotesk">Space Grotesk</option><option value="Space Mono">Space Mono</option><option value="Rajdhani">Rajdhani</option></optgroup><optgroup label="Stylish & Display"><option value="Exo 2">Exo 2</option><option value="Orbitron">Orbitron</option><option value="Audiowide">Audiowide</option><option value="Michroma">Michroma</option><option value="Bebas Neue">Bebas Neue</option><option value="Anton">Anton</option><option value="Bangers">Bangers</option><option value="Bungee">Bungee</option><option value="Righteous">Righteous</option><option value="Black Ops One">Black Ops One</option><option value="Press Start 2P">Press Start 2P</option><option value="Creepster">Creepster</option><option value="Monoton">Monoton</option><option value="Lobster">Lobster</option><option value="Pacifico">Pacifico</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Satisfy">Satisfy</option><option value="Caveat">Caveat</option><option value="Permanent Marker">Permanent Marker</option><option value="Shadows Into Light">Shadows Into Light</option><option value="Amatic SC">Amatic SC</option><option value="Special Elite">Special Elite</option><option value="Cinzel">Cinzel</option><option value="Bodoni Moda">Bodoni Moda</option><option value="Abril Fatface">Abril Fatface</option><option value="Fjalla One">Fjalla One</option><option value="Teko">Teko</option><option value="Archivo Black">Archivo Black</option><option value="Chakra Petch">Chakra Petch</option><option value="Comfortaa">Comfortaa</option><option value="Quicksand">Quicksand</option><option value="M PLUS Rounded 1c">M PLUS Rounded 1c</option></optgroup><optgroup label="Classic & System"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Courier New">Courier New</option><option value="Impact">Impact</option><option value="system-ui">system-ui</option></optgroup></select></div>
+  <div class="field"><label>AVATAR SHAPE</label><select id="goodbye-style-avatar-shape"><option value="circle">Circle</option><option value="square">Square</option><option value="rounded">Rounded square</option></select></div>
+  <div class="field"><label>IMAGE DISPLAY</label><select id="goodbye-style-output-mode"><option value="automatic">Automatic</option><option value="attachment">Attachment</option><option value="embed">In an embed</option></select></div>
+  <div class="field"><label>BACKGROUND COLOUR</label><input id="goodbye-style-background-color" type="color" value="#243c63"></div>
+  <div class="field"><label>OVERLAY COLOUR</label><input id="goodbye-style-overlay-color" type="color" value="#080c1c"></div>
+  <div class="field video-style-range"><label>OVERLAY OPACITY <output id="goodbye-style-overlay-opacity-value">42%</output></label><input id="goodbye-style-overlay-opacity" type="range" min="0" max="85" value="42"></div>
+  <div class="field"><label>TITLE COLOUR</label><input id="goodbye-style-title-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>USERNAME COLOUR</label><input id="goodbye-style-username-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>MESSAGE COLOUR</label><input id="goodbye-style-message-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>AVATAR RING COLOUR</label><input id="goodbye-style-avatar-ring-color" type="color" value="#ffffff"></div>
+  <div class="field"><label>IMAGE TITLE TEXT</label><input id="goodbye-style-heading-text" maxlength="100" placeholder="GOODBYE FROM THE SERVER"></div>
+ </div>
+</section>
+<div class="field"><label for="goodbye-thumbnail">THUMBNAIL URL</label><input id="goodbye-thumbnail" placeholder="${useravatar}"></div><div class="field"><label for="goodbye-color">EMBED COLOR</label><input id="goodbye-color" type="color" value="#5865F2"></div><div class="field"><label for="goodbye-footer">FOOTER TEXT</label><input id="goodbye-footer" placeholder="${guildname}"></div><div class="field"><label for="goodbye-footer-icon">FOOTER ICON URL</label><input id="goodbye-footer-icon" placeholder="${guildicon}"></div></div>
+   <div class="welcome-variable-panel"><div class="welcome-builder-heading"><div><h3>Variables</h3><p>Tap to insert into the message or image URL.</p></div><input id="goodbye-variable-search" type="search" placeholder="Search variables…"></div><div id="goodbye-variable-list" class="welcome-variable-list"></div></div>
+   <div class="actions"><button class="primary" id="save-goodbye">Save changes</button><button class="ghost" id="test-goodbye" type="button">Send test</button><span id="goodbye-status" class="status"></span></div>
+  </div>
+  <aside class="preview-card"><div class="preview-head"><span>GOODBYE LIVE PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Now</small></div><div class="preview-embed" id="goodbye-preview"><strong>Goodbye!</strong><p id="goodbye-preview-text">Goodbye NewMember. We hope to see you again!</p><img id="goodbye-preview-thumb" class="preview-embed-thumbnail hidden" alt=""><img id="goodbye-preview-image" class="preview-embed-image hidden" alt=""><div id="goodbye-preview-footer" class="preview-footer">Your Server</div></div></div></div><div id="goodbye-dynamic-preview" class="dynamic-image-preview hidden"><div class="dynamic-preview-shade"></div><div class="dynamic-preview-content"><img class="dynamic-preview-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sample member avatar"><div class="dynamic-preview-name">Username</div><div class="dynamic-preview-welcome">GOODBYE FROM THE SERVER</div><div class="dynamic-preview-count">MEMBER #1</div></div><span class="dynamic-preview-label">GOODBYE IMAGE PREVIEW</span></div></aside>
+ </div>
+ <div class="note"><b>Required permissions</b><p>Give the bot View Channel, Send Messages and Embed Links in the farewell channel. Server Members Intent must be enabled.</p></div>
+</div>
+  <div id="autoroles-page" class="page-panel hidden">
+<div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / AUTO ROLES</div><h2>Automatic roles</h2><p>Assign selected roles to members when they join.</p></div><button class="ghost" id="autoroles-back">← All servers</button></div>
+<div class="module-card"><div class="module-title"><span class="module-icon">♙</span><div><h3>Auto Roles</h3><p>Choose one or more roles to give new members.</p></div><label class="switch"><input type="checkbox" id="autoroles-enabled"><span></span></label></div>
+<div class="field"><label for="autorole-role-search">SELECT ROLES TO ASSIGN</label><input id="autorole-role-search" type="search" placeholder="Search roles by name…"><small>Tap any role to select it. Selected roles stay selected while you search.</small><div id="autorole-role-options" class="join-role-options"><p class="preview-note">Loading server roles…</p></div></div><div class="join-role-preview"><b>Selected Auto Roles</b><div id="autorole-selected-preview" class="join-role-selected-preview">No roles selected yet.</div></div>
+<div class="actions"><button class="primary" id="save-autoroles">Save Auto Roles</button><span id="autoroles-status" class="status"></span></div></div>
+<div class="note"><b>Required permissions</b><p>Give the bot Manage Roles permission and move its highest role above every role it should assign.</p></div></div>
+ <div id="automod-page" class="page-panel hidden">
+<div class="sapphire-page-head"><div><h2>◈ &nbsp;Auto Moderation</h2><p>› &nbsp;Advanced auto moderation</p></div><div class="actions"><button class="ghost" id="automod-back" type="button">← All servers</button><button class="help-dot" type="button" title="Configure automatic message rules">?</button></div></div>
+<div class="sapphire-global-toggle"><span>Auto Moderation</span><label class="switch"><input type="checkbox" id="automod-enabled"><span></span></label></div>
+<div id="automod-rules" class="sapphire-rule-list"></div>
+<div class="actions"><button class="primary" id="save-automod">Save changes</button><span id="automod-status" class="status"></span></div>
+</div>
+<div id="automod-condition-modal" class="automod-modal hidden" role="dialog" aria-modal="true" aria-labelledby="automod-modal-title">
+ <div class="automod-modal-card"><div class="module-title"><div><h3 id="automod-modal-title">Add condition</h3><p>Set when this rule should trigger and what the bot should do.</p></div><button type="button" class="ghost" id="automod-modal-close">×</button></div>
+  <div class="field"><label for="automod-condition-label">CONDITION</label><input id="automod-condition-label" maxlength="100" placeholder="Enter a value or condition"></div>
+  <div class="field"><label for="automod-condition-threshold">THRESHOLD</label><input id="automod-condition-threshold" type="number" min="1" max="10000" value="5"></div>
+  <div class="field"><label for="automod-condition-action">ACTION</label><select id="automod-condition-action"><option value="delete">Delete message</option><option value="warn">Warn member</option><option value="timeout">Timeout member</option></select></div>
+  <div class="automod-condition-preview"><span class="eyebrow">RULE PREVIEW</span><p id="automod-condition-preview-text">When the condition is met, delete the message.</p></div>
+  <div class="actions"><button type="button" class="ghost" id="automod-condition-cancel">Cancel</button><button type="button" class="primary" id="automod-condition-save">Add condition</button></div>
+ </div>
+</div>
+<div id="joinroles-page" class="page-panel hidden">
+<div class="sapphire-page-head"><h2>♟ &nbsp;Join Roles</h2><button class="help-dot" type="button" title="Roles assigned when a member joins">?</button></div>
+<div class="sapphire-panel"><h3>Roles</h3><p>The following roles will be assigned to users joining the server.</p><div class="field"><label for="join-role-search">SEARCH SERVER ROLES</label><input id="join-role-search" type="search" placeholder="Search roles by name…"><small>Select the roles that new members should receive.</small></div><div id="join-role-options" class="join-role-options"><p class="preview-note">Loading server roles…</p></div><div class="join-role-preview"><b>Selected roles</b><div id="join-role-selected-preview" class="join-role-selected-preview">No roles selected.</div></div></div>
+<div class="sapphire-tabs" role="tablist"><button class="sapphire-tab active" data-jtab="options">Options</button><button class="sapphire-tab" data-jtab="user">User specific roles</button><button class="sapphire-tab" data-jtab="bot">Bot roles</button></div>
+<div class="sapphire-panel join-tab-panel" data-jpanel="options">
+<label class="sapphire-setting"><span><b>Wait for users to pass Rules Screening</b><small>Assign roles after Discord's membership screening is completed.</small></span><label class="switch"><input type="checkbox" id="join-wait-screening"><span></span></label></label>
+<label class="sapphire-setting"><span><b>Delay role assignment</b><small>Wait before assigning the selected roles.</small></span><label class="switch"><input type="checkbox" id="join-delay-enabled"><span></span></label></label>
+<div class="field"><label for="join-delay-seconds">DELAY (SECONDS)</label><input id="join-delay-seconds" type="number" min="1" max="3600" value="10"></div>
+</div>
+<div class="sapphire-panel join-tab-panel hidden" data-jpanel="user"><h3>User specific roles</h3><p>User-specific role assignment is not implemented yet.</p></div>
+<div class="sapphire-panel join-tab-panel hidden" data-jpanel="bot"><h3>Bot roles</h3><p>Separate bot-role assignment is not implemented yet.</p></div>
+<div class="actions"><button class="primary" id="save-joinroles">Save changes</button><span id="joinroles-status" class="status"></span></div>
+</div><div id="logs-page" class="page-panel hidden">
+ <div class="module-heading"><div><div class="eyebrow">SERVER / LOGGING</div><h2>Audit logs</h2><p>Send important server activity to a dedicated Discord channel.</p></div><button class="ghost" id="logs-back">← All servers</button></div>
+ <div class="module-card"><div class="module-title"><span class="module-icon">▤</span><div><h3>Logging</h3><p>Choose a channel and the events to record.</p></div><label class="switch"><input type="checkbox" id="logs-enabled"><span></span></label></div>
+  <div class="field"><label for="logs-channel">LOG CHANNEL</label><select id="logs-channel"><option value="">Choose a text channel</option></select></div>
+  <div class="logs-event-grid">
+   <label class="check-row"><input type="checkbox" data-log-event="roleCreate" checked><span>Role created</span></label><label class="check-row"><input type="checkbox" data-log-event="roleDelete" checked><span>Role deleted</span></label><label class="check-row"><input type="checkbox" data-log-event="roleUpdate" checked><span>Role updated</span></label>
+   <label class="check-row"><input type="checkbox" data-log-event="memberJoin" checked><span>Member joined</span></label><label class="check-row"><input type="checkbox" data-log-event="memberLeave" checked><span>Member left</span></label><label class="check-row"><input type="checkbox" data-log-event="memberUpdate" checked><span>Member updated</span></label>
+   <label class="check-row"><input type="checkbox" data-log-event="channelCreate" checked><span>Channel created</span></label><label class="check-row"><input type="checkbox" data-log-event="channelDelete" checked><span>Channel deleted</span></label><label class="check-row"><input type="checkbox" data-log-event="messageDelete" checked><span>Message deleted</span></label><label class="check-row"><input type="checkbox" data-log-event="messageUpdate" checked><span>Message edited</span></label>
+  </div><div class="actions"><button class="primary" id="save-logs">Save logging settings</button><span id="logs-status" class="status"></span></div>
+ </div>
+ <aside class="preview-card"><div class="preview-head"><span>LOG PREVIEW</span><i>●</i></div><div class="discord-preview"><div class="preview-avatar">VR</div><div class="preview-body"><div class="preview-author">Vishnu Rajbot <span>BOT</span><small>Now</small></div><div class="preview-embed"><strong>Role created</strong><p>A new role was created in this server.</p><div class="preview-footer">Server audit log · Today</div></div></div></div></aside>
+</div>
+<div id="leveling-page" class="page-panel hidden">
+<div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / LEVELING</div><h2>Leveling</h2><p>Configure levels, XP, rewards and your rank-card design.</p></div><button class="ghost" id="leveling-back" type="button">← All servers</button></div>
+<div class="level-shell">
+ <aside class="level-sidebar"><div class="level-module-switch"><div><b>Leveling System</b><small>Enable member progression</small></div><label class="switch"><input type="checkbox" id="leveling-enabled"><span></span></label></div>
+ <button class="level-tab active" data-ltab="rank">▣ Rank Card</button><button class="level-tab" data-ltab="levels">✦ Levels</button><button class="level-tab" data-ltab="images">▧ Level Up Images</button><button class="level-tab" data-ltab="behavior">⚙ Behavior</button>
+ <div class="level-sidebar-note">Changes are saved per server.</div></aside>
+ <div class="level-content">
+ <section class="level-panel" data-lpanel="rank">
+  <div class="level-section-head"><div><h3>Rank Card Designer</h3><p>Choose a layout and customize its appearance.</p></div></div>
+  <div class="level-layout-options"><button type="button" class="level-layout selected" data-layout="classic">Classic</button><button type="button" class="level-layout" data-layout="left">Left</button><button type="button" class="level-layout" data-layout="right">Right</button></div>
+  <div class="level-rank-preview"><div class="preview-head"><span>LIVE PREVIEW</span><i>●</i></div><div class="rank-card-live" id="rank-card-live"><img class="rank-card-bg" id="rank-card-bg" alt="" aria-hidden="true"><div class="rank-avatar"><img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sample member avatar"></div><div class="rank-user"><b>New Member</b><div class="rank-meta"><small>RANK #04</small><strong>LEVEL 12</strong></div><div class="rank-xp-track"><span></span></div><small>1,250 / 7,300 XP</small></div></div></div>
+  <div class="field level-rank-message-editor"><label for="level-message">LEVEL UP MESSAGE</label><textarea id="level-message" rows="4" maxlength="1500">🎉 Congratulations {user}! You reached **Level {level}**!</textarea><small>Variables: {user}, {username}, {level}, {xp}, {server}</small></div>
+  <div class="level-design-grid">
+   <div class="field"><label for="level-background-image">YOUR OWN BACKGROUND IMAGE URL</label><input id="level-background-image" placeholder="https://example.com/background.png"></div>
+   <div class="field"><label for="level-font">FONT</label><select id="level-font"><option>Poppins</option><option>Montserrat</option><option>Oswald</option><option>Roboto Condensed</option><option>Rajdhani</option><option>Nunito Sans</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select></div>
+   <div class="field"><label for="level-overlay">OVERLAY</label><select id="level-overlay"><option value="none">None</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+   <div class="field"><label for="level-opacity">OVERLAY OPACITY <b id="level-opacity-value">35%</b></label><input type="range" id="level-opacity" min="0" max="100" value="35"></div>
+   <div class="field"><label for="level-text-color">TEXT COLOR</label><input type="color" id="level-text-color" value="#ffffff"></div>
+   <div class="field"><label for="level-rank-color">RANK COLOR</label><input type="color" id="level-rank-color" value="#ffffff"></div>
+   <div class="field"><label for="level-xp-color">XP BAR / RING COLOR</label><input type="color" id="level-xp-color" value="#7c8cff"></div>
+   <div class="field"><label for="level-xp-bg-color">XP BAR BACKGROUND</label><input type="color" id="level-xp-bg-color" value="#29334a"></div>
+   <div class="field"><label for="level-bg-color">CARD BACKGROUND</label><input type="color" id="level-bg-color" value="#182238"></div>
+  </div>
+  <div class="level-inline-settings">
+   <div class="level-section-head"><div><h3>Level-up Announcements</h3><p>Choose where members are notified when they level up.</p></div></div>
+   <div class="field"><label for="level-channel">ANNOUNCEMENT CHANNEL</label><select id="level-channel"><option value="">Use the channel where the member chatted</option></select></div>
+  </div>
+  <div class="level-inline-settings">
+   <div class="level-section-head"><div><h3>Level Up Role Rewards</h3><p>Automatically give roles when members reach a level.</p></div></div>
+   <div class="level-role-add"><div class="field"><label for="level-role-select">SERVER ROLE</label><select id="level-role-select"><option value="">Choose a role</option></select></div><div class="field"><label for="level-role-number">REQUIRED LEVEL</label><input type="number" id="level-role-number" min="1" max="5000" value="5"></div><button class="primary" id="add-level-role" type="button">Add reward</button></div>
+   <div id="level-role-list" class="level-role-list"><p class="preview-note">No level rewards added.</p></div>
+   <label class="check-row"><input type="checkbox" id="level-stack-roles" checked><span>Stack Roles — keep previous level roles</span></label>
+   <label class="check-row"><input type="checkbox" id="level-remove-down"><span>Remove level roles when a member's level decreases</span></label>
+  </div>
+ </section>
+ <section class="level-panel hidden" data-lpanel="levels">
+  <div class="level-section-head"><div><h3>Levels & XP</h3><p>Set how members earn XP and progress through levels.</p></div></div>
+  <div class="level-settings-grid"><div class="field"><label for="level-xp-rate">XP RATE <b id="level-xp-rate-value">×1.00</b></label><input type="range" id="level-xp-rate" min="0.25" max="5" step="0.25" value="1"></div><div class="field"><label for="level-cooldown">MESSAGE XP COOLDOWN (SECONDS)</label><input type="number" id="level-cooldown" min="5" max="300" value="60"></div></div>
+  <label class="check-row"><input type="checkbox" id="level-voice-xp"><span>Enable Voice XP</span></label><small class="voice-xp-note">Earn XP each minute while active with another member in voice. Muted, deafened and AFK sessions do not count.</small><label class="check-row"><input type="checkbox" id="level-reset-leave" checked><span>Reset member XP when they leave the server</span></label>
+  <div class="field"><label for="level-import">IMPORT LEVELS</label><select id="level-import"><option value="">Do not import</option><option value="mee6">MEE6 (CSV import planned)</option></select><small>Level import controls are shown here; CSV import needs a supported export file.</small></div>
+ </section>
+ <section class="level-panel hidden" data-lpanel="images">
+  <div class="level-section-head"><div><h3>Level Up Images</h3><p>Choose an image for your rank card background.</p></div></div>
+  <section class="shared-image-gallery koya-gallery-launcher" id="level-image-gallery" aria-label="Level Up background image gallery"></section><div class="level-template-grid level-images-grid hidden" id="level-template-grid"></div>
+ </section>
+ <section class="level-panel hidden" data-lpanel="behavior">
+  <div class="level-section-head"><div><h3>Behavior & Exclusions</h3><p>Control where XP is earned and who can receive it.</p></div></div>
+  <div class="field"><label for="level-xp-include-channels">INCLUDED CHANNELS</label><select id="level-xp-include-channels" multiple size="5"></select><small>Leave empty to allow all channels.</small></div>
+  <div class="field"><label for="level-xp-exclude-channels">EXCLUDED CHANNELS</label><select id="level-xp-exclude-channels" multiple size="5"></select></div>
+  <div class="field"><label for="level-xp-exclude-roles">EXCLUDED ROLES</label><select id="level-xp-exclude-roles" multiple size="5"></select></div>
+ </section>
+ <div class="actions"><button class="primary" id="save-leveling" type="button">Save Changes</button><button class="ghost" id="test-leveling" type="button">Test Level Up</button><button class="ghost" id="reset-leveling" type="button">Reset</button><span id="leveling-status" class="status"></span></div>
+ </div></div></div>
+  <div id="coming-page" class="module-card coming-page hidden"><span class="module-icon">✧</span><span class="tag">IN DEVELOPMENT</span><h2 id="coming-title">Module setup</h2><p id="coming-description">This module is not connected to the bot yet. It will become configurable here when its bot-side support is ready.</p><button class="ghost" id="coming-back">← Back to servers</button></div>
+</section>
+<footer><span class="footer-mark">VR</span> VISHNU RAJBOT <i>•</i> COMMUNITY CONTROL PANEL</footer>
+</main>
+</div>
+<script src="/app.js?v=82"></script>
+</body></html>
