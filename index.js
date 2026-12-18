@@ -226,7 +226,7 @@ app.get("/style.css", (req, res) => {
 app.get("/internal/settings", requireBotSecret, (req, res) => {
   res.json(readSettings());
 });
-app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^\d{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const all=readSettings(),g=all[guildId]||getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};all[guildId]=g;writeSettings(all);res.json({ok:true});});
+app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^[0-9]{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const all=readSettings(),g=all[guildId]||getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};all[guildId]=g;writeSettings(all);res.json({ok:true});});
 
 app.get("/auth/discord", async (req, res, next) => {
   try {
