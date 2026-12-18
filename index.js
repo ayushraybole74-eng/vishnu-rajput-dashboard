@@ -9,7 +9,8 @@ const { PermissionsBitField } = require("discord.js");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const LEGACY_DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const DATA_DIR = process.env.PERSISTENT_DATA_DIR || LEGACY_DATA_DIR;
 const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
 const DISCORD_API = "https://discord.com/api/v10";
 const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
@@ -20,6 +21,21 @@ const GUILD_CACHE_TTL_MS = 5 * 60 * 1000;
 // Keep Discord 429 cooldowns in memory so repeated browser requests do not
 // amplify a provider rate limit. OAuth authorization codes are single-use.
 const OAUTH_COOLDOWN_FILE = path.join(DATA_DIR, "oauth-rate-limit.json");
+
+// When Railway's persistent volume is first attached at a NEW path, copy the
+// existing ephemeral data across before session/settings stores are initialized.
+// Never overwrite files already present in the persistent destination.
+function migrateLegacyData() {
+  if (path.resolve(LEGACY_DATA_DIR) === path.resolve(DATA_DIR)) return;
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  for (const name of ["settings.json", "oauth-rate-limit.json", "sessions"]) {
+    const source = path.join(LEGACY_DATA_DIR, name);
+    const destination = path.join(DATA_DIR, name);
+    if (!fs.existsSync(source) || fs.existsSync(destination)) continue;
+    fs.cpSync(source, destination, { recursive: true, errorOnExist: false });
+  }
+}
+migrateLegacyData();
 let oauthRateLimitUntil = (() => { try { return Math.max(0, Number(JSON.parse(fs.readFileSync(OAUTH_COOLDOWN_FILE, "utf8")).until) || 0); } catch { return 0; } })();
 function persistOAuthCooldown(until) { const temp = OAUTH_COOLDOWN_FILE + ".tmp"; fs.writeFileSync(temp, JSON.stringify({ until })); fs.renameSync(temp, OAUTH_COOLDOWN_FILE); }
 const oauthCodeRequests = new Map();
