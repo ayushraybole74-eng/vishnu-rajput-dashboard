@@ -417,6 +417,7 @@ $("custom-layer-delete")?.addEventListener("click",()=>{customDynamicLayers=cust
 (function enableCustomLayerDragging(){const stage=$("dynamic-editor-preview");if(!stage)return;let active=null,activeNode=null;stage.addEventListener("pointerdown",e=>{const node=e.target.closest("[data-custom-layer-id]");if(!node)return;selectedCustomLayerId=node.dataset.customLayerId;active=selectedCustomLayer();activeNode=node;if(!active)return;renderCustomLayerEditor();node.setPointerCapture?.(e.pointerId);e.preventDefault();});stage.addEventListener("pointermove",e=>{if(!active||!activeNode)return;const r=stage.getBoundingClientRect();let x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));const sx=Math.abs(x-50)<=4,sy=Math.abs(y-50)<=4;if(sx)x=50;if(sy)y=50;stage.classList.toggle("snap-center-x",sx);stage.classList.toggle("snap-center-y",sy);active.x=Math.round(x);active.y=Math.round(y);activeNode.style.left=active.x+"%";activeNode.style.top=active.y+"%";$("custom-layer-x").value=active.x;$("custom-layer-y").value=active.y;});const stop=()=>{if(!active)return;active=null;activeNode=null;stage.classList.remove("snap-center-x","snap-center-y");renderCustomLayerEditor();renderCustomLayerPreview();saveWelcomeDraft?.();};stage.addEventListener("pointerup",stop);stage.addEventListener("pointercancel",stop);})();
 
 function renderKoyaStyleImagePreview(prefix,kind){
+ const clampPreview=(v,min,max,fallback)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):fallback));
  const panel=$(prefix+"-dynamic-preview");if(!panel)return;
  const enabled=!!$(prefix+"-dynamic-enabled")?.checked;
  panel.classList.toggle("hidden",!enabled);if(!enabled)return;
@@ -460,7 +461,6 @@ function renderKoyaStyleImagePreview(prefix,kind){
  place(heading,"welcome",d.showWelcomeText);
  place(count,"count",d.showMemberCount,"memberCount");
  if(avatar){
-  const clampPreview=(v,min,max,fallback)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):fallback));
   const avatarSizeCqw=clampPreview(d.avatarSize,60,220,200)/10;
   avatar.src=welcomePreviewAvatarUrl;avatar.style.width=avatarSizeCqw+"cqw";
   avatar.style.height="auto";avatar.style.aspectRatio="1";avatar.style.objectFit="cover";avatar.style.display="block";avatar.style.boxSizing="border-box";
