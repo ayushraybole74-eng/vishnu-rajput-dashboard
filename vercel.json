@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "app.js", "use": "@vercel/static" },
+    { "src": "style.css", "use": "@vercel/static" }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/api/:path*"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/auth/:path*"
+    },
+    {
+      "source": "/internal/:path*",
+      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/internal/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/health"
+    }
+  ]
+}
