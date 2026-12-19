@@ -1,21 +1,22 @@
 {
   "version": 2,
   "framework": null,
-  "installCommand": "true",
-  "buildCommand": "true",
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "npm test",
   "outputDirectory": "public",
+  "functions": {
+    "api/[...route].js": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/api/:path*"
-    },
-    {
       "source": "/auth/:path*",
-      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/auth/:path*"
+      "destination": "/api/auth/:path*"
     },
     {
       "source": "/health",
-      "destination": "https://vishnu-rajput-dashboard-production.up.railway.app/health"
+      "destination": "/api/health"
     }
   ]
 }
