@@ -318,7 +318,7 @@ app.get("/auth/callback", async (req, res) => {
     if (oauthCodeRequests.has(codeKey)) {
       return res.status(409).send("This Discord login callback is already being processed. Please wait for it to finish.");
     }
-    if (oauthRateLimitUntil > Date.now()) {
+    if (await getOAuthCooldownUntil() > Date.now()) {
       const waitSeconds = Math.ceil((oauthRateLimitUntil - Date.now()) / 1000);
       res.set("Retry-After", String(waitSeconds));
       return res.status(429).send(`Discord has temporarily rate-limited dashboard login. Please wait ${waitSeconds} seconds before starting a new login.`);
@@ -710,8 +710,8 @@ app.post("/api/guilds/:guildId/test-goodbye",requireLogin,checkGuildAccess,async
 app.post("/api/guilds/:guildId/test-level-card", requireLogin, checkGuildAccess, async (req,res)=>{
  try{const leveling=req.body?.leveling||{};if(!leveling.channelId)return res.status(400).json({error:"Choose a Level Up announcement channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-level-card",{method:"POST",body:JSON.stringify({leveling}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send rank-card test."});}
 });
-app.post("/api/guilds/:guildId/test-youtube",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=getGuildSettings(req.params.guildId);if(!settings.youtubeDestinationId)return res.status(400).json({error:"Choose a YouTube notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-youtube",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send YouTube preview."});}});
-app.post("/api/guilds/:guildId/test-kick",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=getGuildSettings(req.params.guildId);if(!settings.kickDestinationId)return res.status(400).json({error:"Choose a Kick notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-kick",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send Kick preview."});}});
+app.post("/api/guilds/:guildId/test-youtube",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=await getGuildSettings(req.params.guildId);if(!settings.youtubeDestinationId)return res.status(400).json({error:"Choose a YouTube notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-youtube",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send YouTube preview."});}});
+app.post("/api/guilds/:guildId/test-kick",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=await getGuildSettings(req.params.guildId);if(!settings.kickDestinationId)return res.status(400).json({error:"Choose a Kick notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-kick",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send Kick preview."});}});
 
 app.get("/health", (req, res) => res.json({ status: "ok", service: "dashboard" }));
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
