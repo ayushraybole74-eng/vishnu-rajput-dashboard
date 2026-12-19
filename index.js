@@ -252,6 +252,7 @@ app.get("/auth/invite", requireLogin, async (req, res) => {
 
 app.get("/auth/callback", async (req, res) => {
   try {
+    const oauthRateLimitUntil = Number(await getRuntimeState("oauth-rate-limit") || 0);
     const { code, state } = req.query;
     if (!code || !state || !safeEqual(state, req.session.oauthState)) {
       // A browser refresh can replay the callback after the one-time state
