@@ -433,7 +433,7 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     }
     // Return every server granted by Discord OAuth so the picker is never
     // blank just because a member lacks Manage Server permission.
-    res.json(userGuilds.map(g => {
+    res.json(await Promise.all(userGuilds.map(async g => {
       const canManage = canManageGuild(g);
       return {
         id: g.id,
@@ -444,7 +444,7 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
         botServiceAvailable,
         settings: canManage ? await getGuildSettings(g.id) : null
       };
-    }));
+    })));
   } catch (error) {
     console.error("Guild list error:", error);
     const message = /rate-limit/i.test(error.message)
