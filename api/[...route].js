@@ -1,8 +1,11 @@
 const app = require("../index");
 
 module.exports = (req, res) => {
-  // Vercel rewrites all backend endpoints through this catch-all function.
-  // Strip the internal /api function prefix so Express receives the original route.
-  req.url = String(req.url || "/").replace(/^\/api(?=\/|$)/, "") || "/";
+  // API URLs already match Express. Only auth and health are rewritten through
+  // the /api function namespace, so remove that internal prefix for those routes.
+  const pathname = String(req.url || "/").split("?")[0];
+  if (pathname.startsWith("/api/auth/") || pathname === "/api/health") {
+    req.url = String(req.url).replace(/^\/api/, "");
+  }
   return app(req, res);
 };
