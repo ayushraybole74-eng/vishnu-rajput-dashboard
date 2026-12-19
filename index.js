@@ -3,56 +3,84 @@ require("dotenv").config();
 const express = require("express");
 const session = require("express-session");
 const crypto = require("crypto");
+const fs = require("fs");
 const path = require("path");
 const { PermissionsBitField } = require("discord.js");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
+const LEGACY_DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const DATA_DIR = process.env.PERSISTENT_DATA_DIR || LEGACY_DATA_DIR;
+const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
 const DISCORD_API = "https://discord.com/api/v10";
 const OAUTH_REDIRECT = process.env.DISCORD_REDIRECT_URI;
+// Cache the OAuth guild list briefly and share in-flight requests. Server selection
+// loads settings and channels together, so both checks must not hit Discord separately.
 const guildListCache = new Map();
 const GUILD_CACHE_TTL_MS = 5 * 60 * 1000;
+// Keep Discord 429 cooldowns in memory so repeated browser requests do not
+// amplify a provider rate limit. OAuth authorization codes are single-use.
+const OAUTH_COOLDOWN_FILE = path.join(DATA_DIR, "oauth-rate-limit.json");
+
+// When Railway's persistent volume is first attached at a NEW path, copy the
+// existing ephemeral data across before session/settings stores are initialized.
+// Never overwrite files already present in the persistent destination.
+function migrateLegacyData() {
+  if (path.resolve(LEGACY_DATA_DIR) === path.resolve(DATA_DIR)) return;
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  for (const name of ["settings.json", "oauth-rate-limit.json", "sessions"]) {
+    const source = path.join(LEGACY_DATA_DIR, name);
+    const destination = path.join(DATA_DIR, name);
+    if (!fs.existsSync(source) || fs.existsSync(destination)) continue;
+    fs.cpSync(source, destination, { recursive: true, errorOnExist: false });
+  }
+}
+migrateLegacyData();
+let oauthRateLimitUntil = (() => { try { return Math.max(0, Number(JSON.parse(fs.readFileSync(OAUTH_COOLDOWN_FILE, "utf8")).until) || 0); } catch { return 0; } })();
+function persistOAuthCooldown(until) { const temp = OAUTH_COOLDOWN_FILE + ".tmp"; fs.writeFileSync(temp, JSON.stringify({ until })); fs.renameSync(temp, OAUTH_COOLDOWN_FILE); }
 const oauthCodeRequests = new Map();
-for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET", "DATABASE_URL"]) {
-  if (!process.env[key]) { console.error(`Missing required environment variable: ${key}`); process.exit(1); }
+
+for (const key of ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_REDIRECT_URI", "SESSION_SECRET"]) {
+  if (!process.env[key]) {
+    console.error(`Missing required environment variable: ${key}`);
+    process.exit(1);
+  }
 }
-const { Pool } = require("pg");
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 5, idleTimeoutMillis: 10000, connectionTimeoutMillis: 10000 });
-async function readSettings() {
-  const result = await pool.query("SELECT guild_id, settings FROM guild_settings");
-  return Object.fromEntries(result.rows.map(row => [String(row.guild_id), row.settings || {}]));
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(SETTINGS_FILE)) fs.writeFileSync(SETTINGS_FILE, "{}");
+
+function readSettings() {
+  try { return JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8")); }
+  catch (error) { console.error("Settings read error:", error); return {}; }
 }
-function defaultGuildSettings() {
-  return {
-    welcomeEnabled:false,welcomeChannelId:"",welcomeMessage:"Welcome {user} to **{server}**! You are member #{count}.",welcomeEmbed:true,
-    automodEnabled:false,automodInvites:false,automodLinks:false,automodSpam:false,automodMentions:false,automodCaps:false,automodRepeat:false,automodWords:[],automodRules:{},joinRoleIds:[],joinWaitScreening:true,joinDelayEnabled:false,joinDelaySeconds:10,
-    goodbyeEnabled:false,goodbyeChannelId:"",goodbyeMessage:"Goodbye {user}. We hope to see you again!",goodbyeEmbed:true,goodbyeImageConfig:{},
-    dmWelcomeEnabled:false,dmWelcomeMessage:"Welcome to {server}, {user}!",dmWelcomeEmbed:true,dmWelcomeEmbedConfig:{},
-    logsEnabled:false,logsChannelId:"",logsEvents:{roleCreate:true,roleDelete:true,roleUpdate:true,memberJoin:true,memberLeave:true,memberUpdate:true,channelCreate:true,channelDelete:true,messageDelete:true,messageUpdate:true},
-    kickEnabled:false,kickChannelUrl:"",kickDestinationId:"",kickMessage:"📢 {channel} is live on Kick! {url}",
-    autorolesEnabled:true,autoroleIds:[],leveling:{enabled:false,template:"aurora",textColor:"#ffffff",xpColor:"#7c8cff",xpBgColor:"#29334a",bgColor:"#182238",font:"Arial",xpRate:1,cooldown:60,message:"🎉 Congratulations {user}! You reached Level {level}!",channelId:"",roleRewards:[],stackRoles:true},levelingMembers:{}
+function writeSettings(value) {
+  const temp = SETTINGS_FILE + ".tmp";
+  fs.writeFileSync(temp, JSON.stringify(value, null, 2));
+  fs.renameSync(temp, SETTINGS_FILE);
+}
+function getGuildSettings(guildId) {
+  return readSettings()[guildId] || {
+    welcomeEnabled: false,
+    welcomeChannelId: "",
+    welcomeMessage: "Welcome {user} to **{server}**! You are member #{count}.",
+    welcomeEmbed: true,
+    automodEnabled: false,
+    automodInvites: false,
+    automodLinks: false,
+    automodSpam: false,
+    automodMentions: false, automodCaps: false, automodRepeat: false, automodWords: [], automodRules: {}, joinRoleIds: [], joinWaitScreening: true, joinDelayEnabled: false, joinDelaySeconds: 10,
+    goodbyeEnabled: false, goodbyeChannelId: "", goodbyeMessage: "Goodbye {user}. We hope to see you again!", goodbyeEmbed: true, goodbyeImageConfig: {},
+    dmWelcomeEnabled: false, dmWelcomeMessage: "Welcome to {server}, {user}!", dmWelcomeEmbed: true, dmWelcomeEmbedConfig: {},
+    logsEnabled: false, logsChannelId: "", logsEvents: { roleCreate: true, roleDelete: true, roleUpdate: true, memberJoin: true, memberLeave: true, memberUpdate: true, channelCreate: true, channelDelete: true, messageDelete: true, messageUpdate: true },
+    kickEnabled: false, kickChannelUrl: "", kickDestinationId: "", kickMessage: "📢 {channel} is live on Kick! {url}",
+    autorolesEnabled: true, autoroleIds: [], leveling: {enabled:false,template:"aurora",textColor:"#ffffff",xpColor:"#7c8cff",xpBgColor:"#29334a",bgColor:"#182238",font:"Arial",xpRate:1,cooldown:60,message:"🎉 Congratulations {user}! You reached Level {level}!",channelId:"",roleRewards:[],stackRoles:true}, levelingMembers: {}
   };
 }
-async function getGuildSettings(guildId) {
-  const result = await pool.query("SELECT settings FROM guild_settings WHERE guild_id=$1",[String(guildId)]);
-  return result.rows[0]?.settings || defaultGuildSettings();
-}
-async function saveGuildSettings(guildId, settings) {
-  await pool.query("INSERT INTO guild_settings(guild_id,settings,updated_at) VALUES($1,$2::jsonb,NOW()) ON CONFLICT(guild_id) DO UPDATE SET settings=EXCLUDED.settings,updated_at=NOW()",[String(guildId),JSON.stringify(settings)]);
-}
-async function getRuntimeState(key) {
-  const result=await pool.query("SELECT state_value FROM dashboard_runtime_state WHERE state_key=$1",[key]);
-  return result.rows[0]?.state_value ?? null;
-}
-async function setRuntimeState(key,value) {
-  await pool.query("INSERT INTO dashboard_runtime_state(state_key,state_value,updated_at) VALUES($1,$2::jsonb,NOW()) ON CONFLICT(state_key) DO UPDATE SET state_value=EXCLUDED.state_value,updated_at=NOW()",[key,JSON.stringify(value)]);
-}
-class PgSessionStore extends session.Store {
-  constructor(options){super(options);this.pool=options.pool;}
-  get(sid,cb){this.pool.query("SELECT sess FROM dashboard_sessions WHERE sid=$1 AND expire>NOW()",[sid]).then(r=>cb(null,r.rows[0]?.sess||null)).catch(cb);}
-  set(sid,sess,cb=()=>{}){const exp=sess.cookie?.expires?new Date(sess.cookie.expires):new Date(Date.now()+604800000);this.pool.query("INSERT INTO dashboard_sessions(sid,sess,expire) VALUES($1,$2::jsonb,$3) ON CONFLICT(sid) DO UPDATE SET sess=EXCLUDED.sess,expire=EXCLUDED.expire",[sid,JSON.stringify(sess),exp]).then(()=>cb(null)).catch(cb);}
-  touch(sid,sess,cb=()=>{}){this.set(sid,sess,cb);}
-  destroy(sid,cb=()=>{}){this.pool.query("DELETE FROM dashboard_sessions WHERE sid=$1",[sid]).then(()=>cb(null)).catch(cb);}
+function saveGuildSettings(guildId, settings) {
+  const all = readSettings();
+  all[guildId] = settings;
+  writeSettings(all);
 }
 function safeEqual(a, b) {
   const aa = Buffer.from(String(a || ""));
@@ -165,7 +193,7 @@ app.use(express.json({ limit: "10mb" }));
 app.use(session({
   name: "vr.dashboard.sid",
   secret: process.env.SESSION_SECRET,
-  store: new PgSessionStore({ pool }),
+  store: new (require("session-file-store")(session))({ path: path.join(DATA_DIR, "sessions"), ttl: 7 * 24 * 60 * 60, retries: 0 }),
   resave: false,
   rolling: true,
   saveUninitialized: false,
@@ -195,13 +223,14 @@ app.get("/style.css", (req, res) => {
   res.type("text/css").sendFile(path.join(__dirname, "style.css"));
 });
 
-app.get("/internal/settings", requireBotSecret, async (req, res) => { try { res.json(await readSettings()); } catch (e) { console.error("Settings read failed:",e); res.status(503).json({error:"Settings storage is unavailable."}); } });
-app.post("/internal/leveling/xp",requireBotSecret,async(req,res)=>{try{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^\d{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const g=await getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};await saveGuildSettings(guildId,g);res.json({ok:true});}catch(e){console.error("XP save failed:",e);res.status(503).json({error:"Settings storage is unavailable."});}});
+app.get("/internal/settings", requireBotSecret, (req, res) => {
+  res.json(readSettings());
+});
+app.post("/internal/leveling/xp",requireBotSecret,(req,res)=>{const guildId=String(req.body?.guildId||""),userId=String(req.body?.userId||"");if(!/^\d{17,20}$/.test(guildId)||!/^\d{17,20}$/.test(userId))return res.status(400).json({error:"Invalid IDs."});const all=readSettings(),g=all[guildId]||getGuildSettings(guildId);g.levelingMembers=g.levelingMembers||{};g.levelingMembers[userId]={xp:Math.max(0,Number(req.body.xp)||0),level:Math.max(0,Number(req.body.level)||0)};all[guildId]=g;writeSettings(all);res.json({ok:true});});
 
 app.get("/auth/discord", async (req, res, next) => {
   try {
     // Avoid creating one-time OAuth codes while this service is in a known provider cooldown.
-    const oauthRateLimitUntil = Number(await getRuntimeState("oauth-rate-limit") || 0);
     if (oauthRateLimitUntil > Date.now()) {
       const waitSeconds = Math.ceil((oauthRateLimitUntil - Date.now()) / 1000);
       res.set("Retry-After", String(waitSeconds));
@@ -252,7 +281,6 @@ app.get("/auth/invite", requireLogin, async (req, res) => {
 
 app.get("/auth/callback", async (req, res) => {
   try {
-    const oauthRateLimitUntil = Number(await getRuntimeState("oauth-rate-limit") || 0);
     const { code, state } = req.query;
     if (!code || !state || !safeEqual(state, req.session.oauthState)) {
       // A browser refresh can replay the callback after the one-time state
@@ -320,8 +348,8 @@ app.get("/auth/callback", async (req, res) => {
       oauthError.retryAfter = retryAfter;
       if (tokenResponse.status === 429) {
         const seconds = retryDelaySeconds(tokenResponse, tokenData);
-        const oauthRateLimitUntil = Date.now() + seconds * 1000;
-        try { await setRuntimeState("oauth-rate-limit", oauthRateLimitUntil); } catch (persistError) { console.error("Could not persist OAuth cooldown:", persistError.message); }
+        oauthRateLimitUntil = Date.now() + seconds * 1000;
+        try { persistOAuthCooldown(oauthRateLimitUntil); } catch (persistError) { console.error("Could not persist OAuth cooldown:", persistError.message); }
         // Avoid immediately retrying the same user's guild list after a token
         // exchange rate limit; the provider cooldown applies to this service.
         guildListCache.clear();
@@ -380,7 +408,7 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     }
     // Return every server granted by Discord OAuth so the picker is never
     // blank just because a member lacks Manage Server permission.
-    res.json(await Promise.all(userGuilds.map(async g => {
+    res.json(userGuilds.map(g => {
       const canManage = canManageGuild(g);
       return {
         id: g.id,
@@ -389,9 +417,9 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
         canManage,
         botPresent: botMap.has(String(g.id)),
         botServiceAvailable,
-        settings: canManage ? await getGuildSettings(g.id) : null
+        settings: canManage ? getGuildSettings(g.id) : null
       };
-    })));
+    }));
   } catch (error) {
     console.error("Guild list error:", error);
     const message = /rate-limit/i.test(error.message)
@@ -439,7 +467,9 @@ app.get("/api/guilds/:guildId/channels", requireLogin, checkGuildAccess, async (
 
 app.get("/api/guilds/:guildId/roles", requireLogin, checkGuildAccess, async (req,res)=>{try{const data=await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/roles`);res.json(data.roles||[]);}catch(error){res.status(502).json({error:error.message||"Could not load roles."});}});
 
-app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => { try { res.json(await getGuildSettings(req.params.guildId)); } catch(e) { console.error("Settings read failed:",e); res.status(503).json({error:"Could not load saved server settings."}); } });
+app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, (req, res) => {
+  res.json(getGuildSettings(req.params.guildId));
+});
 
 app.get("/api/youtube/search", requireLogin, async (req,res)=>{
   const query=String(req.query.q||"").trim().slice(0,100);
@@ -479,7 +509,7 @@ app.get("/api/youtube/search", requireLogin, async (req,res)=>{
  });
 app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => {
   const body = req.body || {};
-  const previous = await getGuildSettings(req.params.guildId);
+  const previous = getGuildSettings(req.params.guildId);
   let resolvedYoutubeChannelId = (String(body.youtubeChannelUrl || "").match(/youtube\.com\/channel\/(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "";
   if (Object.prototype.hasOwnProperty.call(body, "youtubeEnabled") && !resolvedYoutubeChannelId && body.youtubeChannelUrl) {
     try {
@@ -592,7 +622,7 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
   if (settings.welcomeEnabled && !settings.welcomeChannelId) {
     return res.status(400).json({ error: "Choose a welcome channel first." });
   }
-  try { await saveGuildSettings(req.params.guildId, settings); } catch(e) { console.error("Settings save failed:",e); return res.status(503).json({error:"Could not save server settings."}); }
+  saveGuildSettings(req.params.guildId, settings);
   res.json({ ok: true, settings });
 });
 
@@ -626,7 +656,7 @@ res.json({ok:true});
 });
 app.post("/api/guilds/:guildId/test-welcome", requireLogin, checkGuildAccess, async (req, res) => {
   try {
-    const settings = await getGuildSettings(req.params.guildId);
+    const settings = getGuildSettings(req.params.guildId);
     if (!settings.welcomeChannelId) return res.status(400).json({ error: "Save a welcome channel first." });
     // Welcome tests can render a full dynamic image before sending. Give this
     // one operation a longer deadline instead of the generic 15-second API limit.
@@ -645,7 +675,7 @@ app.post("/api/guilds/:guildId/test-welcome", requireLogin, checkGuildAccess, as
 
 app.post("/api/guilds/:guildId/test-goodbye",requireLogin,checkGuildAccess,async(req,res)=>{
  try{
-  const settings=await getGuildSettings(req.params.guildId);
+  const settings=getGuildSettings(req.params.guildId);
   if(!settings.goodbyeChannelId)return res.status(400).json({error:"Save a Goodbye channel first."});
   await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-goodbye",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});
   res.json({ok:true});
@@ -655,8 +685,8 @@ app.post("/api/guilds/:guildId/test-goodbye",requireLogin,checkGuildAccess,async
 app.post("/api/guilds/:guildId/test-level-card", requireLogin, checkGuildAccess, async (req,res)=>{
  try{const leveling=req.body?.leveling||{};if(!leveling.channelId)return res.status(400).json({error:"Choose a Level Up announcement channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-level-card",{method:"POST",body:JSON.stringify({leveling}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send rank-card test."});}
 });
-app.post("/api/guilds/:guildId/test-youtube",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=await getGuildSettings(req.params.guildId);if(!settings.youtubeDestinationId)return res.status(400).json({error:"Choose a YouTube notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-youtube",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send YouTube preview."});}});
-app.post("/api/guilds/:guildId/test-kick",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=await getGuildSettings(req.params.guildId);if(!settings.kickDestinationId)return res.status(400).json({error:"Choose a Kick notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-kick",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send Kick preview."});}});
+app.post("/api/guilds/:guildId/test-youtube",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=getGuildSettings(req.params.guildId);if(!settings.youtubeDestinationId)return res.status(400).json({error:"Choose a YouTube notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-youtube",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send YouTube preview."});}});
+app.post("/api/guilds/:guildId/test-kick",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=getGuildSettings(req.params.guildId);if(!settings.kickDestinationId)return res.status(400).json({error:"Choose a Kick notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-kick",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send Kick preview."});}});
 
 app.get("/health", (req, res) => res.json({ status: "ok", service: "dashboard" }));
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
