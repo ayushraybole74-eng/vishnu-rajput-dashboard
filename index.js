@@ -472,6 +472,13 @@ async function checkGuildAccess(req, res, next) {
     next();
   } catch (error) {
     const status = /not in this server/i.test(error.message) ? 400 : 502;
+    console.error("[dashboard] guild access verification failed", {
+      guildId: String(req.params.guildId || ""),
+      status,
+      errorName: error.name || "Error",
+      message: String(error.message || "Unknown error").slice(0, 240),
+      cause: error.cause ? String(error.cause.message || error.cause).slice(0, 160) : null
+    });
     res.status(status).json({ error: error.message || "Could not verify server access." });
   }
 }
