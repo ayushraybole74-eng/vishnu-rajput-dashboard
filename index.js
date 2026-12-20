@@ -211,8 +211,21 @@ async function botRequest(config, route, options = {}) {
       ...(options.headers || {})
     }
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `Bot service returned ${response.status}`);
+  const rawBody = await response.text();
+  let data = {};
+  try { data = rawBody ? JSON.parse(rawBody) : {}; } catch {
+    data = { error: rawBody.slice(0, 300) || "Bot service returned a non-JSON response." };
+  }
+  if (!response.ok) {
+    const rawError = data && typeof data.error === "string"
+      ? data.error
+      : data && data.error != null
+        ? JSON.stringify(data.error)
+        : `Bot service returned HTTP ${response.status}`;
+    const error = new Error(String(rawError).slice(0, 500));
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
@@ -436,7 +449,11 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
         console.warn("Bot service is not configured; returning Discord server list without bot status.");
       }
     } catch (botError) {
-      console.error("Bot guild lookup unavailable:", botError.message);
+      console.error("Bot guild lookup unavailable:", {
+        status: Number(botError?.status) || null,
+        name: String(botError?.name || "Error"),
+        message: String(botError?.message || botError).slice(0, 500)
+      });
     }
     // Return every server granted by Discord OAuth so the picker is never
     // blank just because a member lacks Manage Server permission.
