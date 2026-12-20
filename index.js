@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const express = require("express");
+require("express-async-errors");
 const session = require("express-session");
 const crypto = require("crypto");
 const fs = require("fs");
@@ -760,6 +761,30 @@ app.post("/api/guilds/:guildId/test-level-card", requireLogin, checkGuildAccess,
 });
 app.post("/api/guilds/:guildId/test-youtube",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=await getGuildSettings(req.params.guildId);if(!settings.youtubeDestinationId)return res.status(400).json({error:"Choose a YouTube notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-youtube",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send YouTube preview."});}});
 app.post("/api/guilds/:guildId/test-kick",requireLogin,checkGuildAccess,async(req,res)=>{try{const settings=await getGuildSettings(req.params.guildId);if(!settings.kickDestinationId)return res.status(400).json({error:"Choose a Kick notification channel first."});await botRequest(req.botConfig,"/internal/guilds/"+encodeURIComponent(req.params.guildId)+"/test-kick",{method:"POST",body:JSON.stringify({settings}),signal:AbortSignal.timeout(30000)});res.json({ok:true});}catch(e){res.status(502).json({error:e.message||"Could not send Kick preview."});}});
+
+// Centralized API diagnostics: preserve the failing route and a request ID,
+// while keeping secrets, cookies, tokens and database connection strings out of responses.
+app.use((error, req, res, next) => {
+  const requestId = crypto.randomUUID();
+  const status = Number(error?.status || error?.statusCode) || 500;
+  console.error("[dashboard] unhandled request error", {
+    requestId,
+    method: req.method,
+    route: String(req.path || req.url || "").split("?")[0],
+    status,
+    name: String(error?.name || "Error"),
+    message: String(error?.message || error).slice(0, 500),
+    stack: String(error?.stack || "").slice(0, 2500)
+  });
+  if (res.headersSent) return next(error);
+  const safeStatus = status >= 400 && status < 600 ? status : 500;
+  res.status(safeStatus).json({
+    error: safeStatus >= 500 ? "Dashboard backend request failed. Check the diagnostic details." : String(error?.message || "Request failed"),
+    code: "DASHBOARD_REQUEST_FAILED",
+    route: String(req.path || req.url || "").split("?")[0],
+    requestId
+  });
+});
 
 app.get("/health", (req, res) => res.json({ status: "ok", service: "dashboard" }));
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
