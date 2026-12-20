@@ -497,7 +497,7 @@ async function getManageableUserGuild(req) {
 
 // Database-backed settings stay accessible during a temporary bot API outage.
 // Discord Manage Server permission is still required.
-async function checkUserGuildAccess(req,res,next){
+async async function checkUserGuildAccess(req,res,next){
   try{
     const guild=await getManageableUserGuild(req);
     if(!guild)return res.status(403).json({error:"Manage Server permission is required."});
