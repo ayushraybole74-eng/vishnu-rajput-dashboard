@@ -86,8 +86,13 @@ $("save-joinroles").addEventListener("click",async()=>{
 
 async function api(url, options={}) {
  const response=await fetch(url,{...options,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...(options.headers||{})}});
- const data=await response.json().catch(()=>({}));
- if(!response.ok) throw new Error(data.error||"Request failed");
+ const raw=await response.text();
+ let data={};
+ try { data=raw?JSON.parse(raw):{}; } catch {}
+ if(!response.ok) {
+  const detail=String(data.error||raw||"").replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim().slice(0,180);
+  throw new Error(detail||`Request failed (HTTP ${response.status})`);
+ }
  return data;
 }
 function showPage(page) {

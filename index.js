@@ -26,6 +26,9 @@ const pool = process.env.DATABASE_URL ? new Pool({
 if (process.env.VERCEL && !pool) throw new Error("DATABASE_URL is required for Vercel deployments.");
 const guildListCache = new Map();
 const GUILD_CACHE_TTL_MS = 5 * 60 * 1000;
+// Reuse the guild permissions already fetched for the server picker across the
+// settings/channels/roles requests that the browser starts together.
+const SESSION_GUILD_ACCESS_TTL_MS = 60 * 1000;
 let oauthRateLimitUntil = 0;
 const oauthCodeRequests = new Map();
 
@@ -208,8 +211,21 @@ async function botRequest(config, route, options = {}) {
       ...(options.headers || {})
     }
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `Bot service returned ${response.status}`);
+  const rawBody = await response.text();
+  let data = {};
+  try { data = rawBody ? JSON.parse(rawBody) : {}; } catch {
+    data = { error: rawBody.slice(0, 300) || "Bot service returned a non-JSON response." };
+  }
+  if (!response.ok) {
+    const rawError = data && typeof data.error === "string"
+      ? data.error
+      : data && data.error != null
+        ? JSON.stringify(data.error)
+        : `Bot service returned HTTP ${response.status}`;
+    const error = new Error(String(rawError).slice(0, 500));
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
@@ -417,6 +433,10 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
     // Load the user's Discord servers independently from the bot service.
     // A temporary bot/API outage must not hide the server picker after login.
     const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
+    req.session.guildAccessCache = {
+      fetchedAt: Date.now(),
+      guilds: userGuilds.map(g => ({ id: String(g.id), permissions: String(g.permissions || "0") }))
+    };
     let botMap = new Map();
     let botServiceAvailable = false;
     try {
@@ -429,7 +449,11 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
         console.warn("Bot service is not configured; returning Discord server list without bot status.");
       }
     } catch (botError) {
-      console.error("Bot guild lookup unavailable:", botError.message);
+      console.error("Bot guild lookup unavailable:", {
+        status: Number(botError?.status) || null,
+        name: String(botError?.name || "Error"),
+        message: String(botError?.message || botError).slice(0, 500)
+      });
     }
     // Return every server granted by Discord OAuth so the picker is never
     // blank just because a member lacks Manage Server permission.
@@ -462,8 +486,18 @@ async function checkGuildAccess(req, res, next) {
   try {
     const config = botConfig();
     if (!config) return res.status(503).json({ error: "Bot connection is not configured yet." });
-    const userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
-    const userGuild = userGuilds.find(g => g.id === req.params.guildId);
+    const cachedAccess = req.session.guildAccessCache;
+    let userGuilds;
+    if (cachedAccess && Array.isArray(cachedAccess.guilds) && Date.now() - Number(cachedAccess.fetchedAt || 0) < SESSION_GUILD_ACCESS_TTL_MS) {
+      userGuilds = cachedAccess.guilds;
+    } else {
+      userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
+      req.session.guildAccessCache = {
+        fetchedAt: Date.now(),
+        guilds: userGuilds.map(g => ({ id: String(g.id), permissions: String(g.permissions || "0") }))
+      };
+    }
+    const userGuild = userGuilds.find(g => String(g.id) === String(req.params.guildId));
     if (!userGuild || !canManageGuild(userGuild)) {
       return res.status(403).json({ error: "Manage Server permission is required." });
     }
@@ -472,6 +506,13 @@ async function checkGuildAccess(req, res, next) {
     next();
   } catch (error) {
     const status = /not in this server/i.test(error.message) ? 400 : 502;
+    console.error("[dashboard] guild access verification failed", {
+      guildId: String(req.params.guildId || ""),
+      status,
+      errorName: error.name || "Error",
+      message: String(error.message || "Unknown error").slice(0, 240),
+      cause: error.cause ? String(error.cause.message || error.cause).slice(0, 160) : null
+    });
     res.status(status).json({ error: error.message || "Could not verify server access." });
   }
 }
