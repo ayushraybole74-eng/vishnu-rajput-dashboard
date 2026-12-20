@@ -209,7 +209,11 @@ async function botRequest(config, route, options = {}) {
     }
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `Bot service returned ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(data.error || data.message || `Bot service returned ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
@@ -471,7 +475,7 @@ async function checkGuildAccess(req, res, next) {
     req.botConfig = config;
     next();
   } catch (error) {
-    const status = /not in this server/i.test(error.message) ? 400 : 502;
+    const status = /not in this server/i.test(error.message) ? 400 : (Number.isInteger(error.status) ? error.status : 502);
     res.status(status).json({ error: error.message || "Could not verify server access." });
   }
 }
@@ -486,11 +490,11 @@ app.get("/api/guilds/:guildId/channels", requireLogin, checkGuildAccess, async (
     res.set("Cache-Control", "no-store, no-cache, must-revalidate");
     res.json({ channels, diagnostic });
   } catch (error) {
-    res.status(502).json({ error: error.message || "Could not load channels." });
+    res.status(Number.isInteger(error.status) ? error.status : 502).json({ error: error.message || "Could not load channels." });
   }
 });
 
-app.get("/api/guilds/:guildId/roles", requireLogin, checkGuildAccess, async (req,res)=>{try{const data=await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/roles`);res.json(data.roles||[]);}catch(error){res.status(502).json({error:error.message||"Could not load roles."});}});
+app.get("/api/guilds/:guildId/roles", requireLogin, checkGuildAccess, async (req,res)=>{try{const data=await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/roles`);res.json(data.roles||[]);}catch(error){res.status(Number.isInteger(error.status)?error.status:502).json({error:error.message||"Could not load roles."});}});
 
 app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => {
   res.json(await getGuildSettings(req.params.guildId));
