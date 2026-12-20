@@ -85,9 +85,21 @@ $("save-joinroles").addEventListener("click",async()=>{
 });
 
 async function api(url, options={}) {
- const response=await fetch(url,{...options,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...(options.headers||{})}});
- const data=await response.json().catch(()=>({}));
- if(!response.ok) throw new Error(data.error||"Request failed");
+ let response;
+ try {
+  response=await fetch(url,{...options,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...(options.headers||{})}});
+ } catch(error) {
+  const reason=error?.message||"connection failed";
+  throw new Error(`NETWORK ERROR calling ${url}: ${reason}`);
+ }
+ const raw=await response.text();
+ let data={};
+ try { data=raw?JSON.parse(raw):{}; } catch { data={}; }
+ if(!response.ok) {
+  const detail=String(data.error||data.message||data.details||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,400);
+  const status=`HTTP ${response.status}${response.statusText?" "+response.statusText:""}`;
+  throw new Error(detail?`${status} — ${detail}`:`${status} — server returned no error details`);
+ }
  return data;
 }
 function showPage(page) {
