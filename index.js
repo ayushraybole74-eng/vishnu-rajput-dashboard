@@ -482,38 +482,45 @@ app.get("/api/guilds", requireLogin, async (req, res) => {
   }
 });
 
-async function checkGuildAccess(req, res, next) {
-  try {
-    const config = botConfig();
-    if (!config) return res.status(503).json({ error: "Bot connection is not configured yet." });
-    const cachedAccess = req.session.guildAccessCache;
-    let userGuilds;
-    if (cachedAccess && Array.isArray(cachedAccess.guilds) && Date.now() - Number(cachedAccess.fetchedAt || 0) < SESSION_GUILD_ACCESS_TTL_MS) {
-      userGuilds = cachedAccess.guilds;
-    } else {
-      userGuilds = await getUserGuilds(req.session.user.id, req.session.accessToken);
-      req.session.guildAccessCache = {
-        fetchedAt: Date.now(),
-        guilds: userGuilds.map(g => ({ id: String(g.id), permissions: String(g.permissions || "0") }))
-      };
-    }
-    const userGuild = userGuilds.find(g => String(g.id) === String(req.params.guildId));
-    if (!userGuild || !canManageGuild(userGuild)) {
-      return res.status(403).json({ error: "Manage Server permission is required." });
-    }
-    await botRequest(config, `/internal/guilds/${encodeURIComponent(req.params.guildId)}`);
-    req.botConfig = config;
+async function getManageableUserGuild(req) {
+  const cachedAccess=req.session.guildAccessCache;
+  let userGuilds;
+  if(cachedAccess&&Array.isArray(cachedAccess.guilds)&&Date.now()-Number(cachedAccess.fetchedAt||0)<SESSION_GUILD_ACCESS_TTL_MS){
+    userGuilds=cachedAccess.guilds;
+  }else{
+    userGuilds=await getUserGuilds(req.session.user.id,req.session.accessToken);
+    req.session.guildAccessCache={fetchedAt:Date.now(),guilds:userGuilds.map(g=>({id:String(g.id),permissions:String(g.permissions||"0")}))};
+  }
+  const guild=userGuilds.find(g=>String(g.id)===String(req.params.guildId));
+  return guild&&canManageGuild(guild)?guild:null;
+}
+
+// Database-backed settings stay accessible during a temporary bot API outage.
+// Discord Manage Server permission is still required.
+async function checkUserGuildAccess(req,res,next){
+  try{
+    const guild=await getManageableUserGuild(req);
+    if(!guild)return res.status(403).json({error:"Manage Server permission is required."});
     next();
-  } catch (error) {
-    const status = /not in this server/i.test(error.message) ? 400 : 502;
-    console.error("[dashboard] guild access verification failed", {
-      guildId: String(req.params.guildId || ""),
-      status,
-      errorName: error.name || "Error",
-      message: String(error.message || "Unknown error").slice(0, 240),
-      cause: error.cause ? String(error.cause.message || error.cause).slice(0, 160) : null
-    });
-    res.status(status).json({ error: error.message || "Could not verify server access." });
+  }catch(error){
+    console.error("[dashboard] user guild permission check failed",{guildId:String(req.params.guildId||""),message:String(error.message||error).slice(0,200)});
+    res.status(error.status===429?429:502).json({error:error.message||"Could not verify your Discord server permissions."});
+  }
+}
+
+async function checkGuildAccess(req,res,next){
+  try{
+    const config=botConfig();
+    if(!config)return res.status(503).json({error:"Bot connection is not configured yet."});
+    const guild=await getManageableUserGuild(req);
+    if(!guild)return res.status(403).json({error:"Manage Server permission is required."});
+    await botRequest(config,`/internal/guilds/${encodeURIComponent(req.params.guildId)}`);
+    req.botConfig=config;
+    next();
+  }catch(error){
+    const status=error.status===401?503:/not in this server/i.test(error.message)?400:error.status===429?429:502;
+    console.error("[dashboard] guild access verification failed",{guildId:String(req.params.guildId||""),status,errorName:error.name||"Error",message:String(error.message||"Unknown error").slice(0,240),cause:error.cause?String(error.cause.message||error.cause).slice(0,160):null});
+    res.status(status).json({error:error.message||"Could not verify server access."});
   }
 }
 
@@ -533,7 +540,7 @@ app.get("/api/guilds/:guildId/channels", requireLogin, checkGuildAccess, async (
 
 app.get("/api/guilds/:guildId/roles", requireLogin, checkGuildAccess, async (req,res)=>{try{const data=await botRequest(req.botConfig,`/internal/guilds/${encodeURIComponent(req.params.guildId)}/roles`);res.json(data.roles||[]);}catch(error){res.status(502).json({error:error.message||"Could not load roles."});}});
 
-app.get("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => {
+app.get("/api/guilds/:guildId/settings", requireLogin, checkUserGuildAccess, async (req, res) => {
   res.json(await getGuildSettings(req.params.guildId));
 });
 
@@ -573,7 +580,7 @@ app.get("/api/youtube/search", requireLogin, async (req,res)=>{
    res.set("Cache-Control","no-store");res.json({channels});
   }catch(error){console.error("YouTube channel search error:",error.message);res.status(502).json({error:error.message||"Could not search YouTube channels."});}
  });
-app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (req, res) => {
+app.put("/api/guilds/:guildId/settings", requireLogin, checkUserGuildAccess, async (req, res) => {
   const body = req.body || {};
   const previous = await getGuildSettings(req.params.guildId);
   let resolvedYoutubeChannelId = (String(body.youtubeChannelUrl || "").match(/youtube\.com\/channel\/(UC[\w-]{20,})/) || [])[1] || String(body.youtubeChannelUrl || "").trim().match(/^UC[\w-]{20,}$/)?.[0] || "";
