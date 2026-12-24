@@ -3286,6 +3286,12 @@ function renderLeaderboardPreview(){
  podium.innerHTML=[rows[1]?memberCard(rows[1],2,false):"",rows[0]?memberCard(rows[0],1,true):"",rows[2]?memberCard(rows[2],3,false):""].join("");
  list.innerHTML=rows.slice(3).map((m,i)=>memberCard(m,i+4,false)).join("");
 }
+function updateLeaderboardBackgroundPreview(){
+ const preview=$("leaderboard-live-preview");if(!preview)return;
+ const enabled=$("leaderboard-background-enabled")?.checked!==false,url=$("leaderboard-background")?.value.trim()||"";
+ preview.style.backgroundImage=enabled&&/^https:\/\//i.test(url)?'linear-gradient(rgba(5,10,25,.48),rgba(5,10,25,.48)),url("'+url.replace(/["\\]/g,"")+'")':"";
+ preview.style.backgroundSize="cover";preview.style.backgroundPosition="center";
+}
 async function loadLeaderboardPage(){
  if(!selectedGuild)return;
  const status=$("leaderboard-status");if(status)status.textContent="Loading…";
@@ -3306,6 +3312,9 @@ $("leaderboard-opacity")?.addEventListener("input",()=> $("leaderboard-opacity-v
 $("leaderboard-title")?.addEventListener("input",()=>{const el=$("lb-preview-title");if(el)el.textContent=$("leaderboard-title").value||"SERVER LEADERBOARD";});
 $("leaderboard-save")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});s.textContent="Leaderboard settings saved for this server."; }catch(e){s.textContent=e.message;}});
 $("leaderboard-send")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Sending image…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});await api("/api/guilds/"+selectedGuild.id+"/leaderboard/send",{method:"POST",body:JSON.stringify({channelId:$("leaderboard-channel").value})});s.textContent="Leaderboard image sent to Discord."; }catch(e){s.textContent=e.message;}});
+$("leaderboard-open-gallery")?.addEventListener("click",()=>openKoyaImagePicker({inputId:"leaderboard-background",previewFn:updateLeaderboardBackgroundPreview,title:"Choose leaderboard background"}));
+$("leaderboard-background")?.addEventListener("input",updateLeaderboardBackgroundPreview);
+$("leaderboard-background-enabled")?.addEventListener("change",updateLeaderboardBackgroundPreview);
 document.querySelectorAll("[data-lb-category]").forEach(btn=>btn.addEventListener("click",()=>{leaderboardCategory=btn.dataset.lbCategory;document.querySelectorAll("[data-lb-category]").forEach(x=>x.classList.toggle("selected",x===btn));refreshLeaderboardPreview();}));
 document.querySelectorAll("[data-lb-bg]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-lb-bg]").forEach(x=>x.classList.toggle("selected",x===btn));const styles={aurora:"linear-gradient(135deg,#172b55,#7153a6)",midnight:"linear-gradient(135deg,#101827,#34445d)",violet:"linear-gradient(135deg,#30165d,#8b4fa8)",ocean:"linear-gradient(135deg,#063b55,#277d91)"};leaderboardBackgroundPreset=btn.dataset.lbBg;const preview=$("leaderboard-live-preview");if(preview)preview.style.background=styles[leaderboardBackgroundPreset]||styles.aurora;}));
 
