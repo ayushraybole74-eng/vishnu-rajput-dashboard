@@ -93,16 +93,17 @@ async function api(url, options={}) {
 function showPage(page) {
  $("overview-page").classList.toggle("hidden",page!=="overview");
  $("welcome-page").classList.toggle("hidden",page!=="welcome");
- $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social","logs","leveling"].includes(page));
+ $("coming-page").classList.toggle("hidden",["overview","welcome","goodbye","autoroles","automod","joinroles","botprofile","social","logs","leveling","leaderboard"].includes(page));
  $("automod-page").classList.toggle("hidden",page!=="automod");
  $("goodbye-page").classList.toggle("hidden",page!=="goodbye");
  $("autoroles-page").classList.toggle("hidden",page!=="autoroles");
  $("joinroles-page").classList.toggle("hidden",page!=="joinroles");
   $("botprofile-page").classList.toggle("hidden",page!=="botprofile");
-  $("social-page").classList.toggle("hidden",page!=="social");$("logs-page")?.classList.toggle("hidden",page!=="logs");$("leveling-page")?.classList.toggle("hidden",page!=="leveling");
- const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":page==="leveling"?"Leveling System":moduleInfo[page]?.[0]||"Overview";
+  $("social-page").classList.toggle("hidden",page!=="social");$("logs-page")?.classList.toggle("hidden",page!=="logs");$("leveling-page")?.classList.toggle("hidden",page!=="leveling");$("leaderboard-page")?.classList.toggle("hidden",page!=="leaderboard");
+ const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":page==="leveling"?"Leveling System":page==="leaderboard"?"Leaderboard":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
+ if(page==="leaderboard")loadLeaderboardPage();
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
  document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
 }
@@ -128,6 +129,7 @@ $("goodbye-back").addEventListener("click",showServerSelection);
 $("autoroles-back").addEventListener("click",showServerSelection);
 $("profile-back").addEventListener("click",showServerSelection);
 $("social-back").addEventListener("click",showServerSelection);$("logs-back")?.addEventListener("click",showServerSelection);$("leveling-back")?.addEventListener("click",showServerSelection);
+$("leaderboard-back")?.addEventListener("click",showServerSelection);
 $("refresh").addEventListener("click",loadGuilds);
 $("refresh-servers-select").addEventListener("click",loadGuilds);
 function renderTopGuildMenu(){
@@ -3261,3 +3263,25 @@ init();
   node.addEventListener("pointerup",stop);node.addEventListener("pointercancel",stop);
  });
 })();
+
+
+async function loadLeaderboardPage(){
+ if(!selectedGuild)return;
+ const status=$("leaderboard-status");if(status)status.textContent="Loading…";
+ try{
+  const [cfg,channelData]=await Promise.all([api("/api/guilds/"+selectedGuild.id+"/leaderboard"),api("/api/guilds/"+selectedGuild.id+"/channels")]);
+  const select=$("leaderboard-channel"),channels=Array.isArray(channelData.channels)?channelData.channels:[];
+  select.innerHTML='<option value="">Choose channel</option>'+channels.map(ch=>'<option value="'+escapeHtml(ch.id)+'"># '+escapeHtml(ch.name)+'</option>').join("");
+  $("leaderboard-enabled").checked=!!cfg.enabled;$("leaderboard-title").value=cfg.title||"SERVER LEADERBOARD";$("leaderboard-channel").value=cfg.channelId||"";
+  $("leaderboard-background").value=cfg.backgroundImage||"";$("leaderboard-opacity").value=cfg.overlayOpacity??48;$("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%";
+  $("leaderboard-interval").value=cfg.interval||"weekly";$("leaderboard-custom-days").value=cfg.customDays||7;$("leaderboard-custom-wrap").classList.toggle("hidden",cfg.interval!=="custom");
+  $("lb-preview-title").textContent=$("leaderboard-title").value;status.textContent="";
+ }catch(e){if(status)status.textContent=e.message;}
+}
+function readLeaderboard(){return {enabled:$("leaderboard-enabled").checked,title:$("leaderboard-title").value.trim(),channelId:$("leaderboard-channel").value,backgroundImage:$("leaderboard-background").value.trim(),overlayOpacity:Number($("leaderboard-opacity").value),interval:$("leaderboard-interval").value,customDays:Number($("leaderboard-custom-days").value)||7};}
+$("leaderboard-interval")?.addEventListener("change",()=> $("leaderboard-custom-wrap").classList.toggle("hidden",$("leaderboard-interval").value!=="custom"));
+$("leaderboard-opacity")?.addEventListener("input",()=> $("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%");
+$("leaderboard-title")?.addEventListener("input",()=> $("lb-preview-title").textContent=$("leaderboard-title").value||"SERVER LEADERBOARD");
+$("leaderboard-save")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});s.textContent="Leaderboard settings saved for this server.";}catch(e){s.textContent=e.message;}});
+$("leaderboard-send")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Sending image…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});await api("/api/guilds/"+selectedGuild.id+"/leaderboard/send",{method:"POST",body:JSON.stringify({channelId:$("leaderboard-channel").value})});s.textContent="Leaderboard image sent to Discord.";}catch(e){s.textContent=e.message;}});
+
