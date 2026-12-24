@@ -103,6 +103,7 @@ function showPage(page) {
  const title=page==="welcome"?"Welcome":page==="automod"?"Auto Moderation":page==="joinroles"?"Join Roles":page==="botprofile"?"Server Bot Profile":page==="social"?"Social Notifications":page==="logs"?"Audit Logs":page==="leveling"?"Leveling System":page==="leaderboard"?"Leaderboard":moduleInfo[page]?.[0]||"Overview";
  $("page-title").textContent=title;
  $("heading-title").textContent=title;
+ if(page==="leaderboard")loadLeaderboardPage();
  if(moduleInfo[page]){$("coming-title").textContent=moduleInfo[page][0];$("coming-description").textContent=moduleInfo[page][1];}
  document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
 }
