@@ -3266,6 +3266,7 @@ init();
 
 
 let leaderboardCategory="overall";
+let leaderboardBackgroundPreset="aurora";
 let leaderboardMembers=[];
 async function refreshLeaderboardPreview(){
  if(!selectedGuild)return;
@@ -3293,18 +3294,18 @@ async function loadLeaderboardPage(){
   const select=$("leaderboard-channel"),channels=Array.isArray(channelData.channels)?channelData.channels:[];
   select.innerHTML='<option value="">Choose channel</option>'+channels.map(ch=>'<option value="'+escapeHtml(ch.id)+'"># '+escapeHtml(ch.name)+'</option>').join("");
   $("leaderboard-enabled").checked=!!cfg.enabled;$("leaderboard-title").value=cfg.title||"SERVER LEADERBOARD";$("leaderboard-channel").value=cfg.channelId||"";
-  $("leaderboard-background").value=cfg.backgroundImage||"";$("leaderboard-background-enabled").checked=cfg.backgroundEnabled!==false;$("leaderboard-opacity").value=cfg.overlayOpacity??48;$("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%";
+  $("leaderboard-background").value=cfg.backgroundImage||"";$("leaderboard-background-enabled").checked=cfg.backgroundEnabled!==false;leaderboardBackgroundPreset=cfg.backgroundPreset||"aurora";document.querySelectorAll("[data-lb-bg]").forEach(x=>x.classList.toggle("selected",x.dataset.lbBg===leaderboardBackgroundPreset));$("leaderboard-opacity").value=cfg.overlayOpacity??48;$("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%";
   $("leaderboard-interval").value=cfg.interval||"weekly";$("leaderboard-custom-days").value=cfg.customDays||7;$("leaderboard-custom-wrap").classList.toggle("hidden",cfg.interval!=="custom");
   if(status)status.textContent="";
   await refreshLeaderboardPreview();
  }catch(e){if(status)status.textContent=e.message;}
 }
-function readLeaderboard(){return {enabled:$("leaderboard-enabled").checked,title:$("leaderboard-title").value.trim(),channelId:$("leaderboard-channel").value,backgroundImage:$("leaderboard-background").value.trim(),backgroundEnabled:$("leaderboard-background-enabled").checked,overlayOpacity:Number($("leaderboard-opacity").value),interval:$("leaderboard-interval").value,customDays:Number($("leaderboard-custom-days").value)||7};}
+function readLeaderboard(){return {enabled:$("leaderboard-enabled").checked,title:$("leaderboard-title").value.trim(),channelId:$("leaderboard-channel").value,backgroundImage:$("leaderboard-background").value.trim(),backgroundEnabled:$("leaderboard-background-enabled").checked,backgroundPreset:leaderboardBackgroundPreset,overlayOpacity:Number($("leaderboard-opacity").value),interval:$("leaderboard-interval").value,customDays:Number($("leaderboard-custom-days").value)||7};}
 $("leaderboard-interval")?.addEventListener("change",()=> $("leaderboard-custom-wrap").classList.toggle("hidden",$("leaderboard-interval").value!=="custom"));
 $("leaderboard-opacity")?.addEventListener("input",()=> $("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%");
 $("leaderboard-title")?.addEventListener("input",()=>{const el=$("lb-preview-title");if(el)el.textContent=$("leaderboard-title").value||"SERVER LEADERBOARD";});
 $("leaderboard-save")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});s.textContent="Leaderboard settings saved for this server."; }catch(e){s.textContent=e.message;}});
 $("leaderboard-send")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Sending image…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});await api("/api/guilds/"+selectedGuild.id+"/leaderboard/send",{method:"POST",body:JSON.stringify({channelId:$("leaderboard-channel").value})});s.textContent="Leaderboard image sent to Discord."; }catch(e){s.textContent=e.message;}});
 document.querySelectorAll("[data-lb-category]").forEach(btn=>btn.addEventListener("click",()=>{leaderboardCategory=btn.dataset.lbCategory;document.querySelectorAll("[data-lb-category]").forEach(x=>x.classList.toggle("selected",x===btn));refreshLeaderboardPreview();}));
-document.querySelectorAll("[data-lb-bg]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-lb-bg]").forEach(x=>x.classList.toggle("selected",x===btn));const styles={aurora:"linear-gradient(135deg,#172b55,#7153a6)",midnight:"linear-gradient(135deg,#101827,#34445d)",violet:"linear-gradient(135deg,#30165d,#8b4fa8)",ocean:"linear-gradient(135deg,#063b55,#277d91)"};const preview=$("leaderboard-live-preview");if(preview)preview.style.background=styles[btn.dataset.lbBg]||styles.aurora;}));
+document.querySelectorAll("[data-lb-bg]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-lb-bg]").forEach(x=>x.classList.toggle("selected",x===btn));const styles={aurora:"linear-gradient(135deg,#172b55,#7153a6)",midnight:"linear-gradient(135deg,#101827,#34445d)",violet:"linear-gradient(135deg,#30165d,#8b4fa8)",ocean:"linear-gradient(135deg,#063b55,#277d91)"};leaderboardBackgroundPreset=btn.dataset.lbBg;const preview=$("leaderboard-live-preview");if(preview)preview.style.background=styles[leaderboardBackgroundPreset]||styles.aurora;}));
 
