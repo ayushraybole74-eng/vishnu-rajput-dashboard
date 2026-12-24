@@ -129,7 +129,8 @@ $("goodbye-back").addEventListener("click",showServerSelection);
 $("autoroles-back").addEventListener("click",showServerSelection);
 $("profile-back").addEventListener("click",showServerSelection);
 $("social-back").addEventListener("click",showServerSelection);$("logs-back")?.addEventListener("click",showServerSelection);$("leveling-back")?.addEventListener("click",showServerSelection);
-$("leaderboard-back")?.addEventListener("click",showServerSelection);\n$("refresh").addEventListener("click",loadGuilds);
+$("leaderboard-back")?.addEventListener("click",showServerSelection);
+$("refresh").addEventListener("click",loadGuilds);
 $("refresh-servers-select").addEventListener("click",loadGuilds);
 function renderTopGuildMenu(){
  const host=$("top-guild-list");if(!host)return;
