@@ -3265,6 +3265,27 @@ init();
 })();
 
 
+let leaderboardCategory="overall";
+let leaderboardBackgroundPreset="aurora";
+let leaderboardMembers=[];
+async function refreshLeaderboardPreview(){
+ if(!selectedGuild)return;
+ const status=$("leaderboard-preview-status");if(status)status.textContent="Loading real server members…";
+ try{
+  const data=await api("/api/guilds/"+selectedGuild.id+"/leaderboard/data?category="+leaderboardCategory);
+  leaderboardMembers=Array.isArray(data.members)?data.members:[];
+  renderLeaderboardPreview();
+  if(status)status.textContent=leaderboardMembers.length?("Showing "+Math.min(10,leaderboardMembers.length)+" real server members · "+(leaderboardCategory==="overall"?"Total EXP":leaderboardCategory==="chat"?"Chat EXP":"Voice EXP")):"No tracked EXP members yet. New activity will appear here.";
+ }catch(e){if(status)status.textContent=e.message;}
+}
+function renderLeaderboardPreview(){
+ const title=$("lb-preview-title");if(title)title.textContent=$("leaderboard-title")?.value||"SERVER LEADERBOARD";
+ const podium=$("lb-live-podium"),list=$("lb-live-list");if(!podium||!list)return;
+ const rows=leaderboardMembers.slice(0,10),valueKey=leaderboardCategory==="chat"?"chatXp":leaderboardCategory==="voice"?"voiceXp":"totalXp";
+ const memberCard=(m,rank,large)=>'<div class="'+(large?'lb-live-member lb-live-large':'lb-live-member')+'"><b>#'+rank+'</b><img src="'+escapeHtml(m.avatar||"")+'" alt=""><span>'+escapeHtml(m.displayName||m.username||"Member")+'</span><small>LEVEL '+Number(m.level||0)+' · '+Number(m[valueKey]||0).toLocaleString()+' EXP</small></div>';
+ podium.innerHTML=[rows[1]?memberCard(rows[1],2,false):"",rows[0]?memberCard(rows[0],1,true):"",rows[2]?memberCard(rows[2],3,false):""].join("");
+ list.innerHTML=rows.slice(3).map((m,i)=>memberCard(m,i+4,false)).join("");
+}
 async function loadLeaderboardPage(){
  if(!selectedGuild)return;
  const status=$("leaderboard-status");if(status)status.textContent="Loading…";
@@ -3273,15 +3294,18 @@ async function loadLeaderboardPage(){
   const select=$("leaderboard-channel"),channels=Array.isArray(channelData.channels)?channelData.channels:[];
   select.innerHTML='<option value="">Choose channel</option>'+channels.map(ch=>'<option value="'+escapeHtml(ch.id)+'"># '+escapeHtml(ch.name)+'</option>').join("");
   $("leaderboard-enabled").checked=!!cfg.enabled;$("leaderboard-title").value=cfg.title||"SERVER LEADERBOARD";$("leaderboard-channel").value=cfg.channelId||"";
-  $("leaderboard-background").value=cfg.backgroundImage||"";$("leaderboard-opacity").value=cfg.overlayOpacity??48;$("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%";
+  $("leaderboard-background").value=cfg.backgroundImage||"";$("leaderboard-background-enabled").checked=cfg.backgroundEnabled!==false;leaderboardBackgroundPreset=cfg.backgroundPreset||"aurora";document.querySelectorAll("[data-lb-bg]").forEach(x=>x.classList.toggle("selected",x.dataset.lbBg===leaderboardBackgroundPreset));$("leaderboard-opacity").value=cfg.overlayOpacity??48;$("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%";
   $("leaderboard-interval").value=cfg.interval||"weekly";$("leaderboard-custom-days").value=cfg.customDays||7;$("leaderboard-custom-wrap").classList.toggle("hidden",cfg.interval!=="custom");
-  $("lb-preview-title").textContent=$("leaderboard-title").value;status.textContent="";
+  if(status)status.textContent="";
+  await refreshLeaderboardPreview();
  }catch(e){if(status)status.textContent=e.message;}
 }
-function readLeaderboard(){return {enabled:$("leaderboard-enabled").checked,title:$("leaderboard-title").value.trim(),channelId:$("leaderboard-channel").value,backgroundImage:$("leaderboard-background").value.trim(),overlayOpacity:Number($("leaderboard-opacity").value),interval:$("leaderboard-interval").value,customDays:Number($("leaderboard-custom-days").value)||7};}
+function readLeaderboard(){return {enabled:$("leaderboard-enabled").checked,title:$("leaderboard-title").value.trim(),channelId:$("leaderboard-channel").value,backgroundImage:$("leaderboard-background").value.trim(),backgroundEnabled:$("leaderboard-background-enabled").checked,backgroundPreset:leaderboardBackgroundPreset,overlayOpacity:Number($("leaderboard-opacity").value),interval:$("leaderboard-interval").value,customDays:Number($("leaderboard-custom-days").value)||7};}
 $("leaderboard-interval")?.addEventListener("change",()=> $("leaderboard-custom-wrap").classList.toggle("hidden",$("leaderboard-interval").value!=="custom"));
 $("leaderboard-opacity")?.addEventListener("input",()=> $("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%");
-$("leaderboard-title")?.addEventListener("input",()=> $("lb-preview-title").textContent=$("leaderboard-title").value||"SERVER LEADERBOARD");
-$("leaderboard-save")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});s.textContent="Leaderboard settings saved for this server.";}catch(e){s.textContent=e.message;}});
-$("leaderboard-send")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Sending image…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});await api("/api/guilds/"+selectedGuild.id+"/leaderboard/send",{method:"POST",body:JSON.stringify({channelId:$("leaderboard-channel").value})});s.textContent="Leaderboard image sent to Discord.";}catch(e){s.textContent=e.message;}});
+$("leaderboard-title")?.addEventListener("input",()=>{const el=$("lb-preview-title");if(el)el.textContent=$("leaderboard-title").value||"SERVER LEADERBOARD";});
+$("leaderboard-save")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});s.textContent="Leaderboard settings saved for this server."; }catch(e){s.textContent=e.message;}});
+$("leaderboard-send")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Sending image…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});await api("/api/guilds/"+selectedGuild.id+"/leaderboard/send",{method:"POST",body:JSON.stringify({channelId:$("leaderboard-channel").value})});s.textContent="Leaderboard image sent to Discord."; }catch(e){s.textContent=e.message;}});
+document.querySelectorAll("[data-lb-category]").forEach(btn=>btn.addEventListener("click",()=>{leaderboardCategory=btn.dataset.lbCategory;document.querySelectorAll("[data-lb-category]").forEach(x=>x.classList.toggle("selected",x===btn));refreshLeaderboardPreview();}));
+document.querySelectorAll("[data-lb-bg]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-lb-bg]").forEach(x=>x.classList.toggle("selected",x===btn));const styles={aurora:"linear-gradient(135deg,#172b55,#7153a6)",midnight:"linear-gradient(135deg,#101827,#34445d)",violet:"linear-gradient(135deg,#30165d,#8b4fa8)",ocean:"linear-gradient(135deg,#063b55,#277d91)"};leaderboardBackgroundPreset=btn.dataset.lbBg;const preview=$("leaderboard-live-preview");if(preview)preview.style.background=styles[leaderboardBackgroundPreset]||styles.aurora;}));
 
