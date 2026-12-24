@@ -31,6 +31,7 @@
   <button class="nav" data-page="roleconnections"><i>↔</i><span>Role Connections</span></button>
   <button class="nav" data-page="logs"><i>▤</i><span>Logging</span></button>
   <button class="nav" data-page="leveling"><i>✧</i><span>Leveling</span></button>
+  <button class="nav" data-page="leaderboard"><i>🏆</i><span>Leaderboard</span></button>
   <div class="sidebar-bottom"><span class="online-dot"></span><span>Bot connection active</span><small>VISHNU RAJBOT</small></div>
 </aside>
 <main class="main">
@@ -322,7 +323,26 @@ New video title</p><div class="youtube-video-preview"><img id="youtube-preview-t
  </section>
  <div class="actions"><button class="primary" id="save-leveling" type="button">Save Changes</button><button class="ghost" id="test-leveling" type="button">Test Level Up</button><button class="ghost" id="reset-leveling" type="button">Reset</button><span id="leveling-status" class="status"></span></div>
  </div></div></div>
-  <div id="coming-page" class="module-card coming-page hidden"><span class="module-icon">✧</span><span class="tag">IN DEVELOPMENT</span><h2 id="coming-title">Module setup</h2><p id="coming-description">This module is not connected to the bot yet. It will become configurable here when its bot-side support is ready.</p><button class="ghost" id="coming-back">← Back to servers</button></div>
+  
+<div id="leaderboard-page" class="page-panel hidden">
+ <div class="module-heading"><div><div class="eyebrow">ENGAGEMENT / LEADERBOARD</div><h2>Server Leaderboard</h2><p>Design and send this server's Top 10 members as a Discord image.</p></div><button class="ghost" id="leaderboard-back" type="button">← All servers</button></div>
+ <div class="leaderboard-shell">
+  <div class="leaderboard-editor">
+   <div class="level-section-head"><div><h3>Leaderboard Design</h3><p>Each Discord server keeps its own image and schedule.</p></div></div>
+   <label class="check-row"><input type="checkbox" id="leaderboard-enabled"><span>Enable automatic leaderboard posts</span></label>
+   <div class="field"><label for="leaderboard-title">IMAGE TITLE</label><input id="leaderboard-title" maxlength="60" value="SERVER LEADERBOARD"></div>
+   <div class="field"><label for="leaderboard-channel">DISCORD TEXT CHANNEL</label><select id="leaderboard-channel"><option value="">Choose channel</option></select></div>
+   <div class="field"><label for="leaderboard-background">BACKGROUND IMAGE URL (HTTPS)</label><input id="leaderboard-background" placeholder="https://example.com/background.jpg"></div>
+   <div class="field"><label for="leaderboard-opacity">BACKGROUND OVERLAY <b id="leaderboard-opacity-value">48%</b></label><input id="leaderboard-opacity" type="range" min="0" max="90" value="48"></div>
+   <div class="field"><label for="leaderboard-interval">AUTO POST SCHEDULE</label><select id="leaderboard-interval"><option value="weekly">Every 1 week</option><option value="monthly">Every 1 month</option><option value="yearly">Every 1 year</option><option value="custom">Custom</option></select></div>
+   <div class="field hidden" id="leaderboard-custom-wrap"><label for="leaderboard-custom-days">CUSTOM INTERVAL (DAYS)</label><input id="leaderboard-custom-days" type="number" min="1" max="365" value="7"></div>
+   <div class="actions"><button class="primary" id="leaderboard-save" type="button">Save Leaderboard</button><button class="ghost" id="leaderboard-send" type="button">Send to Discord Now</button><span class="status" id="leaderboard-status"></span></div>
+  </div>
+  <aside class="leaderboard-preview-panel"><div class="preview-head"><span>DISCORD IMAGE PREVIEW</span><i>●</i></div><div class="leaderboard-preview"><div class="lb-preview-title" id="lb-preview-title">SERVER LEADERBOARD</div><div class="lb-podium"><div><b>#2</b><span>Member</span><small>LEVEL 8 · 920 EXP</small></div><div class="lb-first"><b>#1</b><span>Member</span><small>LEVEL 12 · 1,250 EXP</small></div><div><b>#3</b><span>Member</span><small>LEVEL 7 · 650 EXP</small></div></div><div class="lb-list"><div><b>#4</b><span>Member 4</span><small>LEVEL 5 · 420 EXP</small></div><div><b>#5</b><span>Member 5</span><small>LEVEL 5 · 420 EXP</small></div><div><b>#6</b><span>Member 6</span><small>LEVEL 5 · 420 EXP</small></div><div><b>#7</b><span>Member 7</span><small>LEVEL 5 · 420 EXP</small></div><div><b>#8</b><span>Member 8</span><small>LEVEL 5 · 420 EXP</small></div><div><b>#9</b><span>Member 9</span><small>LEVEL 5 · 420 EXP</small></div><div><b>#10</b><span>Member 10</span><small>LEVEL 5 · 420 EXP</small></div></div></div><p class="preview-note">Preview layout only. Discord image uses real Top 10 server XP data.</p></aside>
+ </div>
+</div>
+
+<div id="coming-page" class="module-card coming-page hidden"><span class="module-icon">✧</span><span class="tag">IN DEVELOPMENT</span><h2 id="coming-title">Module setup</h2><p id="coming-description">This module is not connected to the bot yet. It will become configurable here when its bot-side support is ready.</p><button class="ghost" id="coming-back">← Back to servers</button></div>
 </section>
 <footer><span class="footer-mark">VR</span> VISHNU RAJBOT <i>•</i> COMMUNITY CONTROL PANEL</footer>
 </main>
