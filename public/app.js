@@ -426,7 +426,7 @@ function renderKoyaStyleImagePreview(prefix,kind){
  panel.style.backgroundColor=d.backgroundColor||"#243c63";
  panel.style.backgroundImage=safeBg
   ?"linear-gradient("+overlayHexToRgba(overlay,opacity)+","+overlayHexToRgba(overlay,Math.max(0,opacity*.38))+"),url("+JSON.stringify(bg)+")"
-  :"linear-gradient(120deg,"+(d.backgroundColor||"#243c63")+",#4267a6 55%,#17243a)";
+  :"linear-gradient("+overlayHexToRgba(overlay,opacity)+","+overlayHexToRgba(overlay,Math.max(0,opacity*.38))+"),linear-gradient(120deg,"+(d.backgroundColor||"#243c63")+",#4267a6 55%,#17243a)";
  panel.style.backgroundSize="cover";panel.style.backgroundPosition="center";
  const content=panel.querySelector(".dynamic-preview-content");
  if(content){content.style.position="absolute";content.style.inset="0";content.style.width="100%";content.style.height="100%";content.style.display="block";content.style.margin="0";content.style.padding="0";}
@@ -3077,7 +3077,9 @@ function updateLevelPreview(){
  if(image){image.onerror=()=>{image.style.display="none";};image.onload=()=>{image.style.display="block";};if(bg){if(image.src!==bg){image.style.display="block";image.src=bg;}}else{image.removeAttribute("src");image.style.display="none";}}
  const layout=document.querySelector("[data-layout].selected")?.dataset.layout||"classic";
  card.dataset.layout=layout;
- card.style.background="linear-gradient(120deg,"+g[0]+","+g[1]+")";
+ const overlayMode=$("level-overlay")?.value||"none",overlayOpacity=Math.max(0,Math.min(100,Number($("level-opacity")?.value??35)))/100,overlayColor=overlayMode==="dark"?"0,0,0":overlayMode==="light"?"255,255,255":"";
+ card.style.background=overlayColor?"linear-gradient(rgba("+overlayColor+","+overlayOpacity+"),rgba("+overlayColor+","+overlayOpacity+")),linear-gradient(120deg,"+g[0]+","+g[1]+")":"linear-gradient(120deg,"+g[0]+","+g[1]+")";
+ if(image){image.style.filter=overlayColor?(overlayMode==="dark"?"brightness("+(1-overlayOpacity)+")":"brightness("+(1+overlayOpacity)+")"):"none";}
  card.style.color=$("level-text-color")?.value||"#fff";card.style.fontFamily=$("level-font")?.value||"Arial";
  const track=card.querySelector(".rank-xp-track"),fill=card.querySelector(".rank-xp-track span"),rank=card.querySelector(":scope > strong");
  if(track)track.style.background=$("level-xp-bg-color")?.value||"#29334a";
