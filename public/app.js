@@ -833,6 +833,12 @@ const LEVEL_GALLERY=[
     "url": "https://images3.alphacoders.com/772/thumb-1920-772409.jpg"
   },
   {
+    "id": "anime-dragonball-ultra-instinct-front",
+    "name": "Dragon Ball — Ultra Instinct Goku (Front View)",
+    "cat": "anime",
+    "url": "https://i.pinimg.com/736x/78/38/79/78387989dd9c1b6e80ae1e15d82c047d.jpg"
+  },
+  {
     "id": "anime-onepiece",
     "name": "One Piece — Straw Hats",
     "cat": "anime",
