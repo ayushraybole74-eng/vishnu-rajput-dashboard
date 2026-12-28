@@ -3109,12 +3109,12 @@ $("save-leveling")?.addEventListener("click",async()=>{if(!selectedGuild)return;
 $("test-leveling")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leveling-status");const leveling=readLeveling();s.textContent="Sending Level Up test…";try{await api("/api/guilds/"+selectedGuild.id+"/settings",{method:"PUT",body:JSON.stringify({leveling})});await api("/api/guilds/"+selectedGuild.id+"/test-level-card",{method:"POST",body:JSON.stringify({leveling})});s.textContent="Level Up test sent.";}catch(e){s.textContent=e.message;}});
 $("reset-leveling")?.addEventListener("click",()=>{if(!confirm("Reset Leveling settings to defaults?"))return;fillLeveling({leveling:{}});});
 
-function fillLogs(settings={}){
- $("logs-enabled").checked=!!settings.logsEnabled;
- const events=settings.logsEvents||{};
- document.querySelectorAll("[data-log-event]").forEach(el=>el.checked=events[el.dataset.logEvent]!==false);
-}
+const LOG_CATEGORIES={roles:["roleCreate","roleDelete","roleUpdate","memberRoleUpdate"],channels:["channelCreate","channelDelete","channelUpdate"],voice:["voiceJoin","voiceLeave","voiceMove","voiceMute","voiceDeafen","voiceSelfMute","voiceSelfDeafen"],moderation:["memberKick","memberBan","memberUnban","memberTimeout","memberJoin","memberLeave","memberUpdate"],messages:["messageDelete","messageUpdate","messageBulkDelete"]};
+function fillLogs(settings={}){ $("logs-enabled").checked=!!settings.logsEnabled;const events=settings.logsEvents||{};document.querySelectorAll("[data-log-event]").forEach(el=>el.checked=events[el.dataset.logEvent]!==false);const color=/^#[0-9a-fA-F]{6}$/.test(settings.logsEmbedColor||"")?settings.logsEmbedColor:"#5865f2";$("logs-embed-color").value=color;$("logs-embed-color-value").textContent=color.toUpperCase();updateLogsPreview();document.querySelectorAll("[data-log-category]").forEach(el=>el.checked=(LOG_CATEGORIES[el.dataset.logCategory]||[]).some(k=>events[k]!==false));}
 function readLogEvents(){const out={};document.querySelectorAll("[data-log-event]").forEach(el=>out[el.dataset.logEvent]=el.checked);return out;}
+function updateLogsPreview(){const color=$("logs-embed-color")?.value||"#5865f2";const embed=$("logs-preview-embed");if(embed)embed.style.borderLeftColor=color;if($("logs-embed-color-value"))$("logs-embed-color-value").textContent=color.toUpperCase();}
+document.querySelectorAll("[data-log-category]").forEach(el=>el.addEventListener("change",()=>{(LOG_CATEGORIES[el.dataset.logCategory]||[]).forEach(k=>{const input=document.querySelector('[data-log-event="'+k+'"]');if(input)input.checked=el.checked;});}));
+$("logs-embed-color")?.addEventListener("input",updateLogsPreview);
 function renderScopedVariables(hostId,searchId,fieldId,onUpdate){
  const host=$(hostId);if(!host)return;const q=($(searchId)?.value||"").toLowerCase();
  host.innerHTML=WELCOME_VARIABLES.filter(([v,d])=>(v+" "+d).toLowerCase().includes(q)).map(([v,d])=>'<button type="button" class="welcome-variable" data-var="'+v.replace(/"/g,"&quot;")+'"><code>'+v+'</code><small>'+d+'</small></button>').join("");
@@ -3144,7 +3144,7 @@ try{
 });
 $("save-logs")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;$("logs-status").textContent="Saving…";
- try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents()})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents(),logsEmbedColor:$("logs-embed-color").value})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
 });
 
 function updateKickPreview(){
