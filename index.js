@@ -80,7 +80,7 @@ function defaultGuildSettings() {
     automodMentions: false, automodCaps: false, automodRepeat: false, automodWords: [], automodRules: {}, joinRoleIds: [], joinWaitScreening: true, joinDelayEnabled: false, joinDelaySeconds: 10,
     goodbyeEnabled: false, goodbyeChannelId: "", goodbyeMessage: "Goodbye {user}. We hope to see you again!", goodbyeEmbed: true, goodbyeImageConfig: {},
     dmWelcomeEnabled: false, dmWelcomeMessage: "Welcome to {server}, {user}!", dmWelcomeEmbed: true, dmWelcomeEmbedConfig: {},
-    logsEnabled: false, logsChannelId: "", logsEvents: { roleCreate: true, roleDelete: true, roleUpdate: true, memberJoin: true, memberLeave: true, memberUpdate: true, channelCreate: true, channelDelete: true, messageDelete: true, messageUpdate: true },
+    logsEnabled: false, logsChannelId: "", logsEmbedColor: "#5865F2", logsEvents: { roleCreate:true,roleDelete:true,roleUpdate:true,memberRoleUpdate:true,channelCreate:true,channelDelete:true,channelUpdate:true,voiceJoin:true,voiceLeave:true,voiceMove:true,voiceMute:true,voiceDeafen:true,voiceSelfMute:true,voiceSelfDeafen:true,memberKick:true,memberBan:true,memberUnban:true,memberTimeout:true,memberJoin:true,memberLeave:true,memberUpdate:true,messageDelete:true,messageUpdate:true,messageBulkDelete:true },
     kickEnabled: false, kickChannelUrl: "", kickDestinationId: "", kickMessage: "📢 {channel} is live on Kick! {url}",
     autorolesEnabled: true, autoroleIds: [], leveling: {enabled:false,template:"aurora",textColor:"#ffffff",xpColor:"#7c8cff",xpBgColor:"#29334a",bgColor:"#182238",font:"Arial",xpRate:1,cooldown:60,message:"🎉 Congratulations {user}! You reached Level {level}!",channelId:"",roleRewards:[],stackRoles:true}, levelingMembers: {}
   };
@@ -616,8 +616,8 @@ app.put("/api/guilds/:guildId/settings", requireLogin, checkGuildAccess, async (
       } : previous.dmWelcomeEmbedConfig || {}
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "logsEnabled") ? {
-      logsEnabled: Boolean(body.logsEnabled), logsChannelId: String(body.logsChannelId || ""),
-      logsEvents: body.logsEvents && typeof body.logsEvents === "object" ? Object.fromEntries(["roleCreate","roleDelete","roleUpdate","memberJoin","memberLeave","memberUpdate","channelCreate","channelDelete","messageDelete","messageUpdate"].map(k=>[k,body.logsEvents[k]!==false])) : previous.logsEvents || {}
+      logsEnabled: Boolean(body.logsEnabled), logsChannelId: String(body.logsChannelId || ""), logsEmbedColor: /^#[0-9a-fA-F]{6}$/.test(String(body.logsEmbedColor||""))?String(body.logsEmbedColor).toUpperCase():"#5865F2",
+      logsEvents: body.logsEvents && typeof body.logsEvents === "object" ? Object.fromEntries(["roleCreate","roleDelete","roleUpdate","memberRoleUpdate","channelCreate","channelDelete","channelUpdate","voiceJoin","voiceLeave","voiceMove","voiceMute","voiceDeafen","voiceSelfMute","voiceSelfDeafen","memberKick","memberBan","memberUnban","memberTimeout","memberJoin","memberLeave","memberUpdate","messageDelete","messageUpdate","messageBulkDelete"].map(k=>[k,body.logsEvents[k]!==false])) : previous.logsEvents || {}
     } : {}),
     ...(Object.prototype.hasOwnProperty.call(body, "kickEnabled") ? {
       kickEnabled: Boolean(body.kickEnabled), kickChannelUrl: String(body.kickChannelUrl || "").slice(0, 250),
