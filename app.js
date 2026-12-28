@@ -321,7 +321,7 @@ async function openGuildInternal(id){
    $("goodbye-enabled").checked=!!settings.goodbyeEnabled;
    $("goodbye-message").value=settings.goodbyeMessage||"Goodbye {user}. We hope to see you again!";
    $("goodbye-embed").checked=settings.goodbyeEmbed!==false;fillGoodbyeFields(settings.goodbyeImageConfig||{});fillDMWelcome(settings);fillLogs(settings);
-   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);fillChannelSelect("logs-channel",settings.logsChannelId);fillChannelSelect("logs-bulk-channel","");
+   fillChannelSelect("goodbye-channel",settings.goodbyeChannelId);fillChannelSelect("logs-channel",settings.logsChannelId);fillChannelSelect("logs-bulk-channel","");updateLogAssigned();
    fillChannelSelect("level-channel",settings.leveling?.channelId||"");fillChannelSelect("level-xp-include-channels", "");fillChannelSelect("level-xp-exclude-channels", "");setMulti("level-xp-include-channels",settings.leveling?.includeChannels||[]);setMulti("level-xp-exclude-channels",settings.leveling?.excludeChannels||[]);fillChannelSelect("kick-destination",settings.kickDestinationId);
    $("youtube-enabled").checked=!!settings.youtubeEnabled;
    $("youtube-channel-url").value=settings.youtubeChannelUrl||"";
