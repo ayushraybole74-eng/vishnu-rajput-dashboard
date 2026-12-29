@@ -3080,7 +3080,7 @@ function renderLevelGallery(){
 function updateLevelPreview(){
  const t=selectedLevelTemplate||"aurora",g=levelColors(t),card=$("rank-card-live");if(!card)return;
  const bg=$("level-background-image")?.value.trim()||"",image=$("rank-card-bg");
- if(image){image.onerror=()=>{image.style.display="none";};image.onload=()=>{image.style.display="block";};if(bg){if(image.src!==bg){image.style.display="block";image.src=bg;}}else{image.removeAttribute("src");image.style.display="none";}}
+ if(image){image.style.objectFit="contain";image.style.objectPosition="center";image.onerror=()=>{image.style.display="none";};image.onload=()=>{image.style.display="block";};if(bg){if(image.src!==bg){image.style.display="block";image.src=bg;}}else{image.removeAttribute("src");image.style.display="none";}}
  const layout=document.querySelector("[data-layout].selected")?.dataset.layout||"classic";
  card.dataset.layout=layout;
  card.style.background="linear-gradient(120deg,"+g[0]+","+g[1]+")";
