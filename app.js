@@ -3151,11 +3151,6 @@ try{
  status.textContent="Test DM sent to your signed-in Discord account.";
 }catch(e){status.textContent=e.message;}
 });
-$("save-logs")?.addEventListener("click",async()=>{
- if(!selectedGuild)return;$("logs-status").textContent="Saving…";
- try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents(),logsEmbedColor:$("logs-embed-color").value})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
-});
-
 function updateKickPreview(){
  const raw=$("kick-message")?.value||"",url=$("kick-channel-url")?.value.trim()||"username",slug=url.replace(/\/$/,"").split("/").pop().replace(/^@/,"")||"username";
  const title="Live stream title",link="https://kick.com/"+slug,vars={channel:slug,title,url:link,viewers:"1,250",category:"Just Chatting",streamer:slug,thumbnail:"https://kick.com",startedat:"Just now"};
