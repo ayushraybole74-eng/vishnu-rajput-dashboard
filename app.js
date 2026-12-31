@@ -3286,14 +3286,16 @@ function renderLeaderboardPreview(){
  const title=$("lb-preview-title");if(title)title.textContent=$("leaderboard-title")?.value||"SERVER LEADERBOARD";
  const podium=$("lb-live-podium"),list=$("lb-live-list");if(!podium||!list)return;
  const rows=leaderboardMembers.slice(0,10),valueKey=leaderboardCategory==="chat"?"chatXp":leaderboardCategory==="voice"?"voiceXp":"totalXp";
- const memberCard=(m,rank,large)=>'<div class="'+(large?'lb-live-member lb-live-large':'lb-live-member')+'"><b>#'+rank+'</b><img src="'+escapeHtml(m.avatar||"")+'" alt=""><span>'+escapeHtml(m.displayName||m.username||"Member")+'</span><small>LEVEL '+Number(m.level||0)+' · '+Number(m[valueKey]||0).toLocaleString()+' EXP</small></div>';
+ const memberCard=(m,rank,large)=>'<div class="'+(large?'lb-live-member lb-live-large':'lb-live-member')+'" data-rank="'+rank+'"><b>#'+rank+'</b><img src="'+escapeHtml(m.avatar||"")+'" alt="'+escapeHtml(m.displayName||m.username||"Member")+'" loading="lazy" referrerpolicy="no-referrer"><span>'+escapeHtml(m.displayName||m.username||"Member")+'</span><small>LEVEL '+Number(m.level||0)+' · '+Number(m[valueKey]||0).toLocaleString()+' EXP</small></div>';
  podium.innerHTML=[rows[1]?memberCard(rows[1],2,false):"",rows[0]?memberCard(rows[0],1,true):"",rows[2]?memberCard(rows[2],3,false):""].join("");
  list.innerHTML=rows.slice(3).map((m,i)=>memberCard(m,i+4,false)).join("");
 }
 function updateLeaderboardBackgroundPreview(){
  const preview=$("leaderboard-live-preview");if(!preview)return;
- const enabled=$("leaderboard-background-enabled")?.checked!==false,url=$("leaderboard-background")?.value.trim()||"";
- preview.style.backgroundImage=enabled&&/^https:\/\//i.test(url)?'linear-gradient(rgba(5,10,25,.48),rgba(5,10,25,.48)),url("'+url.replace(/["\\]/g,"")+'")':"";
+ const enabled=$("leaderboard-background-enabled")?.checked!==false,url=$("leaderboard-background")?.value.trim()||"",opacity=Math.max(0,Math.min(90,Number($("leaderboard-opacity")?.value??48)))/100;
+ const palettes={aurora:["#172b55","#7153a6"],midnight:["#101827","#34445d"],violet:["#30165d","#8b4fa8"],ocean:["#063b55","#277d91"]},colors=palettes[leaderboardBackgroundPreset]||palettes.aurora;
+ const base="linear-gradient(135deg,"+colors[0]+","+colors[1]+")";
+ preview.style.backgroundImage=enabled&&/^https:\/\//i.test(url)?'linear-gradient(rgba(5,10,25,'+opacity+'),rgba(5,10,25,'+opacity+')),url("'+url.replace(/["\\]/g,"")+'")':base;
  preview.style.backgroundSize="cover";preview.style.backgroundPosition="center";
 }
 async function loadLeaderboardPage(){
@@ -3312,7 +3314,7 @@ async function loadLeaderboardPage(){
 }
 function readLeaderboard(){return {enabled:$("leaderboard-enabled").checked,title:$("leaderboard-title").value.trim(),channelId:$("leaderboard-channel").value,backgroundImage:$("leaderboard-background").value.trim(),backgroundEnabled:$("leaderboard-background-enabled").checked,backgroundPreset:leaderboardBackgroundPreset,overlayOpacity:Number($("leaderboard-opacity").value),interval:$("leaderboard-interval").value,customDays:Number($("leaderboard-custom-days").value)||7};}
 $("leaderboard-interval")?.addEventListener("change",()=> $("leaderboard-custom-wrap").classList.toggle("hidden",$("leaderboard-interval").value!=="custom"));
-$("leaderboard-opacity")?.addEventListener("input",()=> $("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%");
+$("leaderboard-opacity")?.addEventListener("input",()=>{$("leaderboard-opacity-value").textContent=$("leaderboard-opacity").value+"%";updateLeaderboardBackgroundPreview();});
 $("leaderboard-title")?.addEventListener("input",()=>{const el=$("lb-preview-title");if(el)el.textContent=$("leaderboard-title").value||"SERVER LEADERBOARD";});
 $("leaderboard-save")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Saving…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});s.textContent="Leaderboard settings saved for this server."; }catch(e){s.textContent=e.message;}});
 $("leaderboard-send")?.addEventListener("click",async()=>{if(!selectedGuild)return;const s=$("leaderboard-status");s.textContent="Sending image…";try{await api("/api/guilds/"+selectedGuild.id+"/leaderboard",{method:"PUT",body:JSON.stringify(readLeaderboard())});await api("/api/guilds/"+selectedGuild.id+"/leaderboard/send",{method:"POST",body:JSON.stringify({channelId:$("leaderboard-channel").value})});s.textContent="Leaderboard image sent to Discord."; }catch(e){s.textContent=e.message;}});
