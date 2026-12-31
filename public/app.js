@@ -3110,6 +3110,7 @@ $("reset-leveling")?.addEventListener("click",()=>{if(!confirm("Reset Leveling s
 
 function fillLogs(settings={}){
  $("logs-enabled").checked=!!settings.logsEnabled;
+ if($("logs-embed-color"))$("logs-embed-color").value=/^#[0-9a-f]{6}$/i.test(settings.logsEmbedColor||"")?settings.logsEmbedColor:"#5865f2";
  const events=settings.logsEvents||{};
  document.querySelectorAll("[data-log-event]").forEach(el=>el.checked=events[el.dataset.logEvent]!==false);
 }
@@ -3143,7 +3144,7 @@ try{
 });
 $("save-logs")?.addEventListener("click",async()=>{
  if(!selectedGuild)return;$("logs-status").textContent="Saving…";
- try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEvents:readLogEvents()})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
+ try{await api(`/api/guilds/${selectedGuild.id}/settings`,{method:"PUT",body:JSON.stringify({logsEnabled:$("logs-enabled").checked,logsChannelId:$("logs-channel").value,logsEmbedColor:$("logs-embed-color").value,logsEvents:readLogEvents()})});$("logs-status").textContent="Logging settings saved.";}catch(e){$("logs-status").textContent=e.message;}
 });
 
 function updateKickPreview(){
